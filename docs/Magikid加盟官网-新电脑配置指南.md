@@ -272,18 +272,20 @@ cp .env.example .env
 open -e .env
 ```
 
-在打开的文件中填入真实值（向凯戈索取）：
+在打开的文件中填入以下值：
 ```
-SUPABASE_URL=（向上海团队索取）
-SUPABASE_SERVICE_KEY=（向上海团队索取）
-RESEND_API_KEY=（向上海团队索取）
+SUPABASE_URL=（由团队指定负责人注册 supabase.com 后获取，在 Settings → API 中）
+SUPABASE_SERVICE_KEY=（同上，supabase.com → Settings → API → service_role key）
+RESEND_API_KEY=（由团队指定负责人注册 resend.com 后生成，在 API Keys 中）
 FROM_EMAIL=noreply@magikid.com
 NOTIFY_EMAIL=echo@magikid.com
 ```
 
-填完保存，关闭编辑器。
-
-> `.env` 文件不会上传 GitHub，只存在本地，安全。
+> **说明：**
+> - Supabase 和 Resend 由团队内**一人负责注册**，注册完将以上三个 KEY 发给所有成员填写
+> - 两边共用同一套 KEY，确保表单数据统一汇入同一个数据库
+> - `FROM_EMAIL` 和 `NOTIFY_EMAIL` 直接填写，无需注册
+> - `.env` 文件不会上传 GitHub，只存在本地，安全
 
 ---
 
