@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[v0.2] Franchise with Magikid AI Robotics Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-v02.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <span class="logo-text">Magikid</span>
+        <span class="logo-sub">AI Robotics Lab</span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#achievements" data-i18n="nav.achievements">Achievements</a></li>
+        <li><a href="#stories" data-i18n="nav.stories">Stories</a></li>
+        <li><a href="#why" data-i18n="nav.why">Why Us</a></li>
+        <li><a href="#locations" data-i18n="nav.locations">Locations</a></li>
+        <li><a href="#process" data-i18n="nav.process">How to Join</a></li>
+        <li><a href="#contact" class="btn-nav" data-i18n="nav.apply">Apply Now</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switcher" id="lang-switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-left">
+        <div class="hero-badge" data-i18n="hero.badge">For Parents Who Refuse to Settle</div>
+        <h1 data-i18n="hero.title">The Best Gift for Your Child<br>Isn't Bought. It's <span class="highlight">Built.</span></h1>
+        <p class="hero-sub" data-i18n="hero.sub">Most Magikid lab owners started with one question: <em>Is this really the best my child can have?</em> Then they stopped asking — and started building.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn-primary" data-i18n="hero.cta1">Apply for Franchise</a>
+          <a href="#why" class="btn-secondary" data-i18n="hero.cta2">Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">25+</span><span class="stat-label" data-i18n="stats.labs">Global Locations</span></div>
+          <div class="stat"><span class="stat-num">20K+</span><span class="stat-label" data-i18n="stats.families">Families Served</span></div>
+          <div class="stat"><span class="stat-num">11</span><span class="stat-label" data-i18n="stats.years">Years of Excellence</span></div>
+          <div class="stat"><span class="stat-num">50+</span><span class="stat-label" data-i18n="stats.nasa">NASA Awards</span></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-quotes">
+          <img src="hero-lab-v02.svg" alt="Magikid AI Robotics Lab — concept" class="hero-lab-img">
+          <div class="hq-chips-row">
+            <div class="hq-chip">
+              <span class="hq-chip-icon">🏆</span>
+              <span data-i18n="hero.chip1">World Champions · Every Year</span>
+            </div>
+            <div class="hq-chip hq-chip-quote">
+              <span class="hq-chip-icon">👨‍👧</span>
+              <span data-i18n="hero.chip2">"My daughter now teaches the younger kids."</span>
+            </div>
+          </div>
+          <div class="hq-stat-bar">
+            <div class="hq-stat-item">
+              <span class="hq-stat-num">20K+</span>
+              <span class="hq-stat-label" data-i18n="hero.chip3">families changed</span>
+            </div>
+            <div class="hq-stat-item">
+              <span class="hq-stat-num">25+</span>
+              <span class="hq-stat-label" data-i18n="stats.labs">Global Locations</span>
+            </div>
+            <div class="hq-stat-item">
+              <span class="hq-stat-num">16</span>
+              <span class="hq-stat-label" data-i18n="stories.founder.stat1">Years of Mission</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-inner">
+        <div class="trust-item">
+          <span class="trust-icon">📋</span>
+          <span class="trust-label" data-i18n="trust.fdd">FDD Registered Franchise</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-icon">🤖</span>
+          <span class="trust-label">VEX Robotics Official Partner</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-icon">🚀</span>
+          <span class="trust-label">NASA Space Apps Lead Organizer</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-icon">🎓</span>
+          <span class="trust-label" data-i18n="trust.franchise">Franchise Expo Austin 2025</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-icon">🌏</span>
+          <span class="trust-label">3 Continents · 25+ Labs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-tag" data-i18n="about.tag">Who We Are</div>
+      <h2 class="section-title" data-i18n="about.title">A Global Leader in K–12 AI &amp; Robotics Education</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p data-i18n="about.p1">Founded in 2015, <strong>Magikid AI Robotics Lab</strong> has grown from a single vision into a global network of 25+ labs across the United States, Australia, and China — serving over 20,000 families worldwide.</p>
+          <p data-i18n="about.p2">We hold an <strong>official FDD registration</strong> in the United States, are an official event partner of <strong>VEX Robotics</strong>, and serve as a local lead organizer for the <strong>NASA Space Apps Challenge</strong>. Our students compete at the highest levels — and win.</p>
+          <p data-i18n="about.p3">In 2025, we began our strategic evolution toward <strong>AI + Robotics</strong> education under the brand <strong>Magikid AI Robotics Lab</strong>, preparing the next generation for a world driven by intelligent machines.</p>
+          <div class="official-sites">
+            <span class="official-label" data-i18n="about.officialSites">Our Official Websites:</span>
+            <div class="official-links">
+              <a href="https://magikidlab.com" target="_blank" class="official-link">
+                <span class="ol-icon">🌐</span>
+                <div>
+                  <strong>magikidlab.com</strong>
+                  <small data-i18n="about.mainSite">Main Website &amp; Lab Locations</small>
+                </div>
+              </a>
+              <a href="https://magikid.ai" target="_blank" class="official-link">
+                <span class="ol-icon">🤖</span>
+                <div>
+                  <strong>magikid.ai</strong>
+                  <small data-i18n="about.aiSite">AI Platform &amp; Technology</small>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="about-tags">
+            <span class="tag">VEX Robotics Partner</span>
+            <span class="tag">NASA Space Apps Lead</span>
+            <span class="tag">K–12 Curriculum</span>
+            <span class="tag">AI + Robotics</span>
+            <span class="tag">FDD Registered</span>
+            <span class="tag">Global Network</span>
+          </div>
+        </div>
+        <div class="about-cards">
+          <div class="about-card">
+            <div class="about-card-icon">🏆</div>
+            <div class="about-card-title" data-i18n="about.card1.title">World Champions</div>
+            <div class="about-card-desc" data-i18n="about.card1.desc">Top 10 globally in VEX Robotics 2022–2024. National champions across the US, Australia, and China every year.</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🚀</div>
+            <div class="about-card-title" data-i18n="about.card2.title">NASA Partnership</div>
+            <div class="about-card-desc" data-i18n="about.card2.desc">50+ Global Nominee awards at NASA Space Apps Challenge. Official local lead in California and Texas.</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🧠</div>
+            <div class="about-card-title" data-i18n="about.card3.title">AI Olympics Gold</div>
+            <div class="about-card-desc" data-i18n="about.card3.desc">Magikid students selected for the US AI Olympics National Team — earning gold medals on the world stage.</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">📚</div>
+            <div class="about-card-title" data-i18n="about.card4.title">5,000+ Curriculum Modules</div>
+            <div class="about-card-desc" data-i18n="about.card4.desc">Project-based, competition-tested curriculum spanning robotics, AI, coding, and engineering for ages 5–18.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="section section-dark" id="achievements">
+    <div class="container">
+      <div class="section-tag" data-i18n="ach.tag">Track Record</div>
+      <h2 class="section-title" data-i18n="ach.title">Championship Results That Speak for Themselves</h2>
+      <p class="section-sub" data-i18n="ach.sub">Our students don't just learn — they compete at the highest levels globally and bring home titles year after year.</p>
+
+      <div class="ach-grid">
+        <div class="ach-card ach-gold">
+          <div class="ach-badge">GOLD</div>
+          <div class="ach-icon">🧠</div>
+          <h3 data-i18n="ach.ai.title">US AI Olympics — National Team &amp; Gold Medal</h3>
+          <p data-i18n="ach.ai.desc">Magikid students were selected for the United States AI Olympics National Team and brought home gold medals on the international stage — a testament to the depth of our AI curriculum.</p>
+        </div>
+        <div class="ach-card">
+          <div class="ach-icon">🤖</div>
+          <h3 data-i18n="ach.vex.title">VEX Robotics World Championship</h3>
+          <p data-i18n="ach.vex.desc">Consistent top-10 finishes at the VEX Robotics World Championship from 2022–2024. National champions in the US, Australia, and China. State champions across California, Texas, Massachusetts, Washington, and more — every single year.</p>
+          <div class="ach-flags">🇺🇸 🇦🇺 🇨🇳 🇨🇦</div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-icon">🚀</div>
+          <h3 data-i18n="ach.nasa.title">NASA Space Apps Challenge</h3>
+          <p data-i18n="ach.nasa.desc">50+ Global Nominee awards. As the official Local Lead organizer in California and Texas, we bring Magikid students face-to-face with NASA's most exciting challenges — and they deliver.</p>
+        </div>
+        <div class="ach-card">
+          <div class="ach-icon">🎓</div>
+          <h3 data-i18n="ach.stanford.title">Stanford &amp; Elite University Competitions</h3>
+          <p data-i18n="ach.stanford.desc">Magikid teams regularly compete at and win prestigious competitions hosted at Stanford and other top-tier institutions, building both skills and college-ready profiles.</p>
+        </div>
+        <div class="ach-card">
+          <div class="ach-icon">🏟️</div>
+          <h3 data-i18n="ach.events.title">We Don't Just Compete — We Host</h3>
+          <p data-i18n="ach.events.desc">Magikid organizes 20+ robotics competitions annually across the US, including the California State Championships in Los Angeles and international AI robotics open tournaments in Silicon Valley.</p>
+        </div>
+        <div class="ach-card ach-sponsor">
+          <div class="ach-icon">⭐</div>
+          <h3 data-i18n="ach.sponsor.title">VEX Worlds Special Sponsor</h3>
+          <p data-i18n="ach.sponsor.desc">Recognized as a Special Event Sponsor at the 2023 VEX Robotics World Championship alongside Google, NASA, Tesla, and Texas Instruments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY -->
+  <section class="section section-dark" id="gallery">
+    <div class="container">
+      <div class="section-tag" data-i18n="gallery.tag">Our Labs in Action</div>
+      <h2 class="section-title" data-i18n="gallery.title">Real Students. Real Robots. Real Results.</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-large">
+          <img src="https://www.peoplenewspapers.com/wp-content/uploads/2025/02/Untitled-design-30-10.jpg" alt="Team Capybara wins Texas Region 2 Championship" loading="lazy" />
+          <div class="gallery-caption">Team Capybara — Texas Region 2 Championship 🏆</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.activityhero.com/provider_photo/102963/original/0eadbb1b-9d27-4dbd-9df4-d1ac51531516.jpg" alt="Magikid students" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.activityhero.com/provider_photo/102965/original/d2fb8eff-53d0-4fe6-a25b-33c14e0a43ec.JPG" alt="Magikid robotics lab" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.activityhero.com/provider_photo/102962/original/a4347122-e9e1-44ef-81fb-9b7953372d8b.jpg" alt="Magikid robotics" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.activityhero.com/provider_photo/102966/original/1a3ddd85-f5ad-4a57-b53c-68f952b5a809.jpg" alt="Magikid competition" loading="lazy" />
+        </div>
+        <div class="gallery-item gallery-large">
+          <img src="https://images.activityhero.com/provider_photo/169860/original/6c4913b2-e663-400c-a331-8906ab55b550.png" alt="Magikid Fremont students" loading="lazy" />
+          <div class="gallery-caption">Magikid Fremont Lab — Bay Area</div>
+        </div>
+        <div class="gallery-item gallery-tall">
+          <img src="https://images.activityhero.com/provider_photo/169859/original/8e6be441-d23c-4f8c-a699-4ce618cd55ef.png" alt="Magikid students learning" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.activityhero.com/provider_photo/102961/original/7d8df387-9be1-4c7d-8130-c8fb83ce148b.JPG" alt="Magikid lab activity" loading="lazy" />
+        </div>
+        <div class="gallery-item gallery-stat-card">
+          <span class="g-stat-icon">🌍</span>
+          <span class="g-stat-num">25+</span>
+          <span class="g-stat-label">Global Locations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO SHOWCASE -->
+  <section class="section" id="videos">
+    <div class="container">
+      <div class="section-tag" data-i18n="video.tag">See It in Action</div>
+      <h2 class="section-title" data-i18n="video.title">Watch Our Students Compete &amp; Innovate</h2>
+      <p class="section-sub" data-i18n="video.sub">From robotics championships to AI competitions — this is what learning at Magikid looks like.</p>
+      <div class="video-grid">
+        <div class="video-card">
+          <!-- Replace VIDEO_ID_1 with actual YouTube video ID -->
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/pJFTk17aON0?si=Y_hP527rk04b4NHr&rel=0&modestbranding=1"
+              title="Magikid Robotics Lab"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <h3 data-i18n="video.v1.title">Global Champions, Competitions &amp; Workshops</h3>
+            <p data-i18n="video.v1.desc">See how Magikid empowers the next generation — from world championship stages to hands-on AI robotics workshops around the globe.</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <!-- Replace VIDEO_ID_2 with actual YouTube video ID -->
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/AELCfUWQ7cA?si=IJOYegv_ybj3jWHQ&rel=0&modestbranding=1"
+              title="Magikid Robotics Lab"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <h3 data-i18n="video.v2.title">NASA Space Apps Challenge — How to Join</h3>
+            <p data-i18n="video.v2.desc">Magikid is an official Local Lead for NASA Space Apps Challenge. Watch how our students sign up and compete in one of the world's most prestigious science competitions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER STORIES -->
+  <section class="section" id="stories">
+    <div class="container">
+      <div class="section-tag" data-i18n="stories.tag">Owner Stories</div>
+      <h2 class="section-title" data-i18n="stories.title">They Started for Their Kids. They Built Something Bigger.</h2>
+      <p class="section-sub" data-i18n="stories.sub">Every Magikid lab has a story. Most of them start the same way — a parent who wanted more for their child, and decided to build it themselves.</p>
+
+      <!-- Founder Story — Featured -->
+      <div class="founder-story">
+        <div class="founder-story-tag" data-i18n="stories.founder.tag">The Origin Story</div>
+        <div class="founder-story-body">
+          <div class="founder-story-text">
+            <blockquote class="founder-quote" data-i18n="stories.founder.quote">"We didn't start a business. We built a world for our daughters — and then realized every child deserved the same."</blockquote>
+            <p class="founder-desc" data-i18n="stories.founder.desc">Sixteen years ago, two mothers in Shanghai looked at what was available for their young daughters and decided it wasn't enough. They wanted a place where girls could build robots, learn to code, and be told they belong in science. So they built it themselves. Those two little girls are now studying at their dream universities — shaped, their mothers say, by every competition they entered and every problem they solved at Magikid. Today, 25+ labs across three continents carry that same belief forward.</p>
+            <div class="founder-wins">
+              <div class="founder-win-item">
+                <span class="win-icon">👩‍👩‍👧‍👧</span>
+                <div>
+                  <div class="win-label" data-i18n="stories.win.family">Family Win</div>
+                  <div class="win-desc" data-i18n="stories.founder.win1">Two co-founding mothers built a global brand — together, on their own terms.</div>
+                </div>
+              </div>
+              <div class="founder-win-item">
+                <span class="win-icon">🎓</span>
+                <div>
+                  <div class="win-label" data-i18n="stories.win.child">Child's Achievement</div>
+                  <div class="win-desc" data-i18n="stories.founder.win2">Both daughters grew up inside Magikid — and are now enrolled at their dream universities.</div>
+                </div>
+              </div>
+              <div class="founder-win-item">
+                <span class="win-icon">🌍</span>
+                <div>
+                  <div class="win-label" data-i18n="stories.win.community">Community Impact</div>
+                  <div class="win-desc" data-i18n="stories.founder.win3">25+ locations. 20,000+ families served. The idea that started in one room now spans three continents.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="founder-story-aside">
+            <div class="founder-avatars">
+              <div class="founder-avatar-ring">
+                <div class="founder-avatar fa1">♀</div>
+                <div class="founder-avatar fa2">♀</div>
+              </div>
+              <p class="founder-since" data-i18n="stories.founder.since">Co-Founders · Est. 2009</p>
+            </div>
+            <div class="founder-stat-stack">
+              <div class="founder-stat-item">
+                <span class="founder-stat-num">16</span>
+                <span class="founder-stat-label" data-i18n="stories.founder.stat1">Years of Mission</span>
+              </div>
+              <div class="founder-stat-item">
+                <span class="founder-stat-num">2</span>
+                <span class="founder-stat-label" data-i18n="stories.founder.stat2">Daughters. Dream Universities.</span>
+              </div>
+              <div class="founder-stat-item">
+                <span class="founder-stat-num">25+</span>
+                <span class="founder-stat-label" data-i18n="stories.founder.stat3">Labs Carrying the Dream</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stories-divider" data-i18n="stories.divider">Now their franchisees write the next chapter.</div>
+
+      <div class="stories-grid">
+
+        <!-- Story 1 -->
+        <div class="story-card">
+          <div class="story-quote" data-i18n="stories.s1.quote">"I opened this lab because my son had nowhere that truly challenged him. Three years later, he qualified for VEX Worlds — and I had 130 students whose parents thank me every single week."</div>
+          <div class="story-owner">
+            <div class="story-avatar">S</div>
+            <div class="story-owner-info">
+              <strong data-i18n="stories.s1.name">Sarah L.</strong>
+              <span data-i18n="stories.s1.loc">Frisco, Texas · Lab Owner since 2021</span>
+            </div>
+          </div>
+          <div class="story-wins">
+            <div class="win-item">
+              <span class="win-icon">👩‍👦</span>
+              <div>
+                <div class="win-label" data-i18n="stories.win.family">Family Win</div>
+                <div class="win-desc" data-i18n="stories.s1.win1">Left teaching. Now runs a thriving lab with her husband — and her own schedule.</div>
+              </div>
+            </div>
+            <div class="win-item">
+              <span class="win-icon">🏆</span>
+              <div>
+                <div class="win-label" data-i18n="stories.win.child">Child's Achievement</div>
+                <div class="win-desc" data-i18n="stories.s1.win2">Son qualified for VEX Robotics World Championship 2024.</div>
+              </div>
+            </div>
+            <div class="win-item">
+              <span class="win-icon">🌟</span>
+              <div>
+                <div class="win-label" data-i18n="stories.win.community">Community Impact</div>
+                <div class="win-desc" data-i18n="stories.s1.win3">130 students enrolled. Partnered with 3 local elementary schools.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 2 -->
+        <div class="story-card">
+          <div class="story-quote" data-i18n="stories.s2.quote">"I spent 10 years in tech. I saw what the future needed — but nothing around us gave kids real AI experience. So I built it myself. For my daughter. For Silicon Valley's next generation."</div>
+          <div class="story-owner">
+            <div class="story-avatar">M</div>
+            <div class="story-owner-info">
+              <strong data-i18n="stories.s2.name">Michael T.</strong>
+              <span data-i18n="stories.s2.loc">Cupertino, California · Lab Owner since 2020</span>
+            </div>
+          </div>
+          <div class="story-wins">
+            <div class="win-item">
+              <span class="win-icon">👨‍👧</span>
+              <div>
+                <div class="win-label" data-i18n="stories.win.family">Family Win</div>
+                <div class="win-desc" data-i18n="stories.s2.win1">Left a senior engineering role. Now builds curriculum with his daughter after school.</div>
+              </div>
+            </div>
+            <div class="win-item">
+              <span class="win-icon">🏆</span>
+              <div>
+                <div class="win-label" data-i18n="stories.win.child">Child's Achievement</div>
+                <div class="win-desc" data-i18n="stories.s2.win2">Daughter won regional AI competition. Now mentors younger Magikid students.</div>
+              </div>
+            </div>
+            <div class="win-item">
+              <span class="win-icon">🌟</span>
+              <div>
+                <div class="win-label" data-i18n="stories.win.community">Community Impact</div>
+                <div class="win-desc" data-i18n="stories.s2.win3">2 high school partnerships. Monthly parent AI workshops always fully booked.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 3 -->
+        <div class="story-card">
+          <div class="story-quote" data-i18n="stories.s3.quote">"We didn't just want a school for our kids — we wanted to build something still here when our grandkids are growing up. Magikid gave us the framework. We gave it our heart."</div>
+          <div class="story-owner">
+            <div class="story-avatar">J</div>
+            <div class="story-owner-info">
+              <strong data-i18n="stories.s3.name">Jenny &amp; David W.</strong>
+              <span data-i18n="stories.s3.loc">Castle Hill, Sydney · Lab Owners since 2019</span>
+            </div>
+          </div>
+          <div class="story-wins">
+            <div class="win-item">
+              <span class="win-icon">👨‍👩‍👧‍👦</span>
+              <div>
+                <div class="win-label" data-i18n="stories.win.family">Family Win</div>
+                <div class="win-desc" data-i18n="stories.s3.win1">A business built together. Both kids attend the lab. The whole family is invested.</div>
+              </div>
+            </div>
+            <div class="win-item">
+              <span class="win-icon">🏆</span>
+              <div>
+                <div class="win-label" data-i18n="stories.win.child">Child's Achievement</div>
+                <div class="win-desc" data-i18n="stories.s3.win2">Both children compete in Australia's national robotics championships annually.</div>
+              </div>
+            </div>
+            <div class="win-item">
+              <span class="win-icon">🌟</span>
+              <div>
+                <div class="win-label" data-i18n="stories.win.community">Community Impact</div>
+                <div class="win-desc" data-i18n="stories.s3.win3">First AI robotics lab in their suburb. Now the go-to STEM hub for the entire region.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="stories-cta">
+        <p data-i18n="stories.cta.text">Could your story be next?</p>
+        <a href="#contact" class="btn-primary" data-i18n="stories.cta.btn">Start Your Story →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION MANIFESTO -->
+  <section class="manifesto-section">
+    <div class="container">
+      <div class="manifesto-inner">
+        <div class="manifesto-left">
+          <div class="manifesto-year" data-i18n="manifesto.year">2009 → Now</div>
+          <h2 class="manifesto-headline" data-i18n="manifesto.headline">We Are Standing at a Turning Point in Human History.</h2>
+          <p class="manifesto-sub-quote" data-i18n="manifesto.sub.quote">Parents are a child's greatest teachers. The best ones don't just tell their children what the world is — they build them a better one.</p>
+        </div>
+        <div class="manifesto-right">
+          <p class="manifesto-p" data-i18n="manifesto.p1">AI is not a future subject. It is the present reality — reshaping every industry, every career, every classroom. The children growing up today will either shape that change, or be shaped by it.</p>
+          <p class="manifesto-p manifesto-highlight" data-i18n="manifesto.p2">We don't teach children <em>about</em> technology. We teach them to <em>build</em> it.</p>
+          <p class="manifesto-p" data-i18n="manifesto.p3">For 16 years, Magikid has prepared for this moment. The curriculum, the competitions, the community — everything was built for the world we are now living in. And we're looking for the people who know it.</p>
+          <div class="manifesto-cta-line">
+            <span data-i18n="manifesto.cta.pre">This isn't just a franchise.</span>
+            <a href="#contact" class="manifesto-cta-link" data-i18n="manifesto.cta.link">It's your place in history. →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section section-dark" id="why">
+    <div class="container">
+      <div class="section-tag" data-i18n="why.tag">Why Magikid</div>
+      <h2 class="section-title" data-i18n="why.title">What Makes Us Different</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">🤖</div>
+          <h3 data-i18n="why.c1.title">AI + Robotics Curriculum</h3>
+          <p data-i18n="why.c1.desc">Future-proof education combining AI systems, machine learning, humanoid robotics, and automation — not just coding classes.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🥇</div>
+          <h3 data-i18n="why.c2.title">Proven Competition Results</h3>
+          <p data-i18n="why.c2.desc">Our students dominate VEX Robotics, NASA Space Apps, AI Olympics, and international competitions. A track record parents trust.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🎓</div>
+          <h3 data-i18n="why.c3.title">World-Class Training</h3>
+          <p data-i18n="why.c3.desc">Comprehensive onboarding and ongoing coaching from our global head coach team. You don't need a robotics background.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📱</div>
+          <h3 data-i18n="why.c4.title">Proprietary Technology</h3>
+          <p data-i18n="why.c4.desc">Our in-house MagiCode platform and LMS system give your lab a technological edge no competitor can match.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📋</div>
+          <h3 data-i18n="why.c5.title">FDD Registered &amp; Legally Compliant</h3>
+          <p data-i18n="why.c5.desc">Magikid holds an official FDD (Franchise Disclosure Document) registration in the United States — fully verified and transparent for serious investors.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📈</div>
+          <h3 data-i18n="why.c6.title">Growing Market</h3>
+          <p data-i18n="why.c6.desc">The K–12 AI education market is projected to grow 14% annually through 2030. Be early. Be positioned. Be Magikid.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section section-accent" id="stats">
+    <div class="container">
+      <div class="stats-row">
+        <div class="big-stat">
+          <span class="big-num">25<span class="big-plus">+</span></span>
+          <span class="big-label" data-i18n="stats.labs">Global Labs</span>
+        </div>
+        <div class="big-stat">
+          <span class="big-num">20K<span class="big-plus">+</span></span>
+          <span class="big-label" data-i18n="stats.families">Families Worldwide</span>
+        </div>
+        <div class="big-stat">
+          <span class="big-num">5K<span class="big-plus">+</span></span>
+          <span class="big-label" data-i18n="stats.curriculum">Curriculum Modules</span>
+        </div>
+        <div class="big-stat">
+          <span class="big-num">11</span>
+          <span class="big-label" data-i18n="stats.years">Years of Brand Trust</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS MAP -->
+  <section class="section" id="locations">
+    <div class="container">
+      <div class="section-tag" data-i18n="loc.tag">Global Presence</div>
+      <h2 class="section-title" data-i18n="loc.title">Our Labs Around the World</h2>
+      <p class="section-sub" data-i18n="loc.sub">25+ locations and growing. Find a lab near you — or discover where the next opportunity could be.</p>
+
+      <!-- Territory Checker -->
+      <div class="territory-checker" id="territory-checker">
+        <div class="tc-header">
+          <span class="tc-icon">📍</span>
+          <div>
+            <h3 class="tc-title" data-i18n="loc.tc.title">Check Territory Availability</h3>
+            <p class="tc-desc" data-i18n="loc.tc.desc">Each franchise territory is protected — no two locations within 5 miles. Enter your city or address to check availability.</p>
+          </div>
+        </div>
+        <div class="tc-input-row">
+          <input type="text" id="tc-input" class="tc-input" placeholder="Enter city or address…" data-i18n-placeholder="loc.tc.placeholder" />
+          <button class="tc-btn" id="tc-btn" data-i18n="loc.tc.btn">Check</button>
+        </div>
+        <div class="tc-result" id="tc-result" style="display:none;"></div>
+      </div>
+
+      <div id="map"></div>
+      <div class="location-list" id="location-list"></div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="section section-dark" id="support">
+    <div class="container">
+      <div class="section-tag" data-i18n="sup.tag">Franchise Support</div>
+      <h2 class="section-title" data-i18n="sup.title">Everything You Need to Succeed</h2>
+      <div class="support-grid">
+        <div class="support-item">
+          <div class="support-num">01</div>
+          <h3 data-i18n="sup.i1.title">Full Curriculum Package</h3>
+          <p data-i18n="sup.i1.desc">5,000+ project-based modules for ages 5–18. Updated regularly with new AI and robotics content.</p>
+        </div>
+        <div class="support-item">
+          <div class="support-num">02</div>
+          <h3 data-i18n="sup.i2.title">Teacher Training Program</h3>
+          <p data-i18n="sup.i2.desc">Comprehensive initial training plus ongoing professional development from our global coaching team.</p>
+        </div>
+        <div class="support-item">
+          <div class="support-num">03</div>
+          <h3 data-i18n="sup.i3.title">LMS &amp; Technology Platform</h3>
+          <p data-i18n="sup.i3.desc">Proprietary Lab Management System for class scheduling, student tracking, and parent communication.</p>
+        </div>
+        <div class="support-item">
+          <div class="support-num">04</div>
+          <h3 data-i18n="sup.i4.title">Marketing &amp; Brand Materials</h3>
+          <p data-i18n="sup.i4.desc">Full brand kit, local marketing templates, social media assets, and enrollment campaign support.</p>
+        </div>
+        <div class="support-item">
+          <div class="support-num">05</div>
+          <h3 data-i18n="sup.i5.title">Competition Access</h3>
+          <p data-i18n="sup.i5.desc">Exclusive access to VEX Robotics events, NASA Space Apps, AI Olympics, and Magikid global championships.</p>
+        </div>
+        <div class="support-item">
+          <div class="support-num">06</div>
+          <h3 data-i18n="sup.i6.title">Ongoing Coaching</h3>
+          <p data-i18n="sup.i6.desc">Direct support from global head coaches. Site visits, curriculum reviews, and performance guidance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-tag" data-i18n="proc.tag">How to Join</div>
+      <h2 class="section-title" data-i18n="proc.title">Your Path to Opening a Magikid Lab</h2>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3 data-i18n="proc.s1.title">Submit Inquiry</h3>
+            <p data-i18n="proc.s1.desc">Fill out our franchise application form. Tell us about yourself, your city, and your goals.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3 data-i18n="proc.s2.title">Discovery Call</h3>
+            <p data-i18n="proc.s2.desc">A 30-minute call with our franchise team to answer questions and assess mutual fit.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3 data-i18n="proc.s3.title">Visit a Lab</h3>
+            <p data-i18n="proc.s3.desc">Come see a Magikid lab in action. Meet the team, observe classes, and experience the culture.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h3 data-i18n="proc.s4.title">Sign Agreement</h3>
+            <p data-i18n="proc.s4.desc">Finalize the franchise agreement and territory rights. Welcome to the Magikid family.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h3 data-i18n="proc.s5.title">Training &amp; Setup</h3>
+            <p data-i18n="proc.s5.desc">Intensive onboarding: curriculum, operations, technology, and teaching methodology.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <h3 data-i18n="proc.s6.title">Grand Opening</h3>
+            <p data-i18n="proc.s6.desc">Launch your lab with full HQ support. We're with you every step of the way.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / APPLY -->
+  <section class="section section-dark" id="contact">
+    <div class="container">
+      <div class="section-tag" data-i18n="contact.tag">Get Started</div>
+      <h2 class="section-title" data-i18n="contact.title">Apply for a Franchise</h2>
+      <p class="section-sub" data-i18n="contact.sub">Takes 60 seconds. Tell us who you are and where you want to open — our team will reach out within 48 hours.</p>
+      <div class="fdd-notice">
+        <span class="fdd-icon">📋</span>
+        <span data-i18n="contact.fdd">Magikid AI Robotics Lab is a registered franchise in the United States with an official Franchise Disclosure Document (FDD). You may request our FDD for full financial and operational transparency before signing any agreement.</span>
+      </div>
+      <div class="contact-wrap">
+        <form class="contact-form" id="inquiry-form">
+          <p class="form-intro" data-i18n="form.intro">Just the basics — we'll handle the rest.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name" data-i18n="form.name">Full Name *</label>
+              <input type="text" id="name" name="name" required placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label for="email" data-i18n="form.email">Email *</label>
+              <input type="email" id="email" name="email" required placeholder="your@email.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city" data-i18n="form.city">Target City / State *</label>
+              <input type="text" id="city" name="city" required placeholder="e.g. Austin, TX" />
+            </div>
+            <div class="form-group">
+              <label for="phone" data-i18n="form.phone">Phone <span class="form-optional" data-i18n="form.optional">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn-full" data-i18n="form.submit">Express My Interest →</button>
+          <p class="form-note" data-i18n="form.note">* We respect your privacy. Your information will only be used to contact you about the Magikid franchise opportunity.</p>
+          <div class="form-success" id="form-success" data-i18n="form.success">
+            Thank you! We've received your application and will be in touch within 48 hours.
+          </div>
+        </form>
+        <div class="contact-info">
+          <!-- Full questionnaire card -->
+          <div class="questionnaire-card">
+            <div class="qc-icon">📄</div>
+            <h3 class="qc-title" data-i18n="contact.qc.title">Full Application Package</h3>
+            <p class="qc-desc" data-i18n="contact.qc.desc">Ready to go deeper? Our detailed questionnaire covers your background, investment capacity, and market plan — and gives our team everything needed to move fast.</p>
+            <div class="qc-btns">
+              <a href="mailto:echo@magikid.com?subject=Full%20Application%20Request" class="qc-btn-primary" data-i18n="contact.qc.email">Request via Email</a>
+              <a href="#" class="qc-btn-secondary" data-i18n="contact.qc.download">Download PDF</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="ci-icon">📧</span>
+            <div><strong>Email</strong><br><a href="mailto:echo@magikid.com">echo@magikid.com</a></div>
+          </div>
+          <div class="contact-detail">
+            <span class="ci-icon">🌐</span>
+            <div><strong data-i18n="contact.website">Main Website</strong><br><a href="https://magikidlab.com" target="_blank">magikidlab.com</a></div>
+          </div>
+          <div class="contact-detail">
+            <span class="ci-icon">🤖</span>
+            <div><strong data-i18n="contact.ai">AI Platform</strong><br><a href="https://magikid.ai" target="_blank">magikid.ai</a></div>
+          </div>
+          <div class="social-links">
+            <a href="https://www.instagram.com/magikidroboticslab/" target="_blank" class="social-btn">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-text">Magikid</span>
+          <span class="logo-sub">AI Robotics Lab</span>
+          <p data-i18n="footer.tagline">Inspiring the next generation of innovators since 2015.</p>
+          <div class="footer-sites">
+            <a href="https://magikidlab.com" target="_blank">magikidlab.com</a>
+            <a href="https://magikid.ai" target="_blank">magikid.ai</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#achievements" data-i18n="nav.achievements">Achievements</a>
+          <a href="#why" data-i18n="nav.why">Why Us</a>
+          <a href="#locations" data-i18n="nav.locations">Locations</a>
+          <a href="#process" data-i18n="nav.process">Process</a>
+          <a href="#contact" data-i18n="nav.apply">Apply</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Magikid AI Robotics Lab. All rights reserved. | FDD Registered Franchise</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

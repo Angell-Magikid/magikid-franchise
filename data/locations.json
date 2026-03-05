@@ -1,0 +1,101 @@
+{
+  "regions": [
+    {
+      "country": "United States",
+      "flag": "us",
+      "areas": [
+        {
+          "name": "South California",
+          "cities": [
+            { "name": "Studio City", "lat": 34.1395, "lng": -118.3967 },
+            { "name": "Irvine", "lat": 33.6846, "lng": -117.8265 },
+            { "name": "San Marino", "lat": 34.1211, "lng": -118.1067 },
+            { "name": "Diamond Bar", "lat": 34.0286, "lng": -117.8103 },
+            { "name": "Chino Hills", "lat": 33.9898, "lng": -117.7298 },
+            { "name": "San Diego", "lat": 32.7157, "lng": -117.1611 },
+            { "name": "La Canada", "lat": 34.1997, "lng": -118.2003 },
+            { "name": "Arcadia", "lat": 34.1397, "lng": -118.0353 },
+            { "name": "Tustin", "lat": 33.7458, "lng": -117.8260 }
+          ]
+        },
+        {
+          "name": "North California",
+          "cities": [
+            { "name": "Fremont", "lat": 37.5485, "lng": -121.9886 },
+            { "name": "Pleasanton", "lat": 37.6624, "lng": -121.8747 },
+            { "name": "Cupertino", "lat": 37.3230, "lng": -122.0322 },
+            { "name": "Palo Alto", "lat": 37.4419, "lng": -122.1430 },
+            { "name": "Sunnyvale", "lat": 37.3688, "lng": -122.0363 }
+          ]
+        },
+        {
+          "name": "Texas",
+          "cities": [
+            { "name": "Highland Park / Dallas", "lat": 32.8313, "lng": -96.8011 },
+            { "name": "Frisco", "lat": 33.1507, "lng": -96.8236 },
+            { "name": "Sugar Land", "lat": 29.6196, "lng": -95.6349 },
+            { "name": "Cedar Park", "lat": 30.5052, "lng": -97.8203 }
+          ]
+        },
+        {
+          "name": "Massachusetts",
+          "cities": [
+            { "name": "Burlington / Boston", "lat": 42.5048, "lng": -71.1956 },
+            { "name": "Needham / Boston", "lat": 42.2793, "lng": -71.2342 }
+          ]
+        },
+        {
+          "name": "Michigan",
+          "cities": [
+            { "name": "Birmingham", "lat": 42.5467, "lng": -83.2113 }
+          ]
+        },
+        {
+          "name": "Washington",
+          "cities": [
+            { "name": "Redmond / Seattle", "lat": 47.6740, "lng": -122.1215 },
+            { "name": "Bellevue", "lat": 47.6101, "lng": -122.2015 }
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Australia",
+      "flag": "au",
+      "areas": [
+        {
+          "name": "New South Wales",
+          "cities": [
+            { "name": "Castle Hill / Sydney", "lat": -33.7297, "lng": 150.9983 },
+            { "name": "Pymble / Sydney", "lat": -33.7569, "lng": 151.1432 }
+          ]
+        }
+      ]
+    },
+    {
+      "country": "China",
+      "flag": "cn",
+      "areas": [
+        {
+          "name": "Shanghai",
+          "cities": [
+            { "name": "Shanghai (HQ)", "lat": 31.2304, "lng": 121.4737 }
+          ]
+        },
+        {
+          "name": "Beijing",
+          "cities": [
+            { "name": "Beijing", "lat": 39.9042, "lng": 116.4074 }
+          ]
+        },
+        {
+          "name": "Heilongjiang",
+          "cities": [
+            { "name": "Qunli Yuanda / Harbin", "lat": 45.8038, "lng": 126.5349 },
+            { "name": "Aijian / Harbin", "lat": 45.7590, "lng": 126.6450 }
+          ]
+        }
+      ]
+    }
+  ]
+}

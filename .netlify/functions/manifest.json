@@ -1,0 +1,1 @@
+{"functions":[{"bundler":"esbuild","buildData":{"runtimeAPIVersion":1},"mainFile":"/Users/kaigeliao/magikid-franchise/netlify/functions/inquiry.js","name":"inquiry","priority":10,"path":"/Users/kaigeliao/magikid-franchise/.netlify/functions/inquiry.zip","runtime":"js"}],"system":{"arch":"x64","platform":"darwin"},"timestamp":1772710122991,"version":1}

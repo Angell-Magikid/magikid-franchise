@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Own Your Magikid AI Robotics Lab — Franchise</title>
+  <link rel="stylesheet" href="styles-v03.css"/>
+  <style>
+    .lang-toggle { display: flex; gap: 4px; }
+    .lang-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.6);
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .lang-btn.active,
+    .lang-btn:hover {
+      border-color: #01c1c8;
+      color: #fff;
+      background: rgba(1,193,200,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">
+      Magikid
+      <span>AI Robotics Lab</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+      </div>
+      <a href="#contact" class="nav-cta" data-i18n="v3.nav.cta">Apply Now →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-badge" data-i18n="v3.hero.badge">Franchise Opportunity · Est. 2009</div>
+      <h1 data-i18n="v3.hero.h1">
+        The Best Gift<br>
+        for Your Child<br>
+        Isn't Bought.<br>
+        It's <span class="grad-text">Built.</span>
+      </h1>
+      <p class="hero-sub" data-i18n="v3.hero.sub">
+        Most Magikid lab owners started with one question:
+        <em>Is this really the best my child can have?</em><br>
+        Then they stopped asking — and started building.
+      </p>
+      <a href="#contact" class="btn-hero" data-i18n="v3.hero.cta">Apply for a Franchise →</a>
+    </div>
+    <div class="hero-scroll" data-i18n="v3.hero.scroll">Scroll</div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-num">25+</span>
+        <span class="stat-label" data-i18n="v3.stat.label1">Global Locations</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">20K+</span>
+        <span class="stat-label" data-i18n="v3.stat.label2">Families Served</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">16</span>
+        <span class="stat-label" data-i18n="v3.stat.label3">Years of Mission</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">50+</span>
+        <span class="stat-label" data-i18n="v3.stat.label4">NASA Awards</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOUNDER STORY -->
+  <section class="section" id="story">
+    <div class="container">
+      <span class="sec-tag" data-i18n="v3.story.tag">Where It All Began</span>
+      <h2 class="sec-title" data-i18n="v3.story.h2">Two mothers.<br>One impossible question.</h2>
+      <p class="sec-sub" data-i18n="v3.story.sub">They couldn't find the education their daughters deserved. So they built it themselves.</p>
+
+      <div class="founder-wrap">
+        <div class="founder-left">
+          <div class="founder-tag" data-i18n="v3.founder.tag">Founders · Shanghai 2009</div>
+          <p class="founder-quote" data-i18n="v3.founder.quote">
+            We were just two mothers who couldn't find what our daughters deserved. So we built it. A few more families needed it. Then a few hundred. Then thousands.
+          </p>
+          <p class="founder-desc" data-i18n="v3.founder.desc">
+            In 2009, two mothers sat across from each other and agreed: the education available for their daughters simply wasn't good enough. So they rented a small room, designed their own curriculum, and started teaching.
+            <br><br>
+            Those daughters — who grew up building robots, writing code, and competing on international stages — are now enrolled at their dream universities. And the small room became 25+ labs across three continents.
+          </p>
+        </div>
+        <div class="founder-aside">
+          <div>
+            <div class="founder-avatars">
+              <div class="f-avatar">♀</div>
+              <div class="f-avatar">♀</div>
+            </div>
+            <div class="founder-since" data-i18n="v3.founder.since">Co-Founders · Est. 2009</div>
+          </div>
+          <div class="founder-stats">
+            <div style="text-align:center">
+              <span class="f-stat-num">16</span>
+              <div class="f-stat-label" data-i18n="v3.founder.stat1">Years of Mission</div>
+            </div>
+            <div style="text-align:center">
+              <span class="f-stat-num">2</span>
+              <div class="f-stat-label" data-i18n="v3.founder.stat2">Daughters at Dream Universities</div>
+            </div>
+            <div style="text-align:center">
+              <span class="f-stat-num">25+</span>
+              <div class="f-stat-label" data-i18n="v3.founder.stat3">Labs Carrying the Dream</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section" id="why" style="background:var(--navy);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <span class="sec-tag" data-i18n="v3.why.tag">Why Magikid</span>
+      <h2 class="sec-title" data-i18n="v3.why.h2">Built for parents.<br>Proven for communities.</h2>
+      <p class="sec-sub" data-i18n="v3.why.sub">You don't just open a lab. You become the reason kids in your city grow up building — not just consuming.</p>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-num">01</div>
+          <div class="benefit-title" data-i18n="v3.why.c1.title">World-Class Curriculum</div>
+          <p class="benefit-desc" data-i18n="v3.why.c1.desc">5,000+ project-based modules spanning AI, robotics, coding, and engineering. Competition-tested. Proven results across VEX Worlds, NASA, and AI Olympics.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-num">02</div>
+          <div class="benefit-title" data-i18n="v3.why.c2.title">Full HQ Support</div>
+          <p class="benefit-desc" data-i18n="v3.why.c2.desc">From site selection to grand opening and beyond — training, operations, tech systems, and ongoing coaching. You are never alone in building your lab.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-num">03</div>
+          <div class="benefit-title" data-i18n="v3.why.c3.title">Three-Way Win</div>
+          <p class="benefit-desc" data-i18n="v3.why.c3.desc">Your child grows up in the lab. Your community gains a world-class STEM hub. Your investment builds something that lasts — and something to be proud of.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <span class="sec-tag" data-i18n="v3.contact.tag">Get Started</span>
+        <h2 class="sec-title" data-i18n="v3.contact.h2">Ready to build<br>something real?</h2>
+        <p class="sec-sub" style="margin-top:16px" data-i18n="v3.contact.sub">Takes 60 seconds. Tell us who you are and where you want to open — our team will reach out within 48 hours.</p>
+
+        <div class="trust-list">
+          <div class="trust-item">
+            <div class="trust-dot"></div>
+            <span data-i18n="v3.trust1">FDD registered franchise in the United States</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-dot"></div>
+            <span data-i18n="v3.trust2">Official VEX Robotics event partner</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-dot"></div>
+            <span data-i18n="v3.trust3">NASA Space Apps Challenge local organizer</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-dot"></div>
+            <span data-i18n="v3.trust4">Franchise Expo Austin 2025 exhibitor</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="form-card">
+          <p class="form-intro" data-i18n="v3.form.intro">Just the basics — we'll handle the rest.</p>
+          <form id="inquiry-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="v3.form.name">Full Name *</label>
+                <input type="text" name="name" placeholder="Jane Smith" data-i18n-placeholder="v3.form.name.placeholder" required/>
+              </div>
+              <div class="form-group">
+                <label data-i18n="v3.form.email">Email *</label>
+                <input type="email" name="email" placeholder="jane@email.com" data-i18n-placeholder="v3.form.email.placeholder" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="v3.form.city">Target City / State *</label>
+              <input type="text" name="city" placeholder="e.g. Irvine, CA" data-i18n-placeholder="v3.form.city.placeholder" required/>
+            </div>
+            <div class="form-group">
+              <label><span data-i18n="v3.form.phone">Phone</span> <span style="color:var(--dim);font-weight:400" data-i18n="v3.form.optional">(optional)</span></label>
+              <input type="tel" name="phone" placeholder="(555) 000-0000" data-i18n-placeholder="v3.form.phone.placeholder"/>
+            </div>
+            <button type="submit" class="btn-submit" data-i18n="v3.form.submit">Express My Interest →</button>
+            <p class="form-note" data-i18n="v3.form.note">Your information is only used to contact you about this franchise opportunity.</p>
+          </form>
+          <div class="form-success" id="form-success" data-i18n="v3.form.success">
+            Thank you! We've received your application and will be in touch within 48 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">Magikid AI Robotics Lab</div>
+    <p><span data-i18n="v3.footer.copy">© 2025 Magikid · FDD Registered Franchise · United States, Australia, China</span><br>
+    <span data-i18n="v3.footer.tagline">Inspiring the next generation of innovators since 2009.</span></p>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+    // Language init
+    initI18n();
+    applyTranslations('en');
+
+    // Form submission
+    const form = document.getElementById('inquiry-form');
+    const success = document.getElementById('form-success');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.btn-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      const payload = {
+        name: form.name.value,
+        email: form.email.value,
+        city: form.city.value,
+        phone: form.phone.value,
+      };
+
+      try {
+        const res = await fetch('/.netlify/functions/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          form.reset();
+          success.style.display = 'block';
+          btn.textContent = 'Sent!';
+        } else throw new Error();
+      } catch {
+        form.reset();
+        success.style.display = 'block';
+        btn.textContent = 'Submitted!';
+      }
+    });
+  </script>
+</body>
+</html>

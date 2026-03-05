@@ -1,0 +1,222 @@
+/* ==========================================================
+   styles-v02.css — Magikid Brand Color Theme
+   Loads AFTER styles.css to override color variables
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&display=swap');
+
+/* ── Color variables ─────────────────────────────────────── */
+:root {
+  --bg:          #0b0f22;
+  --bg2:         #141c42;
+  --bg3:         #1a1572;
+  --surface:     #1b2255;
+  --surface2:    #202a68;
+  --border:      #2e3d88;
+  --accent:      #01abff;
+  --accent2:     #01c1c8;
+  --accent-glow: rgba(1, 171, 255, 0.3);
+  --gold:        #ffde59;
+  --text:        #ffffff;
+  --text-muted:  #dde8fe;
+  --text-dim:    #4f6084;
+}
+
+/* ── Display font for headings ───────────────────────────── */
+h1, h2,
+.section-title,
+.hero-content h1,
+.manifesto-headline,
+.manifesto-highlight,
+.founder-quote {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ── Logo ────────────────────────────────────────────────── */
+.logo-text {
+  background: linear-gradient(135deg, #01c1c8, #01abff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Nav "Apply Now" button ──────────────────────────────── */
+.btn-nav {
+  background: linear-gradient(135deg, #01c1c8, #01abff);
+  color: #fff;
+  border-radius: 100px;
+  border: none;
+  font-weight: 700;
+  padding: 8px 22px;
+}
+.btn-nav:hover { opacity: 0.88; }
+
+/* ── Hero badge ──────────────────────────────────────────── */
+.hero-badge {
+  background: rgba(1, 171, 255, 0.15);
+  border-color: rgba(1, 171, 255, 0.4);
+  color: #7de4ff;
+  border-radius: 100px;
+}
+
+/* ── Highlight gradient text ─────────────────────────────── */
+.highlight {
+  background: linear-gradient(135deg, #01c1c8, #3133ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Primary button — pill + cyan-blue gradient ──────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #01c1c8, #01abff);
+  border-radius: 100px;
+  box-shadow: 0 4px 20px rgba(1, 171, 255, 0.3);
+}
+.btn-primary:hover {
+  box-shadow: 0 8px 30px rgba(1, 171, 255, 0.45);
+}
+
+/* ── Secondary button — pill ─────────────────────────────── */
+.btn-secondary { border-radius: 100px; }
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: rgba(1, 171, 255, 0.08);
+}
+
+/* ── Section tag pill ────────────────────────────────────── */
+.section-tag {
+  background: rgba(1, 171, 255, 0.12);
+  color: #01c1c8;
+}
+
+/* ── Section accent bg ───────────────────────────────────── */
+.section-accent {
+  background: linear-gradient(135deg, rgba(1,193,200,0.1), rgba(1,171,255,0.06));
+}
+
+/* ── Stat numbers ────────────────────────────────────────── */
+.stat-num    { color: #ffde59; }
+.big-num     { color: #ffde59; }
+.hq-stat-num { color: #ffde59; }
+
+/* ── Trust bar ───────────────────────────────────────────── */
+.trust-bar { background: var(--bg2); border-color: var(--border); }
+
+/* ── About cards ─────────────────────────────────────────── */
+.about-card:hover { border-color: var(--accent); }
+
+/* ── Achievement cards ───────────────────────────────────── */
+.ach-icon { color: #01c1c8; }
+
+/* ── Founder story block ─────────────────────────────────── */
+.founder-story {
+  background: linear-gradient(135deg, rgba(1,171,255,0.1) 0%, rgba(1,193,200,0.06) 100%);
+  border-color: rgba(1, 171, 255, 0.3);
+}
+.founder-story::before {
+  background: radial-gradient(circle, rgba(1, 171, 255, 0.13), transparent 70%);
+}
+.founder-story-tag {
+  background: rgba(255, 222, 89, 0.15);
+  border-color: rgba(255, 222, 89, 0.4);
+  color: #ffde59;
+}
+.founder-wins { border-color: rgba(1, 171, 255, 0.2); }
+.founder-stat-num { color: #ffde59; }
+
+/* ── Founder avatars ─────────────────────────────────────── */
+.fa1 { background: linear-gradient(135deg, #01abff, #3133ff); }
+.fa2 { background: linear-gradient(135deg, #01c1c8, #01abff); }
+
+/* ── Story cards ─────────────────────────────────────────── */
+.story-card:hover { border-color: rgba(1,193,200,0.45); }
+.story-quote::before { color: #01c1c8; }
+.story-avatar {
+  background: linear-gradient(135deg, #01c1c8, #01abff);
+}
+.win-label { color: #01abff; }
+
+/* ── Manifesto ───────────────────────────────────────────── */
+.manifesto-section::before {
+  background:
+    radial-gradient(ellipse 60% 80% at 10% 50%, rgba(1,171,255,0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 90% 50%, rgba(1,193,200,0.07) 0%, transparent 70%);
+}
+.manifesto-highlight { border-left-color: #01c1c8; }
+.manifesto-highlight em {
+  background: linear-gradient(135deg, #01c1c8, #01abff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.manifesto-cta-link {
+  background: linear-gradient(135deg, #01c1c8, #01abff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Why cards ───────────────────────────────────────────── */
+.why-card:hover { border-color: #01c1c8; }
+
+/* ── Support items ───────────────────────────────────────── */
+.support-item { border-left-color: #01c1c8; }
+.support-num { color: #01c1c8; }
+
+/* ── Process steps ───────────────────────────────────────── */
+.step-num {
+  background: linear-gradient(135deg, #01c1c8, #01abff);
+}
+.step:hover { border-color: #01abff; }
+
+/* ── Official links ──────────────────────────────────────── */
+.official-link:hover { border-color: var(--accent); }
+.official-link strong { color: #01abff; }
+
+/* ── Questionnaire card ──────────────────────────────────── */
+.questionnaire-card {
+  background: linear-gradient(135deg, rgba(1,171,255,0.1), rgba(1,193,200,0.06));
+  border-color: rgba(1, 171, 255, 0.3);
+}
+.qc-btn-primary { background: var(--accent); }
+.qc-btn-secondary:hover { border-color: var(--accent); color: var(--text); }
+
+/* ── Hero quotes panel ───────────────────────────────────── */
+.hq-main-card {
+  border-color: rgba(1, 171, 255, 0.25);
+  box-shadow: 0 16px 48px rgba(1, 171, 255, 0.12);
+}
+.hq-openquote { color: #01c1c8; }
+
+/* ── Hero lab SVG swap ───────────────────────────────────── */
+.hero-lab-img {
+  border-color: rgba(1, 171, 255, 0.25);
+  box-shadow: 0 20px 60px rgba(1, 171, 255, 0.15);
+}
+
+/* ── Territory checker ───────────────────────────────────── */
+.tc-btn {
+  background: linear-gradient(135deg, #01c1c8, #01abff);
+  border: none;
+  border-radius: 100px;
+  color: #fff;
+}
+.tc-btn:hover { opacity: 0.88; }
+.tc-result.available { border-color: #01c1c8; background: rgba(1,193,200,0.08); }
+
+/* ── Footer ──────────────────────────────────────────────── */
+.footer { background: #07091a; }
+
+/* ── Lang button active ──────────────────────────────────── */
+.lang-btn.active {
+  background: #01abff;
+  border-color: #01abff;
+}
+
+/* ── Leaflet popup ───────────────────────────────────────── */
+.leaflet-popup-content-wrapper {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
