@@ -325,14 +325,26 @@
       white-space: nowrap;
     }
     .badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-    .badge.new       { background: rgba(1,171,255,0.14); color: #7de4ff; }
-    .badge.new .badge-dot { background: var(--blue); }
-    .badge.contacted { background: rgba(255,222,89,0.14); color: var(--yellow); }
+    .badge.new                { background: rgba(1,171,255,0.14);  color: #7de4ff; }
+    .badge.new .badge-dot     { background: var(--blue); }
+    .badge.rfc_submitted      { background: rgba(255,222,89,0.14); color: var(--yellow); }
+    .badge.rfc_submitted .badge-dot { background: var(--yellow); }
+    .badge.meeting_scheduled  { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .badge.meeting_scheduled .badge-dot { background: #a855f7; }
+    .badge.meeting_completed  { background: rgba(1,193,200,0.15);  color: var(--cyan); }
+    .badge.meeting_completed .badge-dot { background: var(--cyan); }
+    .badge.fdd_sent           { background: rgba(251,146,60,0.15); color: #fdba74; }
+    .badge.fdd_sent .badge-dot { background: #f97316; }
+    .badge.receipt_received   { background: rgba(0,229,176,0.12);  color: var(--green); }
+    .badge.receipt_received .badge-dot { background: var(--green); }
+    .badge.signed             { background: rgba(250,204,21,0.15); color: #fde047; }
+    .badge.signed .badge-dot  { background: #eab308; }
+    .badge.closed             { background: rgba(255,77,109,0.12); color: #ff8fa3; }
+    .badge.closed .badge-dot  { background: var(--red); }
+    .badge.contacted          { background: rgba(255,222,89,0.14); color: var(--yellow); }
     .badge.contacted .badge-dot { background: var(--yellow); }
-    .badge.qualified { background: rgba(0,229,176,0.12); color: var(--green); }
+    .badge.qualified          { background: rgba(0,229,176,0.12);  color: var(--green); }
     .badge.qualified .badge-dot { background: var(--green); }
-    .badge.closed    { background: rgba(255,77,109,0.12); color: #ff8fa3; }
-    .badge.closed .badge-dot { background: var(--red); }
 
     /* Row actions */
     .row-actions { display: flex; gap: 6px; opacity: 0; transition: opacity 0.15s; }
@@ -894,14 +906,16 @@
       }
 
       leads = data.map(l => ({
-        id:     l.id,
-        name:   l.name,
-        email:  l.email,
-        phone:  l.phone || '',
-        city:   l.city,
-        status: l.status || 'new',
-        date:   l.created_at ? l.created_at.slice(0, 10) : '',
-        notes:  l.notes || '',
+        id:                  l.id,
+        name:                l.name,
+        email:               l.email,
+        phone:               l.phone || '',
+        city:                l.city,
+        status:              l.status || 'new',
+        date:                l.created_at ? l.created_at.slice(0, 10) : '',
+        notes:               l.notes || '',
+        fdd_sent_at:         l.fdd_sent_at || null,
+        receipt_received_at: l.receipt_received_at || null,
       }));
 
       updateStats();
@@ -921,7 +935,18 @@
     }
 
     // ── Render table ─────────────────────────────────────────────────────────
-    const labels = { new:'New', contacted:'Contacted', qualified:'Qualified', closed:'Closed' };
+    const labels = {
+      new:               'New',
+      rfc_submitted:     'RFC Submitted',
+      meeting_scheduled: 'Meeting Scheduled',
+      meeting_completed: 'Meeting Done',
+      fdd_sent:          'FDD Sent',
+      receipt_received:  'Receipt Received',
+      signed:            'Signed',
+      contacted:         'Contacted',
+      qualified:         'Qualified',
+      closed:            'Closed',
+    };
 
     function render(data) {
       const tbody = document.getElementById('leadsBody');
@@ -972,7 +997,43 @@
       const l = leads.find(x => x.id == id);
       if (!l) return;
       document.getElementById('panelName').textContent = l.name;
+
+      // Pipeline action block
+      let pipelineHtml = '';
+      if (l.status === 'meeting_scheduled') {
+        pipelineHtml = `
+          <div style="background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.3);border-radius:10px;padding:14px 16px;margin-bottom:16px">
+            <div style="font-size:0.75rem;font-weight:700;color:#d8b4fe;margin-bottom:8px">NEXT ACTION</div>
+            <button class="save-btn" style="background:linear-gradient(135deg,#a855f7,#7c3aed)" onclick="confirmMeeting('${e(l.id)}','${e(l.name)}','${e(l.email)}')">✓ Confirm Meeting Completed</button>
+          </div>`;
+      } else if (l.status === 'meeting_completed') {
+        pipelineHtml = `
+          <div style="background:rgba(1,193,200,0.1);border:1px solid rgba(1,193,200,0.3);border-radius:10px;padding:14px 16px;margin-bottom:16px">
+            <div style="font-size:0.75rem;font-weight:700;color:var(--cyan);margin-bottom:8px">NEXT ACTION</div>
+            <button class="save-btn" onclick="sendFdd('${e(l.id)}','${e(l.name)}','${e(l.email)}')">📄 Send FDD to Applicant</button>
+          </div>`;
+      } else if (l.status === 'fdd_sent') {
+        const sentAt  = l.fdd_sent_at ? new Date(l.fdd_sent_at) : null;
+        const daysLeft = sentAt ? Math.max(0, 14 - Math.floor((Date.now() - sentAt) / 86400000)) : '—';
+        const receiptUrl = `https://magikid-franchise.netlify.app/fdd-receipt.html?lid=${e(l.id)}`;
+        pipelineHtml = `
+          <div style="background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.3);border-radius:10px;padding:14px 16px;margin-bottom:16px">
+            <div style="font-size:0.75rem;font-weight:700;color:#fdba74;margin-bottom:6px">FDD SENT — AWAITING RECEIPT</div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">Days until signing allowed: <strong style="color:#fdba74">${daysLeft}</strong></div>
+            <button class="save-btn" style="background:rgba(251,146,60,0.2);border:1px solid rgba(251,146,60,0.4);color:#fdba74;margin-bottom:8px" onclick="sendReminder('${e(l.email)}','${e(l.name)}','${receiptUrl}')">🔔 Send Receipt Reminder</button>
+          </div>`;
+      } else if (l.status === 'receipt_received') {
+        const receivedAt = l.receipt_received_at ? new Date(l.receipt_received_at) : null;
+        const daysLeft   = receivedAt ? Math.max(0, 14 - Math.floor((Date.now() - receivedAt) / 86400000)) : '—';
+        pipelineHtml = `
+          <div style="background:rgba(0,229,176,0.1);border:1px solid rgba(0,229,176,0.3);border-radius:10px;padding:14px 16px;margin-bottom:16px">
+            <div style="font-size:0.75rem;font-weight:700;color:var(--green);margin-bottom:6px">✅ RECEIPT RECEIVED</div>
+            <div style="font-size:0.82rem;color:var(--muted)">Days until signing allowed: <strong style="color:var(--green)">${daysLeft}</strong></div>
+          </div>`;
+      }
+
       document.getElementById('panelBody').innerHTML = `
+        ${pipelineHtml}
         <div class="pf-label">Full Name</div><div class="pf-value">${e(l.name)}</div>
         <div class="pf-label">Email</div><div class="pf-value"><a href="mailto:${e(l.email)}">${e(l.email)}</a></div>
         <div class="pf-label">Phone</div><div class="pf-value">${l.phone ? `<a href="tel:${e(l.phone)}">${e(l.phone)}</a>` : '—'}</div>
@@ -981,10 +1042,14 @@
         <div class="panel-divider">CRM Actions</div>
         <div class="pf-label">Status</div>
         <select class="crm-select" id="panelStatus">
-          <option value="new"       ${l.status==='new'       ?'selected':''}>🔵 New</option>
-          <option value="contacted" ${l.status==='contacted' ?'selected':''}>🟡 Contacted</option>
-          <option value="qualified" ${l.status==='qualified' ?'selected':''}>🟢 Qualified</option>
-          <option value="closed"    ${l.status==='closed'    ?'selected':''}>🔴 Closed</option>
+          <option value="new"               ${l.status==='new'               ?'selected':''}>🔵 New</option>
+          <option value="rfc_submitted"     ${l.status==='rfc_submitted'     ?'selected':''}>📋 RFC Submitted</option>
+          <option value="meeting_scheduled" ${l.status==='meeting_scheduled' ?'selected':''}>📅 Meeting Scheduled</option>
+          <option value="meeting_completed" ${l.status==='meeting_completed' ?'selected':''}>✅ Meeting Done</option>
+          <option value="fdd_sent"          ${l.status==='fdd_sent'          ?'selected':''}>📄 FDD Sent</option>
+          <option value="receipt_received"  ${l.status==='receipt_received'  ?'selected':''}>✍ Receipt Received</option>
+          <option value="signed"            ${l.status==='signed'            ?'selected':''}>🎉 Signed</option>
+          <option value="closed"            ${l.status==='closed'            ?'selected':''}>🔴 Closed</option>
         </select>
         <div class="pf-label">Notes</div>
         <textarea class="notes-area" id="panelNotes" placeholder="Add notes about this lead…">${e(l.notes)}</textarea>
@@ -1020,6 +1085,77 @@
       }
       btn.disabled = false;
       btn.textContent = 'Save Changes';
+    }
+
+    // ── Pipeline Actions ──────────────────────────────────────────────────────
+    async function confirmMeeting(id, name, email) {
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+      const { error } = await _sb.from('leads')
+        .update({ status: 'meeting_completed' })
+        .eq('id', id);
+      if (error) {
+        alert('Error: ' + error.message);
+        btn.disabled = false;
+        btn.textContent = '✓ Confirm Meeting Completed';
+        return;
+      }
+      const lead = leads.find(l => l.id == id);
+      if (lead) lead.status = 'meeting_completed';
+      render(leads);
+      openPanel(id);
+    }
+
+    async function sendFdd(id, name, email) {
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch('/.netlify/functions/send-fdd', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lead_id: id, name, email }),
+        });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Send failed');
+        const lead = leads.find(l => l.id == id);
+        if (lead) { lead.status = 'fdd_sent'; lead.fdd_sent_at = new Date().toISOString(); }
+        render(leads);
+        openPanel(id);
+      } catch (err) {
+        alert('Error: ' + err.message);
+        btn.disabled = false;
+        btn.textContent = '📄 Send FDD to Applicant';
+      }
+    }
+
+    async function sendReminder(email, name, receiptUrl) {
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch('/.netlify/functions/send-reminder', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, name, receipt_url: receiptUrl }),
+        });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Send failed');
+        btn.textContent = '✓ Reminder Sent!';
+        btn.style.background = 'rgba(0,229,176,0.2)';
+        btn.style.color = 'var(--green)';
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = '🔔 Send Receipt Reminder';
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 3000);
+      } catch (err) {
+        alert('Error: ' + err.message);
+        btn.disabled = false;
+        btn.textContent = '🔔 Send Receipt Reminder';
+      }
     }
 
     function closePanel() {
