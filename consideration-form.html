@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request for Consideration — Magikid AI Robotics Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f6fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 18px 0;
+    }
+    .header-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #01c1c8, #01abff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo-sub {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
+    /* ── MAIN ── */
+    .container {
+      max-width: 800px;
+      margin: 32px auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ── FORM HEADER ── */
+    .form-header {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .form-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+    .form-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #3b82f6;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .form-intro {
+      font-size: 0.88rem;
+      color: #4b5563;
+      line-height: 1.7;
+    }
+    .mandatory-note {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-top: 12px;
+    }
+    .mandatory-note span { color: #ef4444; }
+
+    /* ── SECTION ── */
+    .section {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-header {
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 24px;
+    }
+    .section-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .section-body { padding: 24px; }
+
+    /* ── FORM FIELDS ── */
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .row.full { grid-template-columns: 1fr; }
+    .row.three { grid-template-columns: 1fr 1fr 1fr; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    label .req { color: #ef4444; margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: #111827;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #01abff;
+      box-shadow: 0 0 0 3px rgba(1,171,255,0.1);
+    }
+    input::placeholder, textarea::placeholder { color: #9ca3af; }
+    select { cursor: pointer; }
+    textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+
+    /* Number fields */
+    input[type="number"] { -moz-appearance: textfield; }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    /* Radio */
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding: 9px 0;
+    }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: #374151;
+      cursor: pointer;
+      font-weight: 400;
+    }
+    input[type="radio"] { width: 16px; height: 16px; cursor: pointer; accent-color: #01abff; }
+
+    /* Note box */
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: #92400e;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* Disclaimer */
+    .disclaimer-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      font-size: 0.82rem;
+      color: #4b5563;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .disclaimer-box strong { color: #111827; }
+
+    .sig-note {
+      font-size: 0.85rem;
+      color: #374151;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 20px 0;
+    }
+
+    /* Subsection label */
+    .subsection {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    /* ── SUBMIT ── */
+    .form-footer {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .submit-note { font-size: 0.8rem; color: #6b7280; }
+    .btn-group { display: flex; gap: 12px; }
+    .btn-submit {
+      background: linear-gradient(135deg, #01c1c8, #01abff);
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      padding: 11px 32px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-submit:hover { opacity: 0.85; }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-reset {
+      background: none;
+      border: 1px solid #d1d5db;
+      border-radius: 100px;
+      padding: 11px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: #6b7280;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .btn-reset:hover { border-color: #9ca3af; color: #374151; }
+
+    /* Success */
+    .success-screen {
+      display: none;
+      text-align: center;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 60px 32px;
+    }
+    .success-screen.show { display: block; }
+    .success-icon { font-size: 3rem; margin-bottom: 16px; }
+    .success-title { font-size: 1.3rem; font-weight: 700; color: #111827; margin-bottom: 8px; }
+    .success-text { font-size: 0.88rem; color: #6b7280; line-height: 1.6; }
+
+    /* Error */
+    .form-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: #b91c1c;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .form-error.show { display: block; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+      .row.three { grid-template-columns: 1fr; }
+      .form-footer { flex-direction: column; align-items: stretch; }
+      .btn-group { flex-direction: column; }
+      .btn-submit, .btn-reset { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-inner">
+      <div>
+        <div class="logo">Magikid AI Robotics Lab</div>
+        <div class="logo-sub">Franchise Application</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Form Header -->
+    <div class="form-header">
+      <div class="form-badge">Confidential</div>
+      <div class="form-title">Request for Consideration Form</div>
+      <p class="form-intro">
+        This Request for Consideration (RFC) form is an essential part of evaluating your qualifications
+        to be awarded a franchise. Please complete the entire form and give specific answers to all questions.
+        These questions are used to give us a composite view of each applicant so that we can more easily
+        understand the background of each candidate and move forward in the development process.
+        Please do not become discouraged if you do not presently have experience in all areas as we are
+        equally interested in finding people that want to learn and become part of the Magikid family.
+        All answers are held in confidence. The completion of this form does not obligate you in any way or manner.
+      </p>
+      <p class="mandatory-note">Fields marked with <span>*</span> are mandatory.</p>
+    </div>
+
+    <form id="rfcForm">
+
+      <!-- 1. Personal Information -->
+      <div class="section">
+        <div class="section-header"><div class="section-title">Personal Information</div></div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>First Name <span class="req">*</span></label>
+              <input type="text" name="first_name" required placeholder="Jane"/>
+            </div>
+            <div class="field">
+              <label>Last Name <span class="req">*</span></label>
+              <input type="text" name="last_name" required placeholder="Smith"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Address <span class="req">*</span></label>
+              <input type="text" name="address" required placeholder="123 Main Street"/>
+            </div>
+            <div class="field">
+              <label>City <span class="req">*</span></label>
+              <input type="text" name="city" required placeholder="Irvine"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>State / Province <span class="req">*</span></label>
+              <select name="state" required>
+                <option value="">Select State</option>
+                <option>Alabama</option><option>Alaska</option><option>Arizona</option>
+                <option>Arkansas</option><option>California</option><option>Colorado</option>
+                <option>Connecticut</option><option>Delaware</option><option>Florida</option>
+                <option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+                <option>Illinois</option><option>Indiana</option><option>Iowa</option>
+                <option>Kansas</option><option>Kentucky</option><option>Louisiana</option>
+                <option>Maine</option><option>Maryland</option><option>Massachusetts</option>
+                <option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+                <option>Missouri</option><option>Montana</option><option>Nebraska</option>
+                <option>Nevada</option><option>New Hampshire</option><option>New Jersey</option>
+                <option>New Mexico</option><option>New York</option><option>North Carolina</option>
+                <option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+                <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option>
+                <option>South Carolina</option><option>South Dakota</option><option>Tennessee</option>
+                <option>Texas</option><option>Utah</option><option>Vermont</option>
+                <option>Virginia</option><option>Washington</option><option>West Virginia</option>
+                <option>Wisconsin</option><option>Wyoming</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Zip / Postal Code <span class="req">*</span></label>
+              <input type="text" name="zip" required placeholder="92618"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Country <span class="req">*</span></label>
+              <select name="country" required>
+                <option value="">Select Country</option>
+                <option selected>United States</option>
+                <option>Australia</option>
+                <option>Canada</option>
+                <option>China</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Email <span class="req">*</span></label>
+              <input type="email" name="email" required placeholder="jane@email.com"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Cell / Mobile Phone</label>
+              <input type="tel" name="cell_phone" placeholder="(555) 000-0000"/>
+            </div>
+            <div class="field">
+              <label>Work Phone</label>
+              <input type="tel" name="work_phone" placeholder="(555) 000-0000"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>I am a citizen or permanent resident of <span class="req">*</span></label>
+              <select name="citizenship" required>
+                <option value="">Select</option>
+                <option>United States</option>
+                <option>Australia</option>
+                <option>Canada</option>
+                <option>China</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>I am a US Veteran or currently serving in the US Military</label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="veteran" value="Yes"/> Yes</label>
+                <label class="radio-label"><input type="radio" name="veteran" value="No" checked/> No</label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>How did you learn of Magikid's franchise opportunity? <span class="req">*</span></label>
+              <textarea name="how_learned" required placeholder="e.g. Social media, referral, web search…"></textarea>
+            </div>
+            <div class="field">
+              <label>Why are you interested in a Magikid franchise opportunity? <span class="req">*</span></label>
+              <textarea name="why_interested" required placeholder="Tell us about your motivation…"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Background and Experience -->
+      <div class="section">
+        <div class="section-header"><div class="section-title">Background and Experience</div></div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>Highest Education Level completed <span class="req">*</span></label>
+              <select name="education" required>
+                <option value="">Select</option>
+                <option>High School / GED</option>
+                <option>Some College</option>
+                <option>Associate's Degree</option>
+                <option>Bachelor's Degree</option>
+                <option>Master's Degree</option>
+                <option>Doctorate / PhD</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Professional Certifications</label>
+              <input type="text" name="certifications" placeholder="e.g. PMP, CPA, Teaching License…"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Education / experience working with children <span class="req">*</span></label>
+              <select name="children_experience" required>
+                <option value="">Select</option>
+                <option>None</option>
+                <option>Some experience</option>
+                <option>Moderate experience</option>
+                <option>Extensive experience</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Management experience <span class="req">*</span></label>
+              <select name="management_experience" required>
+                <option value="">Select</option>
+                <option>None</option>
+                <option>1–2 years</option>
+                <option>3–5 years</option>
+                <option>6–10 years</option>
+                <option>10+ years</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Community Involvement <span class="req">*</span></label>
+              <select name="community_involvement" required>
+                <option value="">Select</option>
+                <option>None</option>
+                <option>Minimal</option>
+                <option>Moderate</option>
+                <option>Extensive</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Franchise Industry experience <span class="req">*</span></label>
+              <select name="franchise_experience" required>
+                <option value="">Select</option>
+                <option>None</option>
+                <option>Franchisee (1 unit)</option>
+                <option>Franchisee (multiple units)</option>
+                <option>Franchisor experience</option>
+                <option>Other franchise industry experience</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>My enjoyment level of robotics is <span class="req">*</span></label>
+              <select name="robotics_enjoyment" required>
+                <option value="">Select</option>
+                <option>No interest</option>
+                <option>Mild interest</option>
+                <option>Moderate interest</option>
+                <option>Very interested</option>
+                <option>Passionate about it</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Brief history of your customer service / retail / franchise operations experience <span class="req">*</span></label>
+              <textarea name="operations_experience" required placeholder="Describe your relevant experience…"></textarea>
+            </div>
+          </div>
+          <div class="row full">
+            <div class="field">
+              <label>Have you or your spouse ever been charged or convicted of a felony or any child related crime? <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="felony" value="Yes" required/> Yes</label>
+                <label class="radio-label"><input type="radio" name="felony" value="No"/> No</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Business Ownership Experience -->
+      <div class="section">
+        <div class="section-header"><div class="section-title">Business Ownership Experience</div></div>
+        <div class="section-body">
+          <div class="row full">
+            <div class="field">
+              <label>Have you ever been self-employed or been a partner in a business? <span class="req">*</span></label>
+              <select name="self_employed" required>
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+          </div>
+          <div class="subsection">If self-employed or a business partner, please describe below:</div>
+          <div class="row">
+            <div class="field">
+              <label>Business Name</label>
+              <input type="text" name="business_name" placeholder="Business name"/>
+            </div>
+            <div class="field">
+              <label>Business Description</label>
+              <input type="text" name="business_description" placeholder="Brief description"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Ownership Date From</label>
+              <input type="date" name="ownership_from"/>
+            </div>
+            <div class="field">
+              <label>Ownership Date To</label>
+              <input type="date" name="ownership_to"/>
+            </div>
+          </div>
+          <hr class="divider"/>
+          <div class="row full">
+            <div class="field">
+              <label>Have you been involved in any mediation, arbitration or litigation in the last 10 years? <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="litigation" value="Yes" required/> Yes</label>
+                <label class="radio-label"><input type="radio" name="litigation" value="No"/> No</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Employment History -->
+      <div class="section">
+        <div class="section-header"><div class="section-title">Employment History</div></div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>Employer / Company Name</label>
+              <input type="text" name="employer1" placeholder="Company name"/>
+            </div>
+            <div class="field">
+              <label>Employer / Company Name 2</label>
+              <input type="text" name="employer2" placeholder="Company name"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Position</label>
+              <input type="text" name="position1" placeholder="Job title"/>
+            </div>
+            <div class="field">
+              <label>Position 2</label>
+              <input type="text" name="position2" placeholder="Job title"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Major Accomplishments</label>
+              <input type="text" name="accomplishments1" placeholder="Key achievements"/>
+            </div>
+            <div class="field">
+              <label>Major Accomplishments 2</label>
+              <input type="text" name="accomplishments2" placeholder="Key achievements"/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Additional work experience not already noted</label>
+              <textarea name="additional_experience" placeholder="Any other relevant experience…"></textarea>
+            </div>
+            <div class="field">
+              <label>Please paste a text version of your resume here</label>
+              <textarea name="resume_text" placeholder="Paste resume text…"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Financial Information -->
+      <div class="section">
+        <div class="section-header"><div class="section-title">Financial Information</div></div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>Do you meet the financial requirements? (min. $144,850 capital investment) <span class="req">*</span></label>
+              <select name="meets_financial" required>
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>With business partner contributions</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>How do you plan on funding? <span class="req">*</span></label>
+              <select name="funding_plan" required>
+                <option value="">Select</option>
+                <option>Cash / Liquid Assets</option>
+                <option>SBA Loan</option>
+                <option>Bank Loan</option>
+                <option>Investor / Partner</option>
+                <option>Retirement Funds (ROBS)</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Cash available to invest (Liquid Assets) <span class="req">*</span></label>
+              <select name="liquid_assets" required>
+                <option value="">Select</option>
+                <option>Under $50,000</option>
+                <option>$50,000 – $100,000</option>
+                <option>$100,000 – $150,000</option>
+                <option>$150,000 – $250,000</option>
+                <option>$250,000+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Total estimated net worth <span class="req">*</span></label>
+              <input type="text" name="net_worth" required placeholder="e.g. $500,000"/>
+            </div>
+          </div>
+
+          <div class="subsection">Assets ($)</div>
+          <div class="row three">
+            <div class="field">
+              <label>Cash</label>
+              <input type="number" name="asset_cash" value="0" min="0" step="0.01"/>
+            </div>
+            <div class="field">
+              <label>Savings / Loans Receivable</label>
+              <input type="number" name="asset_savings" value="0" min="0" step="0.01"/>
+            </div>
+            <div class="field">
+              <label>Real Estate (Home)</label>
+              <input type="number" name="asset_real_estate_home" value="0" min="0" step="0.01"/>
+            </div>
+          </div>
+          <div class="row three">
+            <div class="field">
+              <label>Real Estate (Other)</label>
+              <input type="number" name="asset_real_estate_other" value="0" min="0" step="0.01"/>
+            </div>
+            <div class="field">
+              <label>Other Assets</label>
+              <input type="number" name="asset_other" value="0" min="0" step="0.01"/>
+            </div>
+            <div class="field"></div>
+          </div>
+
+          <div class="subsection">Liabilities ($)</div>
+          <div class="row three">
+            <div class="field">
+              <label>Notes Payable to Banks</label>
+              <input type="number" name="liability_bank" value="0" min="0" step="0.01"/>
+            </div>
+            <div class="field">
+              <label>Mortgage (Home)</label>
+              <input type="number" name="liability_mortgage" value="0" min="0" step="0.01"/>
+            </div>
+            <div class="field">
+              <label>Notes Payable to Others</label>
+              <input type="number" name="liability_other_notes" value="0" min="0" step="0.01"/>
+            </div>
+          </div>
+          <div class="row three">
+            <div class="field">
+              <label>Other Debt / Liabilities</label>
+              <input type="number" name="liability_other" value="0" min="0" step="0.01"/>
+            </div>
+            <div class="field"></div>
+            <div class="field"></div>
+          </div>
+
+          <hr class="divider"/>
+          <div class="note-box">
+            <strong>Note:</strong> We do not check credit at this point in the process. This information is only to help us in our continued discussions with you.
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Have bankruptcy proceedings ever been instituted by or against you, your spouse or any company owned by either of you? <span class="req">*</span></label>
+              <select name="bankruptcy" required>
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>To your knowledge, your credit rating is <span class="req">*</span></label>
+              <select name="credit_rating" required>
+                <option value="">Select</option>
+                <option>Excellent (750+)</option>
+                <option>Good (700–749)</option>
+                <option>Fair (650–699)</option>
+                <option>Poor (below 650)</option>
+                <option>Unknown</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Business Partners -->
+      <div class="section">
+        <div class="section-header"><div class="section-title">Business Partners</div></div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>Will you devote your full time and attention to operating the Magikid Franchise? <span class="req">*</span></label>
+              <select name="full_time" required>
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Part-time initially</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Marital Status <span class="req">*</span></label>
+              <select name="marital_status" required>
+                <option value="">Select</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Divorced</option>
+                <option>Widowed</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Do you plan to have business partners? <span class="req">*</span></label>
+              <select name="has_partners" required>
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Possibly</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Will your spouse be active in the operation of the franchise? <span class="req">*</span></label>
+              <select name="spouse_active" required>
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>N/A</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Timeframe and Areas of Interest -->
+      <div class="section">
+        <div class="section-header"><div class="section-title">Timeframe and Areas of Interest</div></div>
+        <div class="section-body">
+          <div class="row full">
+            <div class="field">
+              <label>What is your time frame for the opening of your Magikid center? <span class="req">*</span></label>
+              <select name="timeframe" required>
+                <option value="">Select</option>
+                <option>Within 6 months</option>
+                <option>6–12 months</option>
+                <option>1–2 years</option>
+                <option>2+ years</option>
+                <option>Just exploring</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Geographical area of interest 1 <span class="req">*</span></label>
+              <input type="text" name="geo_interest_1" required placeholder="e.g. Irvine, CA"/>
+            </div>
+            <div class="field">
+              <label>Geographical area of interest 2</label>
+              <input type="text" name="geo_interest_2" placeholder="e.g. Cupertino, CA"/>
+            </div>
+          </div>
+          <div class="row full">
+            <div class="field">
+              <label>Would you be interested in discussing other areas if the above are not available?</label>
+              <select name="other_areas">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Maybe</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Disclaimer + Signature -->
+      <div class="section">
+        <div class="section-header"><div class="section-title">Franchise Offering Disclaimer</div></div>
+        <div class="section-body">
+          <div class="disclaimer-box">
+            <strong>This Request for Consideration is not an offering.</strong> This information is not intended as an offer to sell, or the solicitation of an offer to buy, a franchise. It is for information purposes only. Currently, the following states regulate the offer and sale of franchises: California, Hawaii, Illinois, Indiana, Maryland, Michigan, Minnesota, New York, North Dakota, Oregon, Rhode Island, South Dakota, Virginia, Washington, and Wisconsin. If you are a resident of or want to locate a franchise in one of these states, we will not offer you a franchise unless and until we have complied with applicable pre-sale registration and disclosure requirements in your state. In addition, in New York an offering can only be made by a prospectus filed first with the Department of Law of the State of New York. Such filing does not constitute approval by the Department of Law. <strong>Minnesota Registration File Number F-4730.</strong>
+          </div>
+
+          <div class="section-header" style="margin: 0 -24px 24px; padding: 14px 24px;"><div class="section-title">RFC Signature and Date</div></div>
+
+          <p class="sig-note">I acknowledge that all information provided in this Request for Consideration form is true and correct to the best of my knowledge.</p>
+
+          <div class="row">
+            <div class="field">
+              <label>Date <span class="req">*</span></label>
+              <input type="date" name="signature_date" required/>
+            </div>
+            <div class="field">
+              <label>Applicant Signature (type full name) <span class="req">*</span></label>
+              <input type="text" name="signature" required placeholder="Jane Smith"/>
+            </div>
+          </div>
+
+          <div class="form-error" id="formError">Please fill in all required fields before submitting.</div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="form-footer">
+        <p class="submit-note">Your information is held in strict confidence.</p>
+        <div class="btn-group">
+          <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+          <button type="submit" class="btn-submit" id="submitBtn">Submit Application →</button>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Success -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Application Submitted!</div>
+      <p class="success-text">
+        Thank you for completing the Request for Consideration form.<br/>
+        Our team will review your application and be in touch shortly.
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    const form   = document.getElementById('rfcForm');
+    const errEl  = document.getElementById('formError');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Set today's date as default
+    const today = new Date().toISOString().split('T')[0];
+    document.querySelector('[name="signature_date"]').value = today;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errEl.classList.remove('show');
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+
+      const data = {};
+      new FormData(form).forEach((val, key) => { data[key] = val; });
+
+      try {
+        const res = await fetch('/.netlify/functions/rfc-submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          document.getElementById('successScreen').classList.add('show');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const err = await res.json().catch(() => ({}));
+          errEl.textContent = err.error || 'Submission failed. Please try again.';
+          errEl.classList.add('show');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Application →';
+        }
+      } catch {
+        errEl.textContent = 'Network error. Please check your connection and try again.';
+        errEl.classList.add('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application →';
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (confirm('Reset all fields?')) {
+        form.reset();
+        document.querySelector('[name="signature_date"]').value = today;
+      }
+    });
+  </script>
+
+</body>
+</html>
