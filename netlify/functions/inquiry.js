@@ -46,7 +46,7 @@ exports.handler = async (event) => {
       },
       body: JSON.stringify({
         from: process.env.FROM_EMAIL || 'Magikid Franchise <noreply@magikid.com>',
-        to: [process.env.NOTIFY_EMAIL || 'echo@magikid.com'],
+        to: (process.env.NOTIFY_EMAIL || 'echo@magikid.com').split(',').map(e => e.trim()),
         subject: `New Franchise Inquiry — ${name} (${city})`,
         html: buildEmailHtml({ name, email, phone, city }),
       }),
