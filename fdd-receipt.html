@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FDD Receipt — Magikid Franchising Inc.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f6fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 18px 0;
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #01c1c8, #01abff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo-sub { font-size: 0.72rem; color: #9ca3af; font-weight: 500; }
+
+    .container {
+      max-width: 760px;
+      margin: 32px auto;
+      padding: 0 24px 60px;
+    }
+
+    /* Document card */
+    .doc-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 48px 56px;
+      margin-bottom: 24px;
+    }
+
+    .doc-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .doc-title p { font-size: 0.95rem; color: #374151; }
+    .doc-title strong { font-size: 1.1rem; display: block; margin-top: 2px; }
+
+    .doc-body p {
+      font-size: 0.88rem;
+      color: #374151;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .doc-body p strong { color: #111827; }
+
+    /* Issuance info */
+    .issuance {
+      margin: 20px 0 12px;
+      font-size: 0.88rem;
+      color: #374151;
+      line-height: 1.8;
+    }
+
+    /* Tables */
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 0.84rem;
+    }
+    .doc-table th {
+      background: #f9fafb;
+      border: 1px solid #d1d5db;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 600;
+      color: #374151;
+    }
+    .doc-table td {
+      border: 1px solid #d1d5db;
+      padding: 8px 12px;
+      color: #4b5563;
+      vertical-align: top;
+    }
+
+    .exhibits-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 0.84rem;
+    }
+    .exhibits-table td {
+      border: 1px solid #d1d5db;
+      padding: 7px 12px;
+      color: #4b5563;
+      width: 50%;
+    }
+
+    .received-text {
+      font-size: 0.88rem;
+      color: #374151;
+      margin: 20px 0 12px;
+      line-height: 1.8;
+    }
+
+    /* Signature section */
+    .sig-section {
+      margin-top: 32px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 28px;
+    }
+    .sig-note {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .sig-note strong { color: #374151; }
+
+    .sig-block {
+      margin-bottom: 32px;
+      padding: 20px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+    }
+    .sig-block-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .sig-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    label .req { color: #ef4444; margin-left: 2px; }
+
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: #111827;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus {
+      border-color: #01abff;
+      box-shadow: 0 0 0 3px rgba(1,171,255,0.1);
+    }
+
+    /* Signature canvas */
+    .canvas-wrap {
+      position: relative;
+      margin-top: 4px;
+    }
+    .canvas-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .clear-btn {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    .clear-btn:hover { color: #ef4444; }
+
+    canvas {
+      width: 100%;
+      height: 110px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+    }
+    canvas.signed { border-color: #01abff; }
+    .canvas-hint {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    /* Return note */
+    .return-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.84rem;
+      color: #92400e;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* Form error */
+    .form-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: #b91c1c;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .form-error.show { display: block; }
+
+    /* Footer */
+    .form-footer {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .submit-note { font-size: 0.8rem; color: #6b7280; }
+    .btn-submit {
+      background: linear-gradient(135deg, #01c1c8, #01abff);
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      padding: 12px 36px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-submit:hover { opacity: 0.85; }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Success */
+    .success-screen {
+      display: none;
+      text-align: center;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 60px 32px;
+    }
+    .success-screen.show { display: block; }
+    .success-icon { font-size: 3rem; margin-bottom: 16px; }
+    .success-title { font-size: 1.3rem; font-weight: 700; color: #111827; margin-bottom: 8px; }
+    .success-text { font-size: 0.88rem; color: #6b7280; line-height: 1.6; }
+
+    @media (max-width: 600px) {
+      .doc-card { padding: 24px 20px; }
+      .sig-row { grid-template-columns: 1fr; }
+      .form-footer { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-inner">
+      <div class="logo">Magikid AI Robotics Lab</div>
+      <div class="logo-sub">FDD Receipt</div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <form id="receiptForm">
+
+      <div class="doc-card">
+
+        <!-- Title -->
+        <div class="doc-title">
+          <p>Magikid Franchising Inc.</p>
+          <strong>RECEIPT</strong>
+        </div>
+
+        <!-- Body text -->
+        <div class="doc-body">
+          <p>This Disclosure Document summarizes certain provisions of the Franchise Agreement and other information in plain language. Read this Disclosure Document and all the agreements carefully.</p>
+
+          <p>If Magikid Franchising Inc. offers you a franchise, we must provide this Disclosure Document to you 14 calendar days before you sign a binding agreement with, or make a payment to, us or an affiliate of ours in connection with the proposed franchise sale, or sooner if required by applicable law.</p>
+
+          <p>Applicable state laws in New York and Rhode Island require that we give you this document at the earlier of the first personal meeting or 10 business days before the execution of the franchise or other agreements or the payment of any consideration that relates to the franchise relationship. Michigan requires that we give you this Disclosure Document at least 10 business days before the signing of any binding franchise or other agreement, or the payment of any consideration, whichever occurs first.</p>
+
+          <p>If Magikid Franchising Inc. does not deliver this Disclosure Document on time or if it contains a false or misleading statement, or a material omission, a violation of federal law and state law may have occurred and should be reported to the Federal Trade Commission, Washington, D.C. 20580 and the applicable state administrator identified in <u>Exhibit A</u> of this Disclosure Document. We authorize the respective state agencies identified in <u>Exhibit B</u> of this Disclosure Document to receive service of process for us in the particular state.</p>
+        </div>
+
+        <!-- Issuance -->
+        <div class="issuance">
+          <p>The Issuance Date of this Disclosure Document is: <strong>April 10, 2025</strong><br/>
+          The franchise sellers for this offering are:</p>
+        </div>
+
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Principal Business Address</th>
+              <th>Telephone Number</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Angell You</td>
+              <td>9244 Prestmont Place, Suite 304, Frisco, Texas 75035</td>
+              <td>(818) 942-3366</td>
+            </tr>
+            <tr>
+              <td>Echo You</td>
+              <td>9244 Prestmont Place, Suite 304, Frisco, Texas 75035</td>
+              <td>(818) 942-3366</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Received text -->
+        <p class="received-text">I received a Disclosure Document issued on April 10, 2025 that included the following exhibits:</p>
+
+        <table class="exhibits-table">
+          <tbody>
+            <tr>
+              <td>A. List of State Administrators</td>
+              <td>G. List of Franchisees</td>
+            </tr>
+            <tr>
+              <td>B. List of Agents for Service of Process</td>
+              <td>H. List of Franchisees Who Have Left the System</td>
+            </tr>
+            <tr>
+              <td>C. Operations Manual Table of Contents</td>
+              <td>I. State Specific Addenda</td>
+            </tr>
+            <tr>
+              <td>D. Financial Statements</td>
+              <td>J. State Effective Dates</td>
+            </tr>
+            <tr>
+              <td>E. Franchise Agreement</td>
+              <td>K. Receipts</td>
+            </tr>
+            <tr>
+              <td>F. Multi-Unit Development Agreement</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Return note -->
+        <div class="return-note">
+          <strong>Please sign this copy of the receipt, date your signature, and return it to Magikid Franchising Inc., 9244 Prestmont Place, Suite 304, Frisco, Texas 75035.</strong>
+        </div>
+
+        <!-- Signature section -->
+        <div class="sig-section">
+          <p class="sig-note">Please complete both signature fields below. Your digital signature carries the same legal weight as a handwritten signature under the Electronic Signatures in Global and National Commerce Act (E-SIGN).</p>
+
+          <!-- Signature 1 -->
+          <div class="sig-block">
+            <div class="sig-block-title">Applicant Signature</div>
+            <div class="sig-row">
+              <div class="field">
+                <label>Date <span class="req">*</span></label>
+                <input type="date" name="sig1_date" id="sig1Date" required/>
+              </div>
+              <div class="field">
+                <label>Print Name <span class="req">*</span></label>
+                <input type="text" name="sig1_name" id="sig1Name" required placeholder="Your full legal name"/>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <div class="canvas-label">
+                <span>Signature <span style="color:#ef4444">*</span></span>
+                <button type="button" class="clear-btn" onclick="clearCanvas('sig1Canvas')">Clear</button>
+              </div>
+              <canvas id="sig1Canvas" width="700" height="110"></canvas>
+              <p class="canvas-hint">Sign above using your mouse or finger</p>
+            </div>
+          </div>
+
+          <!-- Signature 2 (optional for spouse/partner) -->
+          <div class="sig-block">
+            <div class="sig-block-title">Co-Applicant Signature <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9ca3af">(if applicable)</span></div>
+            <div class="sig-row">
+              <div class="field">
+                <label>Date</label>
+                <input type="date" name="sig2_date" id="sig2Date"/>
+              </div>
+              <div class="field">
+                <label>Print Name</label>
+                <input type="text" name="sig2_name" id="sig2Name" placeholder="Co-applicant full name (optional)"/>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <div class="canvas-label">
+                <span>Signature</span>
+                <button type="button" class="clear-btn" onclick="clearCanvas('sig2Canvas')">Clear</button>
+              </div>
+              <canvas id="sig2Canvas" width="700" height="110"></canvas>
+              <p class="canvas-hint">Sign above using your mouse or finger</p>
+            </div>
+          </div>
+
+          <div class="form-error" id="formError">Please complete all required fields and provide your signature.</div>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="form-footer">
+        <p class="submit-note">Your receipt will be sent to Magikid Franchising Inc. upon submission.</p>
+        <button type="submit" class="btn-submit" id="submitBtn">Submit Receipt →</button>
+      </div>
+
+    </form>
+
+    <!-- Success -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Receipt Submitted!</div>
+      <p class="success-text">
+        Thank you. Your signed FDD receipt has been received by Magikid Franchising Inc.<br/>
+        We will be in touch within 14 calendar days to proceed with the franchise agreement.
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    // ── Signature Canvas ──────────────────────────────────────────────────────
+    function initCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      // Retina support
+      const ratio = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width  = canvas.offsetWidth  * ratio;
+      canvas.height = canvas.offsetHeight * ratio;
+      ctx.scale(ratio, ratio);
+
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth   = 2;
+      ctx.lineCap     = 'round';
+      ctx.lineJoin    = 'round';
+
+      let drawing = false;
+      let lastX = 0, lastY = 0;
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const src = e.touches ? e.touches[0] : e;
+        return {
+          x: (src.clientX - r.left),
+          y: (src.clientY - r.top),
+        };
+      }
+
+      function start(e) {
+        e.preventDefault();
+        drawing = true;
+        const { x, y } = getPos(e);
+        lastX = x; lastY = y;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+      }
+
+      function move(e) {
+        e.preventDefault();
+        if (!drawing) return;
+        const { x, y } = getPos(e);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        lastX = x; lastY = y;
+        canvas.classList.add('signed');
+      }
+
+      function end(e) { drawing = false; }
+
+      canvas.addEventListener('mousedown',  start);
+      canvas.addEventListener('mousemove',  move);
+      canvas.addEventListener('mouseup',    end);
+      canvas.addEventListener('mouseleave', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove',  move,  { passive: false });
+      canvas.addEventListener('touchend',   end);
+    }
+
+    function clearCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.classList.remove('signed');
+    }
+
+    function isCanvasEmpty(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      return !data.some(channel => channel !== 0);
+    }
+
+    function getCanvasDataURL(canvasId) {
+      return document.getElementById(canvasId).toDataURL('image/png');
+    }
+
+    initCanvas('sig1Canvas');
+    initCanvas('sig2Canvas');
+
+    // Set today's date
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('sig1Date').value = today;
+
+    // ── Form Submit ───────────────────────────────────────────────────────────
+    const form      = document.getElementById('receiptForm');
+    const errEl     = document.getElementById('formError');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Get lead_id from URL param (e.g. ?lid=xxx)
+    const urlParams = new URLSearchParams(window.location.search);
+    const leadId    = urlParams.get('lid') || '';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errEl.classList.remove('show');
+
+      const sig1Name = document.getElementById('sig1Name').value.trim();
+      const sig1Date = document.getElementById('sig1Date').value;
+
+      if (!sig1Name || !sig1Date) {
+        errEl.textContent = 'Please fill in your name and date.';
+        errEl.classList.add('show');
+        return;
+      }
+
+      if (isCanvasEmpty('sig1Canvas')) {
+        errEl.textContent = 'Please provide your signature in the signature field.';
+        errEl.classList.add('show');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+
+      const payload = {
+        lead_id:   leadId,
+        sig1_name: sig1Name,
+        sig1_date: sig1Date,
+        sig1_img:  getCanvasDataURL('sig1Canvas'),
+        sig2_name: document.getElementById('sig2Name').value.trim(),
+        sig2_date: document.getElementById('sig2Date').value,
+        sig2_img:  isCanvasEmpty('sig2Canvas') ? '' : getCanvasDataURL('sig2Canvas'),
+      };
+
+      try {
+        const res = await fetch('/.netlify/functions/fdd-receipt-submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          document.getElementById('successScreen').classList.add('show');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const err = await res.json().catch(() => ({}));
+          errEl.textContent = err.error || 'Submission failed. Please try again.';
+          errEl.classList.add('show');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Receipt →';
+        }
+      } catch {
+        errEl.textContent = 'Network error. Please check your connection and try again.';
+        errEl.classList.add('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Receipt →';
+      }
+    });
+  </script>
+
+</body>
+</html>
