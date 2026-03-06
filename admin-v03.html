@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Magikid Admin v0.3</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -599,9 +600,96 @@
         right: -100%;
       }
     }
+
+    /* ── AUTH OVERLAY ── */
+    #loginOverlay {
+      position: fixed; inset: 0;
+      background: var(--deep);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #loginOverlay.hidden { display: none; }
+    .login-card {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+    .login-logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px;
+    }
+    .login-sub {
+      font-size: 0.72rem;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+    .login-input {
+      width: 100%;
+      background: var(--deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.88rem;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.15s;
+    }
+    .login-input:focus { border-color: var(--blue); }
+    .login-input::placeholder { color: var(--dim); }
+    .login-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      padding: 12px;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: opacity 0.15s;
+    }
+    .login-btn:hover { opacity: 0.85; }
+    .login-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .login-error {
+      color: var(--red);
+      font-size: 0.8rem;
+      margin-top: 12px;
+      min-height: 20px;
+    }
   </style>
 </head>
 <body>
+
+  <!-- AUTH OVERLAY -->
+  <div id="loginOverlay">
+    <div class="login-card">
+      <div class="login-logo">Magikid</div>
+      <div class="login-sub">Admin Panel</div>
+      <input class="login-input" type="email" id="loginEmail" placeholder="Email address" autocomplete="email"/>
+      <input class="login-input" type="password" id="loginPassword" placeholder="Password" autocomplete="current-password"/>
+      <button class="login-btn" id="loginBtn">Sign In</button>
+      <div class="login-error" id="loginError"></div>
+    </div>
+  </div>
 
   <!-- SIDEBAR OVERLAY (mobile) -->
   <div class="sb-overlay" id="sbOverlay"></div>
@@ -628,11 +716,12 @@
     </nav>
     <div class="sb-footer">
       <div class="admin-pill">
-        <div class="admin-av">EC</div>
-        <div>
-          <div class="admin-name">Echo</div>
+        <div class="admin-av" id="adminAv">EC</div>
+        <div style="flex:1">
+          <div class="admin-name" id="adminName">Admin</div>
           <div class="admin-role">Administrator</div>
         </div>
+        <button id="logoutBtn" title="Sign out" style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:1.1rem;padding:4px;line-height:1;">⏻</button>
       </div>
     </div>
   </aside>
@@ -739,64 +828,148 @@
   </div>
 
   <script>
-    const leads = [
-      { id:1,  name:'Jennifer Chen',  email:'jennifer.chen@gmail.com',  phone:'(626) 555-0142', city:'Arcadia, CA',        status:'new',       date:'2026-03-04', notes:'' },
-      { id:2,  name:'David Park',     email:'dpark@outlook.com',        phone:'(408) 555-0287', city:'Cupertino, CA',      status:'qualified', date:'2026-03-03', notes:'Has 2 kids age 10 & 12. Visited Diamond Bar lab.' },
-      { id:3,  name:'Lisa Wang',      email:'lisa.wang88@gmail.com',    phone:'',               city:'Frisco, TX',         status:'contacted', date:'2026-03-03', notes:'Sent intro deck. Following up Friday.' },
-      { id:4,  name:'Michael Torres', email:'mtorres@yahoo.com',        phone:'(214) 555-0391', city:'Highland Park, TX',  status:'new',       date:'2026-03-02', notes:'' },
-      { id:5,  name:'Amy Zhang',      email:'amy.zhang@hotmail.com',    phone:'(617) 555-0468', city:'Needham, MA',        status:'new',       date:'2026-03-01', notes:'' },
-      { id:6,  name:'Kevin Liu',      email:'kevinliu2024@gmail.com',   phone:'(425) 555-0512', city:'Bellevue, WA',       status:'qualified', date:'2026-02-28', notes:'Background in finance. Strong fit.' },
-      { id:7,  name:'Rachel Kim',     email:'rachelkim@me.com',         phone:'(949) 555-0634', city:'Irvine, CA',         status:'contacted', date:'2026-02-26', notes:'' },
-      { id:8,  name:'Steven Nguyen',  email:'s.nguyen@gmail.com',       phone:'(281) 555-0719', city:'Sugar Land, TX',     status:'closed',    date:'2026-02-24', notes:'Went with competitor.' },
-      { id:9,  name:'Vivian Huang',   email:'vivian.h@stanford.edu',    phone:'(650) 555-0823', city:'Palo Alto, CA',      status:'qualified', date:'2026-02-22', notes:'Opens after graduating May 2026.' },
-      { id:10, name:'James Patel',    email:'jamespatel@biz.com',       phone:'(248) 555-0944', city:'Birmingham, MI',     status:'new',       date:'2026-02-20', notes:'' },
-      { id:11, name:'Sophie Lin',     email:'sophie.lin@gmail.com',     phone:'(310) 555-0156', city:'Studio City, CA',    status:'contacted', date:'2026-02-18', notes:'' },
-      { id:12, name:'Robert Chang',   email:'rchang.biz@gmail.com',     phone:'(732) 555-0267', city:'Burlington, MA',     status:'new',       date:'2026-02-15', notes:'' },
-    ];
+    // ── Supabase init ────────────────────────────────────────────────────────
+    const SUPABASE_URL = 'https://celxiwbhpxrkadnhhhwy.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_peW9RrkPrRXLhXBAhITX1A_EKKUZbkT';
+    const _sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    let leads = [];
+
+    // ── Auth ─────────────────────────────────────────────────────────────────
+    async function init() {
+      const { data: { session } } = await _sb.auth.getSession();
+      if (session) {
+        showApp(session.user);
+        await loadLeads();
+      }
+      // loginOverlay is visible by default; hidden only on auth success
+    }
+
+    function showApp(user) {
+      document.getElementById('loginOverlay').classList.add('hidden');
+      const email = user?.email || 'Admin';
+      const initials = email.slice(0, 2).toUpperCase();
+      document.getElementById('adminAv').textContent = initials;
+      document.getElementById('adminName').textContent = email.split('@')[0];
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const email    = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const errEl    = document.getElementById('loginError');
+      const btn      = document.getElementById('loginBtn');
+      errEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+      const { data, error } = await _sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = error.message;
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      } else {
+        showApp(data.user);
+        await loadLeads();
+      }
+    });
+
+    document.getElementById('loginPassword').addEventListener('keydown', ev => {
+      if (ev.key === 'Enter') document.getElementById('loginBtn').click();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await _sb.auth.signOut();
+      location.reload();
+    });
+
+    // ── Load Leads ───────────────────────────────────────────────────────────
+    async function loadLeads() {
+      const { data, error } = await _sb
+        .from('leads')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Failed to load leads:', error.message);
+        return;
+      }
+
+      leads = data.map(l => ({
+        id:     l.id,
+        name:   l.name,
+        email:  l.email,
+        phone:  l.phone || '',
+        city:   l.city,
+        status: l.status || 'new',
+        date:   l.created_at ? l.created_at.slice(0, 10) : '',
+        notes:  l.notes || '',
+      }));
+
+      updateStats();
+      render(leads);
+    }
+
+    function updateStats() {
+      const total     = leads.length;
+      const newCount  = leads.filter(l => l.status === 'new').length;
+      const qualified = leads.filter(l => l.status === 'qualified').length;
+      const vals = document.querySelectorAll('.sc-value');
+      if (vals[0]) vals[0].textContent = total;
+      if (vals[1]) vals[1].textContent = newCount;
+      if (vals[2]) vals[2].textContent = qualified;
+      const badge = document.querySelector('.sb-badge');
+      if (badge) badge.textContent = newCount;
+    }
+
+    // ── Render table ─────────────────────────────────────────────────────────
     const labels = { new:'New', contacted:'Contacted', qualified:'Qualified', closed:'Closed' };
 
     function render(data) {
       const tbody = document.getElementById('leadsBody');
+      if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--dim)">No leads found.</td></tr>`;
+        document.getElementById('pgInfo').textContent = 'No leads';
+        return;
+      }
       tbody.innerHTML = data.map(l => `
-        <tr data-id="${l.id}" style="cursor:pointer">
-          <td>
-            <div class="td-name">${e(l.name)}</div>
-          </td>
+        <tr data-id="${e(l.id)}" style="cursor:pointer">
+          <td><div class="td-name">${e(l.name)}</div></td>
           <td>
             <div><a class="email-link" href="mailto:${e(l.email)}">${e(l.email)}</a></div>
             <div class="td-sub">${l.phone ? `<a href="tel:${e(l.phone)}">${e(l.phone)}</a>` : '—'}</div>
           </td>
           <td style="color:var(--muted)">${e(l.city)}</td>
-          <td><span class="badge ${l.status}"><span class="badge-dot"></span>${labels[l.status]}</span></td>
+          <td><span class="badge ${e(l.status)}"><span class="badge-dot"></span>${labels[l.status] || l.status}</span></td>
           <td style="color:var(--dim);font-size:0.78rem">${l.date}</td>
           <td>
             <div class="row-actions">
-              <button class="action-btn" onclick="openPanel(${l.id});event.stopPropagation()">View</button>
-              <button class="action-btn danger" onclick="event.stopPropagation()">Delete</button>
+              <button class="action-btn" onclick="openPanel('${e(l.id)}');event.stopPropagation()">View</button>
             </div>
           </td>
         </tr>
       `).join('');
       tbody.querySelectorAll('tr[data-id]').forEach(r => {
-        r.addEventListener('click', ev => { if (!ev.target.closest('button')) openPanel(+r.dataset.id); });
+        r.addEventListener('click', ev => { if (!ev.target.closest('button')) openPanel(r.dataset.id); });
       });
+      document.getElementById('pgInfo').textContent = `Showing ${data.length} of ${leads.length} leads`;
     }
 
+    // ── Filter ───────────────────────────────────────────────────────────────
     function filter() {
       const q = document.getElementById('searchInput').value.toLowerCase();
       const s = document.getElementById('statusFilter').value;
-      const f = leads.filter(l => (!s || l.status === s) && (!q || l.name.toLowerCase().includes(q) || l.email.toLowerCase().includes(q) || l.city.toLowerCase().includes(q)));
+      const f = leads.filter(l =>
+        (!s || l.status === s) &&
+        (!q || l.name.toLowerCase().includes(q) || l.email.toLowerCase().includes(q) || l.city.toLowerCase().includes(q))
+      );
       render(f);
-      document.getElementById('pgInfo').textContent = `Showing ${Math.min(f.length, 12)} of ${f.length} leads`;
     }
 
     document.getElementById('searchInput').addEventListener('input', filter);
     document.getElementById('statusFilter').addEventListener('change', filter);
-    render(leads);
 
+    // ── Detail Panel ─────────────────────────────────────────────────────────
     function openPanel(id) {
-      const l = leads.find(x => x.id === id);
+      const l = leads.find(x => x.id == id);
       if (!l) return;
       document.getElementById('panelName').textContent = l.name;
       document.getElementById('panelBody').innerHTML = `
@@ -807,23 +980,46 @@
         <div class="pf-label">Submitted</div><div class="pf-value">${l.date}</div>
         <div class="panel-divider">CRM Actions</div>
         <div class="pf-label">Status</div>
-        <select class="crm-select">
+        <select class="crm-select" id="panelStatus">
           <option value="new"       ${l.status==='new'       ?'selected':''}>🔵 New</option>
           <option value="contacted" ${l.status==='contacted' ?'selected':''}>🟡 Contacted</option>
           <option value="qualified" ${l.status==='qualified' ?'selected':''}>🟢 Qualified</option>
           <option value="closed"    ${l.status==='closed'    ?'selected':''}>🔴 Closed</option>
         </select>
         <div class="pf-label">Notes</div>
-        <textarea class="notes-area" placeholder="Add notes about this lead…">${e(l.notes)}</textarea>
-        <button class="save-btn">Save Changes</button>
-        <div class="hint">Syncs to Supabase when backend is connected.</div>
+        <textarea class="notes-area" id="panelNotes" placeholder="Add notes about this lead…">${e(l.notes)}</textarea>
+        <button class="save-btn" id="saveBtn" onclick="savePanel('${e(l.id)}')">Save Changes</button>
+        <div class="hint" id="saveHint"></div>
       `;
       document.getElementById('panelActions').innerHTML = `
         <a class="pan-btn" href="mailto:${e(l.email)}">✉ Email</a>
-        ${l.phone ? `<a class="pan-btn" href="tel:${e(l.phone)}">📞 Call</a>` : '<button class="pan-btn" onclick="navigator.clipboard.writeText(\''+e(l.email)+'\')">📋 Copy Email</button>'}
+        ${l.phone ? `<a class="pan-btn" href="tel:${e(l.phone)}">📞 Call</a>` : `<button class="pan-btn" onclick="navigator.clipboard.writeText('${e(l.email)}')">📋 Copy Email</button>`}
       `;
       document.getElementById('panel').classList.add('open');
       document.getElementById('overlay').classList.add('show');
+    }
+
+    async function savePanel(id) {
+      const status = document.getElementById('panelStatus').value;
+      const notes  = document.getElementById('panelNotes').value;
+      const btn    = document.getElementById('saveBtn');
+      const hint   = document.getElementById('saveHint');
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+      const { error } = await _sb.from('leads').update({ status }).eq('id', id);
+      if (error) {
+        hint.style.color = 'var(--red)';
+        hint.textContent = 'Save failed: ' + error.message;
+      } else {
+        hint.style.color = 'var(--green)';
+        hint.textContent = '✓ Saved!';
+        const lead = leads.find(l => l.id == id);
+        if (lead) { lead.status = status; lead.notes = notes; }
+        render(leads);
+        setTimeout(() => { hint.textContent = ''; }, 2000);
+      }
+      btn.disabled = false;
+      btn.textContent = 'Save Changes';
     }
 
     function closePanel() {
@@ -833,8 +1029,8 @@
     document.getElementById('panelClose').addEventListener('click', closePanel);
     document.getElementById('overlay').addEventListener('click', closePanel);
 
-    // Mobile sidebar toggle
-    const sidebar  = document.getElementById('sidebar');
+    // ── Mobile sidebar toggle ─────────────────────────────────────────────────
+    const sidebar   = document.getElementById('sidebar');
     const sbOverlay = document.getElementById('sbOverlay');
     document.getElementById('sbToggle').addEventListener('click', () => {
       sidebar.classList.toggle('open');
@@ -846,8 +1042,11 @@
     });
 
     function e(s) {
-      return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
+
+    // ── Start ─────────────────────────────────────────────────────────────────
+    init();
   </script>
 </body>
 </html>
