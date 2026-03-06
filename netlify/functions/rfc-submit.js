@@ -55,6 +55,27 @@ exports.handler = async (event) => {
     console.error('Admin email failed:', err.message);
   }
 
+  // Send scheduling email to applicant
+  const calendlyUrl = 'https://calendly.com/echojiayou6/magikid-franchise-business';
+  try {
+    const schedRes = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: process.env.FROM_EMAIL || 'Magikid Franchise <noreply@magikid.com>',
+        to: [email],
+        subject: 'Schedule Your Magikid Franchise Discovery Call',
+        html: buildSchedulingEmail({ first_name, calendlyUrl }),
+      }),
+    });
+    if (!schedRes.ok) console.error('Scheduling email error:', await schedRes.text());
+  } catch (err) {
+    console.error('Scheduling email failed:', err.message);
+  }
+
   return {
     statusCode: 200,
     headers: { 'Content-Type': 'application/json' },
@@ -92,4 +113,38 @@ function buildAdminEmail(d) {
 function esc(str) {
   return String(str || '')
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function buildSchedulingEmail({ first_name, calendlyUrl }) {
+  return `<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"></head>
+<body style="font-family:Arial,sans-serif;background:#f4f4f8;margin:0;padding:24px">
+  <div style="background:#fff;border-radius:12px;padding:40px;max-width:560px;margin:0 auto;box-shadow:0 2px 12px rgba(0,0,0,0.08)">
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-size:22px;font-weight:900;color:#01abff">Magikid AI Robotics Lab</div>
+    </div>
+    <h2 style="color:#1a1a2e;font-size:20px;margin:0 0 12px">Hi ${esc(first_name)}, your application is received!</h2>
+    <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 16px">
+      Thank you for completing the Request for Consideration form. Our team has reviewed your submission
+      and we'd love to connect with you for a <strong>Discovery Call</strong> to discuss the Magikid
+      franchise opportunity in more detail.
+    </p>
+    <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 28px">
+      Please use the link below to choose a time that works best for you:
+    </p>
+    <div style="text-align:center;margin:28px 0">
+      <a href="${calendlyUrl}" style="display:inline-block;background:linear-gradient(135deg,#01c1c8,#01abff);color:#fff;text-decoration:none;padding:14px 36px;border-radius:100px;font-weight:700;font-size:15px">Schedule My Discovery Call →</a>
+    </div>
+    <p style="color:#6b7280;font-size:13px;line-height:1.7;margin:0 0 8px">
+      If none of the available times work for you, simply reply to this email and we'll find a time that fits your schedule.
+    </p>
+    <p style="color:#4b5563;font-size:13px">We look forward to speaking with you!</p>
+    <p style="color:#1a1a2e;font-size:13px;font-weight:600;margin-top:16px">— The Magikid Franchise Team</p>
+    <div style="margin-top:32px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:11px;color:#aaa;text-align:center">
+      Magikid AI Robotics Lab · magikid.com
+    </div>
+  </div>
+</body>
+</html>`;
 }
