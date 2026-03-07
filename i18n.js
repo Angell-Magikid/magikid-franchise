@@ -227,7 +227,7 @@ const translations = {
     'v3.form.submit': 'Express My Interest →',
     'v3.form.note': 'Your information is only used to contact you about this franchise opportunity.',
     'v3.form.success': 'Thank you! We\'ve received your application and will be in touch within 48 hours.',
-    'v3.footer.copy': '© 2025 Magikid · FDD Registered Franchise · United States, Australia, China',
+    'v3.footer.copy': '© 2026 Magikid · FDD Registered Franchise · United States, Australia, China',
     'v3.footer.tagline': 'Inspiring the next generation of innovators since 2009.',
   },
 
@@ -477,7 +477,7 @@ const translations = {
     'v3.form.submit': '表达加盟意向 →',
     'v3.form.note': '您的信息仅用于 Magikid 加盟机会的沟通联系。',
     'v3.form.success': '感谢您的申请！我们已收到您的信息，将在 48 小时内与您联系。',
-    'v3.footer.copy': '© 2025 Magikid · FDD 注册连锁品牌 · 美国、澳洲、中国',
+    'v3.footer.copy': '© 2026 Magikid · FDD 注册连锁品牌 · 美国、澳洲、中国',
     'v3.footer.tagline': '自 2009 年起，激励下一代创新者。',
   }
 };
