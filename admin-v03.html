@@ -1015,7 +1015,7 @@
       } else if (l.status === 'fdd_sent') {
         const sentAt  = l.fdd_sent_at ? new Date(l.fdd_sent_at) : null;
         const daysLeft = sentAt ? Math.max(0, 14 - Math.floor((Date.now() - sentAt) / 86400000)) : '—';
-        const receiptUrl = `https://magikid-franchise.netlify.app/fdd-receipt.html?lid=${e(l.id)}`;
+        const receiptUrl = `${window.location.origin}/fdd-receipt.html?lid=${e(l.id)}`;
         pipelineHtml = `
           <div style="background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.3);border-radius:10px;padding:14px 16px;margin-bottom:16px">
             <div style="font-size:0.75rem;font-weight:700;color:#fdba74;margin-bottom:6px">FDD SENT — AWAITING RECEIPT</div>
