@@ -597,7 +597,7 @@
       };
 
       try {
-        const res = await fetch('/.netlify/functions/fdd-receipt-submit', {
+        const res = await fetch('/functions/fdd-receipt-submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),

@@ -933,7 +933,7 @@
       new FormData(form).forEach((val, key) => { data[key] = val; });
 
       try {
-        const res = await fetch('/.netlify/functions/rfc-submit', {
+        const res = await fetch('/functions/rfc-submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data),

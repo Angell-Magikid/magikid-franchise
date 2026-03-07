@@ -1112,7 +1112,7 @@
       btn.disabled = true;
       btn.textContent = 'Sending…';
       try {
-        const res = await fetch('/.netlify/functions/send-fdd', {
+        const res = await fetch('/functions/send-fdd', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ lead_id: id, name, email }),
@@ -1135,7 +1135,7 @@
       btn.disabled = true;
       btn.textContent = 'Sending…';
       try {
-        const res = await fetch('/.netlify/functions/send-reminder', {
+        const res = await fetch('/functions/send-reminder', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, name, receipt_url: receiptUrl }),
