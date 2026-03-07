@@ -10,6 +10,21 @@ export async function onRequestGet(context) {
   }
 
   const supabase = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_KEY);
+  const now = new Date().toISOString();
+
+  // Auto-complete meetings where meeting_at has passed
+  const { data: pastMeetings } = await supabase
+    .from('leads')
+    .select('id')
+    .eq('status', 'meeting_scheduled')
+    .lt('meeting_at', now)
+    .not('meeting_at', 'is', null);
+  if (pastMeetings && pastMeetings.length > 0) {
+    for (const lead of pastMeetings) {
+      await supabase.from('leads').update({ status: 'meeting_completed' }).eq('id', lead.id);
+    }
+    console.log(`Auto-completed ${pastMeetings.length} meeting(s).`);
+  }
 
   const cutoff = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
 

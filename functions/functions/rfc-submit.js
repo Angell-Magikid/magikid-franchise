@@ -21,6 +21,17 @@ export async function onRequestPost(context) {
   const { error: dbError } = await supabase.from('rfc_submissions').insert({ ...data });
   if (dbError) console.error('Supabase insert error:', dbError.message);
 
+  // Auto-update lead status to rfc_submitted by email match
+  const { data: matchedLeads } = await supabase
+    .from('leads')
+    .select('id')
+    .eq('email', email)
+    .order('created_at', { ascending: false })
+    .limit(1);
+  if (matchedLeads && matchedLeads.length > 0) {
+    await supabase.from('leads').update({ status: 'rfc_submitted' }).eq('id', matchedLeads[0].id);
+  }
+
   // Admin notification
   try {
     const adminRes = await fetch('https://api.resend.com/emails', {
@@ -37,7 +48,7 @@ export async function onRequestPost(context) {
   } catch (err) { console.error('Admin email failed:', err.message); }
 
   // Scheduling email to applicant
-  const calendlyUrl = 'https://calendly.com/echojiayou6/magikid-franchise-business';
+  const calendlyUrl = `https://calendly.com/echojiayou6/magikid-franchise-business?utm_source=magikid&utm_content=${encodeURIComponent(email)}`;
   try {
     const schedRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
