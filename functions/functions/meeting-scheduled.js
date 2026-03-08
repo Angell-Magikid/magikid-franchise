@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 export async function onRequestGet(context) {
   const { request, env } = context;
   const url = new URL(request.url);
-  const email = url.searchParams.get('utm_content');
+  const email = url.searchParams.get('invitee_email');
   const eventEndTime = url.searchParams.get('event_end_time'); // Calendly passes this
   const siteUrl = env.SITE_URL || 'https://franchise.magikid.com';
 
