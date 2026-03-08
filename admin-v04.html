@@ -301,10 +301,9 @@
     </div>
     <nav class="sb-nav">
       <span class="sb-section">Overview</span>
-      <a class="sb-item active" href="#">📋 Leads <span class="sb-badge" id="sbBadge">0</span></a>
+      <a class="sb-item active" id="navLeads" onclick="showView('leads')">📋 Leads <span class="sb-badge" id="sbBadge">0</span></a>
       <span class="sb-section">Settings</span>
-      <a class="sb-item" href="#">✉ Email Templates</a>
-      <a class="sb-item" href="#">⚙ Site Settings</a>
+      <a class="sb-item" id="navSettings" onclick="showView('settings')">⚙ Settings</a>
     </nav>
     <div class="sb-footer">
       <div class="admin-pill">
@@ -331,7 +330,7 @@
       </div>
     </div>
 
-    <div class="page">
+    <div class="page" id="viewLeads">
       <!-- Stat cards -->
       <div class="stats-grid">
         <div class="sc c1"><div class="sc-label">Total Leads</div><div class="sc-value" id="statTotal">—</div><div class="sc-delta">all time</div></div>
@@ -384,6 +383,27 @@
         </div>
       </div>
     </div>
+
+    <!-- ── SETTINGS VIEW ── -->
+    <div class="page" id="viewSettings" style="display:none">
+      <div style="max-width:600px">
+        <div style="font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:24px">⚙ Settings</div>
+
+        <!-- Lawyer Emails -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:20px">
+          <div style="font-size:0.8rem;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Franchise Attorneys</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px;line-height:1.6">
+            When a client submits their signing information, the system automatically emails these addresses. Separate multiple emails with a comma.
+          </div>
+          <div style="font-size:0.75rem;font-weight:600;color:var(--dim);margin-bottom:6px">Attorney Email(s)</div>
+          <textarea id="settingLawyerEmail" class="notes-area" rows="3" placeholder="attorney1@lawfirm.com, Attorney Name <attorney2@lawfirm.com>"></textarea>
+          <button class="save-btn" onclick="saveSetting('lawyer_email', document.getElementById('settingLawyerEmail').value)">Save</button>
+          <div class="hint" id="settingHint"></div>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 
   <!-- DETAIL PANEL -->
@@ -914,7 +934,38 @@
       if (lead) await loadFollowupNotes(lead);
     }
 
-    // ── Close Panel ────────────────────────────────────────────────────────────
+    // ── View switching ─────────────────────────────────────────────────────────
+    function showView(view) {
+      document.getElementById('viewLeads').style.display    = view === 'leads'    ? '' : 'none';
+      document.getElementById('viewSettings').style.display = view === 'settings' ? '' : 'none';
+      document.getElementById('navLeads').classList.toggle('active',    view === 'leads');
+      document.getElementById('navSettings').classList.toggle('active', view === 'settings');
+      if (view === 'settings') loadSettings();
+    }
+
+    // ── Settings ───────────────────────────────────────────────────────────────
+    async function loadSettings() {
+      const { data } = await _sb.from('settings').select('key, value');
+      if (!data) return;
+      const map = Object.fromEntries(data.map(r => [r.key, r.value]));
+      if (map.lawyer_email) document.getElementById('settingLawyerEmail').value = map.lawyer_email;
+    }
+
+    async function saveSetting(key, value) {
+      const hint = document.getElementById('settingHint');
+      const btn  = event.target;
+      btn.disabled = true; btn.textContent = 'Saving…';
+      const { error } = await _sb.from('settings').upsert({ key, value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+      if (error) {
+        hint.style.color = 'var(--red)'; hint.textContent = 'Save failed: ' + error.message;
+      } else {
+        hint.style.color = 'var(--green)'; hint.textContent = '✓ Saved!';
+        setTimeout(() => { hint.textContent = ''; }, 2000);
+      }
+      btn.disabled = false; btn.textContent = 'Save';
+    }
+
+    // ── View switching ─────────────────────────────────────────────────────────
     function closePanel() {
       document.getElementById('panel').classList.remove('open');
       document.getElementById('overlay').classList.remove('show');

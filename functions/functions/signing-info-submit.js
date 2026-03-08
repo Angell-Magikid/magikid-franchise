@@ -91,7 +91,15 @@ export async function onRequestPost(context) {
 
   // ── Notify admins ──────────────────────────────────────────────────────────
   const notifyEmails = (env.NOTIFY_EMAIL || 'echo@magikid.com').split(',').map(e => e.trim());
-  const lawyerEmails = (env.LAWYER_EMAIL || 'mk@businessandfranchiselaw.com,Brian Loffredo <bl@businessandfranchiselaw.com>').split(',').map(e => e.trim());
+
+  // Read lawyer emails from Supabase settings (fallback to env var)
+  let lawyerEmails = ['mk@businessandfranchiselaw.com', 'Brian Loffredo <bl@businessandfranchiselaw.com>'];
+  const { data: settingRow } = await supabase.from('settings').select('value').eq('key', 'lawyer_email').single();
+  if (settingRow?.value) {
+    lawyerEmails = settingRow.value.split(',').map(e => e.trim()).filter(Boolean);
+  } else if (env.LAWYER_EMAIL) {
+    lawyerEmails = env.LAWYER_EMAIL.split(',').map(e => e.trim());
+  }
 
   const adminHtml = buildAdminEmail({ company_name, signer_name, signer_email, signer_title, shareholders, manager_name, lab_city, docs_urls, license_urls });
   const lawyerHtml = buildLawyerEmail({ company_name, company_addr, lab_city, manager_name, shareholders, signer_name, signer_email, signer_title, docs_urls, license_urls });
