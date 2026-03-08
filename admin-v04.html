@@ -674,6 +674,23 @@
       const lead      = leads.find(l => l.id == id);
       const oldStatus = lead?.status;
 
+      // ── Confirmation required before saving certain status changes ──
+      const autoTriggerStatuses = {
+        meeting_completed: `⚡ This will automatically send the FDD document to ${lead.name} (${lead.email}).\n\nProceed?`,
+        qa_meeting:        `🤝 This will automatically send a Q&A Meeting email with Calendly link to ${lead.name} (${lead.email}).\n\nProceed?`,
+        ready_to_sign:     `📝 This will automatically send a Signing Information request email to ${lead.name} (${lead.email}).\n\nProceed?`,
+      };
+
+      if (newStatus !== oldStatus && autoTriggerStatuses[newStatus]) {
+        const confirmed = confirm(autoTriggerStatuses[newStatus]);
+        if (!confirmed) {
+          // Revert dropdown back to old status, do nothing
+          document.getElementById('panelStatus').value = oldStatus;
+          btn.disabled = false; btn.textContent = 'Save Changes';
+          return;
+        }
+      }
+
       btn.disabled = true; btn.textContent = 'Saving…';
 
       // Build update payload
@@ -703,22 +720,8 @@
       setTimeout(() => { hint.textContent = ''; }, 2000);
       btn.disabled = false; btn.textContent = 'Save Changes';
 
-      // ── Auto-triggers on status change (with confirmation) ──
+      // ── Auto-triggers (already confirmed above) ──
       if (newStatus !== oldStatus) {
-        const confirmMessages = {
-          meeting_completed: `⚡ This will automatically send the FDD document to ${lead.name} (${lead.email}).\n\nConfirm?`,
-          qa_meeting:        `🤝 This will automatically send a Q&A Meeting email with Calendly link to ${lead.name} (${lead.email}).\n\nConfirm?`,
-          ready_to_sign:     `📝 This will automatically send a Signing Information request email to ${lead.name} (${lead.email}).\n\nConfirm?`,
-        };
-        if (confirmMessages[newStatus]) {
-          const confirmed = confirm(confirmMessages[newStatus]);
-          if (!confirmed) {
-            hint.style.color = 'var(--dim)';
-            hint.textContent = 'Status saved. Email not sent.';
-            setTimeout(() => { hint.textContent = ''; }, 3000);
-            return;
-          }
-        }
         if (newStatus === 'meeting_completed') {
           await autoSendFdd(id, lead.name, lead.email);
         } else if (newStatus === 'qa_meeting') {
