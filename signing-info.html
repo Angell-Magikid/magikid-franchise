@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Signing Information — Magikid AI Robotics Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f6fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 18px 0;
+    }
+    .header-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #01c1c8, #01abff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo-sub { font-size: 0.75rem; color: #9ca3af; font-weight: 500; }
+
+    .container {
+      max-width: 800px;
+      margin: 32px auto;
+      padding: 0 24px 60px;
+    }
+
+    .form-header {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .form-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #3b82f6;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .form-title { font-size: 1.4rem; font-weight: 700; color: #111827; margin-bottom: 6px; }
+    .form-intro { font-size: 0.88rem; color: #4b5563; line-height: 1.7; }
+    .mandatory-note { font-size: 0.78rem; color: #6b7280; margin-top: 12px; }
+    .mandatory-note span { color: #ef4444; }
+
+    .section {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-header {
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title { font-size: 0.88rem; font-weight: 700; color: #374151; text-transform: uppercase; letter-spacing: 0.06em; }
+    .section-body { padding: 24px; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .row.full { grid-template-columns: 1fr; }
+    .row.three { grid-template-columns: 1fr 1fr 1fr; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+    label .req { color: #ef4444; margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: #111827;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #01abff;
+      box-shadow: 0 0 0 3px rgba(1,171,255,0.1);
+    }
+    input::placeholder, textarea::placeholder { color: #9ca3af; }
+    textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+    /* File upload */
+    .file-upload-area {
+      border: 2px dashed #d1d5db;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      background: #fafafa;
+    }
+    .file-upload-area:hover { border-color: #01abff; background: #f0f9ff; }
+    .file-upload-area.has-files { border-color: #01c1c8; background: #f0fdfc; }
+    .file-upload-icon { font-size: 2rem; margin-bottom: 8px; }
+    .file-upload-text { font-size: 0.85rem; font-weight: 600; color: #374151; margin-bottom: 4px; }
+    .file-upload-sub { font-size: 0.78rem; color: #9ca3af; }
+    .file-upload-input { display: none; }
+    .file-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .file-item {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid #e5e7eb;
+      border-radius: 6px; padding: 8px 12px;
+      font-size: 0.82rem; color: #374151;
+    }
+    .file-item-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-remove { color: #ef4444; cursor: pointer; font-size: 1rem; line-height: 1; background: none; border: none; padding: 0; }
+
+    /* Shareholder card */
+    .shareholder-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .sh-label {
+      font-size: 0.72rem; font-weight: 700; color: #6b7280;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .remove-sh {
+      position: absolute; top: 14px; right: 14px;
+      background: #fee2e2; border: none; border-radius: 6px;
+      padding: 4px 10px; font-size: 0.75rem; font-weight: 600;
+      color: #ef4444; cursor: pointer; transition: background 0.15s;
+    }
+    .remove-sh:hover { background: #fecaca; }
+    .add-sh-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: none; border: 2px dashed #d1d5db;
+      border-radius: 8px; padding: 12px 20px;
+      font-size: 0.84rem; font-weight: 600; color: #6b7280;
+      cursor: pointer; width: 100%; justify-content: center;
+      transition: all 0.15s;
+    }
+    .add-sh-btn:hover { border-color: #01abff; color: #01abff; }
+
+    /* Submit section */
+    .submit-section {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 8px;
+    }
+    .submit-notice {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      color: #0369a1;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #01c1c8, #01abff);
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      padding: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .submit-btn:hover { opacity: 0.9; }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Success state */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 60px 24px;
+    }
+    .success-screen.show { display: block; }
+    .success-icon { font-size: 3.5rem; margin-bottom: 16px; }
+    .success-title { font-size: 1.4rem; font-weight: 700; color: #111827; margin-bottom: 10px; }
+    .success-text { font-size: 0.9rem; color: #4b5563; line-height: 1.7; }
+
+    .error-msg { color: #ef4444; font-size: 0.82rem; margin-top: 10px; text-align: center; }
+
+    @media (max-width: 640px) {
+      .row { grid-template-columns: 1fr; }
+      .row.three { grid-template-columns: 1fr; }
+      .section-body { padding: 16px; }
+      .form-header { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-inner">
+      <div>
+        <div class="logo">Magikid AI Robotics Lab</div>
+        <div class="logo-sub">Franchise Application</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="mainContainer">
+
+    <!-- Success screen (hidden by default) -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Information Submitted!</div>
+      <div class="success-text">Thank you! Your signing information has been received.<br>Our team and attorneys will be in touch with you shortly.</div>
+    </div>
+
+    <!-- Form -->
+    <div id="formContent">
+      <div class="form-header">
+        <div class="form-badge">Signing Information</div>
+        <div class="form-title">Franchise Signing Information</div>
+        <div class="form-intro">Please provide the following information to prepare your franchise agreement. All information will be securely stored and shared only with our franchise attorneys.</div>
+        <div class="mandatory-note">Fields marked <span>*</span> are required.</div>
+      </div>
+
+      <!-- Section 1: Company Information -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">1 — Company Information</div>
+        </div>
+        <div class="section-body">
+          <div class="row full">
+            <div class="field">
+              <label for="company_name">Company Name <span class="req">*</span></label>
+              <input type="text" id="company_name" placeholder="e.g. ABC Education LLC"/>
+            </div>
+          </div>
+          <div class="row full">
+            <div class="field">
+              <label for="company_address">Company Address <span class="req">*</span></label>
+              <input type="text" id="company_address" placeholder="Street address, City, State, ZIP"/>
+            </div>
+          </div>
+          <div class="row full">
+            <div class="field">
+              <label for="lab_city">City of Lab Address <span class="req">*</span></label>
+              <input type="text" id="lab_city" placeholder="City where the lab will be located"/>
+            </div>
+          </div>
+          <div class="row full">
+            <div class="field">
+              <label for="manager_name">Manager of the Company <span class="req">*</span></label>
+              <input type="text" id="manager_name" placeholder="Full name of the company manager"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Shareholders -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">2 — Shareholders</div>
+        </div>
+        <div class="section-body">
+          <div id="shareholdersList"></div>
+          <button class="add-sh-btn" type="button" onclick="addShareholder()">+ Add Shareholder</button>
+        </div>
+      </div>
+
+      <!-- Section 3: Signer Information -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">3 — Signer Information</div>
+        </div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label for="signer_name">Signer's Full Name <span class="req">*</span></label>
+              <input type="text" id="signer_name" placeholder="Full legal name"/>
+            </div>
+            <div class="field">
+              <label for="signer_title">Signer's Title <span class="req">*</span></label>
+              <input type="text" id="signer_title" placeholder="e.g. CEO, Managing Member"/>
+            </div>
+          </div>
+          <div class="row full">
+            <div class="field">
+              <label for="signer_email">Signer's Email Address <span class="req">*</span></label>
+              <input type="email" id="signer_email" placeholder="signer@yourcompany.com"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Document Upload -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">4 — Document Upload</div>
+        </div>
+        <div class="section-body">
+          <div class="row full" style="margin-bottom:24px">
+            <div class="field">
+              <label>Company Registration Documents <span class="req">*</span></label>
+              <div style="font-size:0.78rem;color:#6b7280;margin-bottom:8px">Please upload your company registration documents (e.g. Articles of Incorporation, LLC Operating Agreement)</div>
+              <div class="file-upload-area" id="docsUploadArea" onclick="document.getElementById('docsInput').click()">
+                <div class="file-upload-icon">📄</div>
+                <div class="file-upload-text">Click to upload registration documents</div>
+                <div class="file-upload-sub">PDF, JPG, PNG — up to 10MB each</div>
+              </div>
+              <input type="file" id="docsInput" class="file-upload-input" multiple accept=".pdf,.jpg,.jpeg,.png" onchange="handleFiles('docs', this.files)"/>
+              <div class="file-list" id="docsList"></div>
+            </div>
+          </div>
+          <div class="row full">
+            <div class="field">
+              <label>Shareholders' Driver's Licenses <span class="req">*</span></label>
+              <div style="font-size:0.78rem;color:#6b7280;margin-bottom:8px">Please upload a copy of each shareholder's Driver's License</div>
+              <div class="file-upload-area" id="licensesUploadArea" onclick="document.getElementById('licensesInput').click()">
+                <div class="file-upload-icon">🪪</div>
+                <div class="file-upload-text">Click to upload driver's licenses</div>
+                <div class="file-upload-sub">PDF, JPG, PNG — up to 10MB each</div>
+              </div>
+              <input type="file" id="licensesInput" class="file-upload-input" multiple accept=".pdf,.jpg,.jpeg,.png" onchange="handleFiles('licenses', this.files)"/>
+              <div class="file-list" id="licensesList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-section">
+        <div class="submit-notice">
+          🔒 Your information is securely transmitted and stored. It will be shared only with Magikid's franchise attorneys for the purpose of preparing your franchise agreement.
+        </div>
+        <button class="submit-btn" id="submitBtn" onclick="submitForm()">Submit Signing Information →</button>
+        <div class="error-msg" id="errorMsg"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // File storage
+    const fileStore = { docs: [], licenses: [] };
+
+    // Shareholder counter
+    let shCount = 0;
+
+    // Get lead_id from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const leadId = urlParams.get('lid') || '';
+
+    // ── Shareholders ───────────────────────────────────────────────────────────
+    function addShareholder() {
+      shCount++;
+      const idx = shCount;
+      const list = document.getElementById('shareholdersList');
+      const div = document.createElement('div');
+      div.className = 'shareholder-card';
+      div.id = `sh_${idx}`;
+      div.innerHTML = `
+        <div class="sh-label">Shareholder ${idx}</div>
+        ${idx > 1 ? `<button class="remove-sh" type="button" onclick="removeShareholder(${idx})">Remove</button>` : ''}
+        <div class="row">
+          <div class="field">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="sh_name_${idx}" placeholder="Full legal name"/>
+          </div>
+          <div class="field">
+            <label>Ownership Percentage <span class="req">*</span></label>
+            <input type="text" id="sh_pct_${idx}" placeholder="e.g. 50%"/>
+          </div>
+        </div>
+        <div class="row full" style="margin-bottom:14px">
+          <div class="field">
+            <label>Personal Address <span class="req">*</span></label>
+            <input type="text" id="sh_addr_${idx}" placeholder="Street address, City, State, ZIP"/>
+          </div>
+        </div>
+        <div class="row full">
+          <div class="field">
+            <label>Spouse's Name</label>
+            <input type="text" id="sh_spouse_${idx}" placeholder="Full name of spouse (if applicable)"/>
+          </div>
+        </div>
+      `;
+      list.appendChild(div);
+    }
+
+    function removeShareholder(idx) {
+      const el = document.getElementById(`sh_${idx}`);
+      if (el) el.remove();
+    }
+
+    // Add first shareholder on load
+    addShareholder();
+
+    // ── File Upload ────────────────────────────────────────────────────────────
+    function handleFiles(type, files) {
+      const area = document.getElementById(type === 'docs' ? 'docsUploadArea' : 'licensesUploadArea');
+      const listEl = document.getElementById(type === 'docs' ? 'docsList' : 'licensesList');
+      Array.from(files).forEach(file => { fileStore[type].push(file); });
+      renderFileList(type);
+      area.classList.add('has-files');
+    }
+
+    function renderFileList(type) {
+      const listEl = document.getElementById(type === 'docs' ? 'docsList' : 'licensesList');
+      listEl.innerHTML = fileStore[type].map((f, i) => `
+        <div class="file-item">
+          <span>📎</span>
+          <span class="file-item-name">${esc(f.name)}</span>
+          <span style="color:#9ca3af;font-size:0.75rem">${(f.size/1024/1024).toFixed(1)}MB</span>
+          <button class="file-remove" onclick="removeFile('${type}',${i})" title="Remove">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removeFile(type, idx) {
+      fileStore[type].splice(idx, 1);
+      renderFileList(type);
+      if (fileStore[type].length === 0) {
+        const area = document.getElementById(type === 'docs' ? 'docsUploadArea' : 'licensesUploadArea');
+        area.classList.remove('has-files');
+      }
+    }
+
+    // ── Collect Shareholders ───────────────────────────────────────────────────
+    function collectShareholders() {
+      const cards = document.querySelectorAll('.shareholder-card');
+      const result = [];
+      cards.forEach(card => {
+        const idx = card.id.replace('sh_', '');
+        result.push({
+          name:        document.getElementById(`sh_name_${idx}`)?.value?.trim() || '',
+          address:     document.getElementById(`sh_addr_${idx}`)?.value?.trim() || '',
+          ownership_pct: document.getElementById(`sh_pct_${idx}`)?.value?.trim() || '',
+          spouse_name: document.getElementById(`sh_spouse_${idx}`)?.value?.trim() || '',
+        });
+      });
+      return result;
+    }
+
+    // ── Validate ───────────────────────────────────────────────────────────────
+    function validate() {
+      if (!document.getElementById('company_name').value.trim()) return 'Company name is required.';
+      if (!document.getElementById('company_address').value.trim()) return 'Company address is required.';
+      if (!document.getElementById('lab_city').value.trim()) return 'City of lab is required.';
+      if (!document.getElementById('manager_name').value.trim()) return 'Manager name is required.';
+      const shareholders = collectShareholders();
+      for (const sh of shareholders) {
+        if (!sh.name) return 'All shareholders must have a name.';
+        if (!sh.ownership_pct) return 'All shareholders must have an ownership percentage.';
+        if (!sh.address) return 'All shareholders must have a personal address.';
+      }
+      if (!document.getElementById('signer_name').value.trim()) return 'Signer name is required.';
+      if (!document.getElementById('signer_title').value.trim()) return 'Signer title is required.';
+      if (!document.getElementById('signer_email').value.trim()) return 'Signer email is required.';
+      if (fileStore.docs.length === 0) return 'Please upload at least one company registration document.';
+      if (fileStore.licenses.length === 0) return "Please upload at least one shareholder's driver's license.";
+      return null;
+    }
+
+    // ── Submit ─────────────────────────────────────────────────────────────────
+    async function submitForm() {
+      const errEl = document.getElementById('errorMsg');
+      const btn = document.getElementById('submitBtn');
+      errEl.textContent = '';
+
+      const validationError = validate();
+      if (validationError) { errEl.textContent = validationError; return; }
+
+      btn.disabled = true; btn.textContent = 'Submitting…';
+
+      const formData = new FormData();
+      if (leadId) formData.append('lead_id', leadId);
+      formData.append('company_name',    document.getElementById('company_name').value.trim());
+      formData.append('company_address', document.getElementById('company_address').value.trim());
+      formData.append('lab_city',        document.getElementById('lab_city').value.trim());
+      formData.append('manager_name',    document.getElementById('manager_name').value.trim());
+      formData.append('shareholders',    JSON.stringify(collectShareholders()));
+      formData.append('signer_name',     document.getElementById('signer_name').value.trim());
+      formData.append('signer_title',    document.getElementById('signer_title').value.trim());
+      formData.append('signer_email',    document.getElementById('signer_email').value.trim());
+      fileStore.docs.forEach(f => formData.append('docs', f));
+      fileStore.licenses.forEach(f => formData.append('licenses', f));
+
+      try {
+        const res = await fetch('/functions/signing-info-submit', {
+          method: 'POST',
+          body: formData,
+        });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Submission failed');
+
+        document.getElementById('formContent').style.display = 'none';
+        document.getElementById('successScreen').classList.add('show');
+        window.scrollTo(0, 0);
+      } catch (err) {
+        errEl.textContent = 'Error: ' + err.message + '. Please try again or contact us directly.';
+        btn.disabled = false; btn.textContent = 'Submit Signing Information →';
+      }
+    }
+
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  </script>
+</body>
+</html>
