@@ -187,7 +187,7 @@ function initForm() {
     };
 
     try {
-      const res = await fetch('/.netlify/functions/inquiry', {
+      const res = await fetch('/functions/inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
