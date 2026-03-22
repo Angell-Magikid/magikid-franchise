@@ -759,6 +759,7 @@
 
       // ── Auto-triggers (already confirmed above) ──
       let fddResult = null;
+      const hasAutoTrigger = newStatus !== oldStatus && ['meeting_completed','qa_meeting','ready_to_sign'].includes(newStatus);
       if (newStatus !== oldStatus) {
         if (newStatus === 'meeting_completed') {
           fddResult = await autoSendFdd(id, lead.name, lead.email);
@@ -766,6 +767,20 @@
           await triggerQaMeeting(id, lead.name, lead.email);
         } else if (newStatus === 'ready_to_sign') {
           await triggerSigningRequest(id, lead.name, lead.email);
+        }
+      }
+
+      // ── Re-fetch from DB after any auto-trigger (Source of Truth = DB) ──
+      // Prevents frontend from overwriting backend's true state on retry
+      if (hasAutoTrigger) {
+        const { data: freshLead } = await _sb.from('leads').select('*').eq('id', id).maybeSingle();
+        if (freshLead && lead) {
+          lead.status          = freshLead.status;
+          lead.fdd_sent_at     = freshLead.fdd_sent_at || lead.fdd_sent_at;
+          lead.signed_at       = freshLead.signed_at   || lead.signed_at;
+          lead.notes           = freshLead.notes        || lead.notes;
+          const statusEl = document.getElementById('panelStatus');
+          if (statusEl) statusEl.value = freshLead.status;
         }
       }
 
