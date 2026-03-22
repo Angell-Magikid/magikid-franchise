@@ -988,7 +988,7 @@
     async function loadReceiptSection(l) {
       const el = document.getElementById('receiptSection');
       if (!el) return;
-      const { data } = await _sb.from('fdd_receipts').select('*').eq('lead_id', l.id).order('id', { ascending: false }).limit(1).maybeSingle();
+      const { data } = await _sb.from('fdd_receipts').select('*').eq('lead_id', l.id).order('created_at', { ascending: false }).limit(1).maybeSingle();
       if (!data) { el.innerHTML = '<div class="pipe-desc" style="opacity:0.5;font-size:12px">No receipt data found.</div>'; return; }
       el.innerHTML = `
         <div style="margin:8px 0 4px">
