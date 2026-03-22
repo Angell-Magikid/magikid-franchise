@@ -9,8 +9,9 @@
 - **类型**: Web 应用，包含前端页面和可能的 Netlify Functions (基于 `netlify.toml` 和 `functions/` 目录判断)
 - **主要文件**: 多版本 HTML (如 `index.html`, `admin.html`), `styles.css`, `script.js`, `i18n.js`
 
-## 工作日志
-- **`dev_log.md`** — 每次修改后必读，记录了所有改动历史和全流程测试进度
+## ⚡ 启动必读（两步）
+1. **`CLAUDE_TASK.md`** — Claude + Gemini 共用交接文件，记录当前任务、测试进度、遗留风险。每次启动必读，完成任务后更新。
+2. **`dev_log.md`** — 完整修改历史，了解改动背景时查阅。
 
 ## 编码规范
 - **包管理**: 使用 `npm` (存在 `package.json`)。
