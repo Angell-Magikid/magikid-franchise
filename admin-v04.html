@@ -898,9 +898,9 @@
         <div style="margin:8px 0 4px">
           <div class="pipe-desc"><strong>Signed by:</strong> ${e(data.sig1_name || '—')}</div>
           <div class="pipe-desc"><strong>Date:</strong> ${e(data.sig1_date || '—')}</div>
-          ${data.sig1_img ? `<img src="${data.sig1_img}" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,229,176,0.3);margin-top:8px" alt="Signature 1">` : ''}
+          ${data.sig1_img ? `<img src="${data.sig1_img}" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,229,176,0.3);margin-top:8px;background:#fff;padding:6px" alt="Signature 1">` : ''}
           ${data.sig2_name ? `<div class="pipe-desc" style="margin-top:8px"><strong>Co-applicant:</strong> ${e(data.sig2_name)}</div>` : ''}
-          ${data.sig2_img ? `<img src="${data.sig2_img}" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,229,176,0.3);margin-top:4px" alt="Signature 2">` : ''}
+          ${data.sig2_img ? `<img src="${data.sig2_img}" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,229,176,0.3);margin-top:4px;background:#fff;padding:6px" alt="Signature 2">` : ''}
         </div>
       `;
     }
