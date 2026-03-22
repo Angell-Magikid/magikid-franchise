@@ -624,7 +624,7 @@
 
       // Load RFC and receipt data
       if (l.status !== 'new') loadRfcSection(l);
-      if (l.status === 'receipt_received') loadReceiptSection(l);
+      if (['receipt_received', 'signed', 'ready_to_sign', 'closed'].includes(l.status)) loadReceiptSection(l);
     }
 
     function buildPipelineBlock(l) {
@@ -676,6 +676,7 @@
             : `<div class="pipe-desc">${daysPassed} of 14 business days completed &nbsp;·&nbsp; <strong style="color:#fde047">${remaining} days remaining</strong></div>
                <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>`
           }
+          <div id="receiptSection"></div>
           ${fddBtn}
         </div>`;
       }
@@ -967,8 +968,60 @@
           ${data.sig1_img ? `<img src="${data.sig1_img}" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,229,176,0.3);margin-top:8px;background:#fff;padding:6px" alt="Signature 1">` : ''}
           ${data.sig2_name ? `<div class="pipe-desc" style="margin-top:8px"><strong>Co-applicant:</strong> ${e(data.sig2_name)}</div>` : ''}
           ${data.sig2_img ? `<img src="${data.sig2_img}" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,229,176,0.3);margin-top:4px;background:#fff;padding:6px" alt="Signature 2">` : ''}
+          <button onclick="viewSignedReceipt()" style="margin-top:10px;width:100%;padding:9px;border-radius:8px;border:1px solid rgba(0,229,176,0.4);background:rgba(0,229,176,0.08);color:var(--green);font-size:0.85rem;cursor:pointer;">📥 Download Signed Receipt PDF</button>
         </div>
       `;
+      el._receiptData = data;
+    }
+
+    function viewSignedReceipt() {
+      const el = document.getElementById('receiptSection');
+      const d = el && el._receiptData;
+      if (!d) return;
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
+      <title>FDD Receipt — ${d.sig1_name}</title>
+      <style>
+        body{font-family:'Times New Roman',serif;max-width:760px;margin:40px auto;color:#111;font-size:14px;line-height:1.8;padding:0 24px}
+        h2{text-align:center;font-size:1.1rem;margin-bottom:4px}
+        p{margin-bottom:12px}
+        .sig-block{margin-top:32px;display:flex;gap:40px;flex-wrap:wrap}
+        .sig-item{flex:1;min-width:200px}
+        .sig-label{font-size:12px;color:#555;margin-bottom:4px;font-weight:600}
+        .sig-img{border:1px solid #ccc;border-radius:4px;background:#fff;padding:4px;max-width:100%}
+        .sig-name{border-top:1px solid #333;margin-top:8px;padding-top:4px;font-size:13px}
+        @media print{.no-print{display:none}}
+      </style>
+      </head><body>
+      <div class="no-print" style="margin-bottom:20px">
+        <button onclick="window.print()" style="padding:8px 20px;background:#00e5b0;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px">🖨 Print / Save as PDF</button>
+      </div>
+      <h2>MAGIKID FRANCHISING INC.</h2>
+      <h2>FRANCHISE DISCLOSURE DOCUMENT — RECEIPT</h2>
+      <p style="text-align:center;font-size:12px;color:#555">This receipt acknowledges delivery of the Franchise Disclosure Document</p>
+      <hr style="margin:24px 0">
+      <p>The undersigned received a copy of the Magikid Franchising Inc. Franchise Disclosure Document (FDD) dated 2025, including all exhibits and attachments, on the date shown below.</p>
+      <p>The prospective franchisee understands that this Franchise Disclosure Document contains important information about the franchisor, the franchise relationship, and their investment. The prospective franchisee should read this disclosure document carefully.</p>
+      <p><strong>Note:</strong> You may not sign a franchise agreement or pay any consideration until at least 14 calendar days after you receive this disclosure document. See Item 23 of the Franchise Disclosure Document.</p>
+      <div class="sig-block">
+        <div class="sig-item">
+          <div class="sig-label">Applicant Signature</div>
+          ${d.sig1_img ? `<img src="${d.sig1_img}" class="sig-img" style="width:100%;max-height:100px;object-fit:contain">` : ''}
+          <div class="sig-name"><strong>${d.sig1_name || ''}</strong></div>
+          <div style="font-size:12px;color:#555">Date: ${d.sig1_date || ''}</div>
+        </div>
+        ${d.sig2_name ? `<div class="sig-item">
+          <div class="sig-label">Co-Applicant Signature</div>
+          ${d.sig2_img ? `<img src="${d.sig2_img}" class="sig-img" style="width:100%;max-height:100px;object-fit:contain">` : ''}
+          <div class="sig-name"><strong>${d.sig2_name}</strong></div>
+          <div style="font-size:12px;color:#555">Date: ${d.sig2_date || ''}</div>
+        </div>` : ''}
+      </div>
+      <hr style="margin:32px 0">
+      <p style="font-size:11px;color:#888;text-align:center">Magikid Franchising Inc. · Generated ${new Date().toLocaleDateString()}</p>
+      </body></html>`;
+      const w = window.open('', '_blank');
+      w.document.write(html);
+      w.document.close();
     }
 
     async function loadFollowupNotes(l) {
