@@ -28,7 +28,7 @@ export async function onRequestPost(context) {
     return new Response(JSON.stringify({ error: 'Database update failed' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
   }
 
-  const siteUrl = env.SITE_URL || 'https://magikid-franchise.pages.dev';
+  const siteUrl = env.SITE_URL || 'https://franchise.magikid.com';
   const fddUrl = `${siteUrl}/assets/MagiKid.%202025%20FDD.%202025.04.14.%20ISSUED%20.pdf`;
   const receiptUrl = `${siteUrl}/fdd-receipt.html?lid=${lead_id}`;
 

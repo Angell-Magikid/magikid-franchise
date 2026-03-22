@@ -104,9 +104,9 @@ export async function onRequestPost(context) {
   const adminHtml = buildAdminEmail({ company_name, signer_name, signer_email, signer_title, shareholders, manager_name, lab_city, docs_urls, license_urls });
   const lawyerHtml = buildLawyerEmail({ company_name, company_addr, lab_city, manager_name, shareholders, signer_name, signer_email, signer_title, docs_urls, license_urls });
 
-  // Email to admins
+  // Email to admins (non-critical, log only)
   try {
-    await fetch('https://api.resend.com/emails', {
+    const adminRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -116,11 +116,12 @@ export async function onRequestPost(context) {
         html: adminHtml,
       }),
     });
+    if (!adminRes.ok) console.error('Admin notify failed:', await adminRes.text());
   } catch (err) { console.error('Admin notify failed:', err.message); }
 
-  // Email to lawyers
+  // Email to lawyers (CRITICAL — must succeed)
   try {
-    await fetch('https://api.resend.com/emails', {
+    const lawyerRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -130,7 +131,15 @@ export async function onRequestPost(context) {
         html: lawyerHtml,
       }),
     });
-  } catch (err) { console.error('Lawyer email failed:', err.message); }
+    if (!lawyerRes.ok) {
+      const errText = await lawyerRes.text();
+      console.error('Lawyer email failed:', errText);
+      return json({ ok: false, error: 'Lawyer email failed: ' + errText }, 500);
+    }
+  } catch (err) {
+    console.error('Lawyer email failed:', err.message);
+    return json({ ok: false, error: 'Lawyer email failed: ' + err.message }, 500);
+  }
 
   return json({ ok: true });
 }
