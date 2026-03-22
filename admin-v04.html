@@ -582,6 +582,7 @@
 
       document.getElementById('panelBody').innerHTML = `
         ${pipelineHtml}
+        <div id="rfcSection"></div>
         <div class="pf-label">Full Name</div><div class="pf-value">${e(l.name)}</div>
         <div class="pf-label">Email</div><div class="pf-value"><a href="mailto:${e(l.email)}">${e(l.email)}</a></div>
         <div class="pf-label">Phone</div><div class="pf-value">${l.phone ? `<a href="tel:${e(l.phone)}">${e(l.phone)}</a>` : '—'}</div>
@@ -620,6 +621,10 @@
       if (followupStatuses.includes(l.status)) {
         await loadFollowupNotes(l);
       }
+
+      // Load RFC and receipt data
+      if (l.status !== 'new') loadRfcSection(l);
+      if (l.status === 'receipt_received') loadReceiptSection(l);
     }
 
     function buildPipelineBlock(l) {
@@ -647,7 +652,8 @@
         return `<div class="pipe-block" style="background:rgba(0,229,176,0.1);border:1px solid rgba(0,229,176,0.3)">
           <div class="pipe-title" style="color:var(--green)">✍ Receipt Received</div>
           <div class="pipe-desc">Review the receipt signature. If correct, confirm below to start the 14 business day countdown.</div>
-          <button class="pipe-btn" style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff" onclick="confirmReceipt('${e(id)}','${e(name)}','${e(email)}',this)">✓ Confirm Receipt is Correct</button>
+          <div id="receiptSection"><div class="pipe-desc" style="opacity:0.5;font-size:12px">Loading signature…</div></div>
+          <button class="pipe-btn" style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;margin-top:12px" onclick="confirmReceipt('${e(id)}','${e(name)}','${e(email)}',this)">✓ Confirm Receipt is Correct</button>
         </div>`;
       }
 
@@ -864,6 +870,41 @@
     }
 
     // ── Follow-up Notes ────────────────────────────────────────────────────────
+    async function loadRfcSection(l) {
+      const el = document.getElementById('rfcSection');
+      if (!el) return;
+      const { data } = await _sb.from('rfc_submissions').select('*').eq('email', l.email).order('id', { ascending: false }).limit(1).maybeSingle();
+      if (!data) return;
+      const row = (label, val) => val ? `<div class="pf-label">${label}</div><div class="pf-value">${e(String(val))}</div>` : '';
+      el.innerHTML = `
+        <div class="panel-divider">📋 RFC Application</div>
+        ${row('Full Name', [data.first_name, data.last_name].filter(Boolean).join(' '))}
+        ${row('Phone', data.cell_phone || data.work_phone)}
+        ${row('Location', [data.city, data.state, data.country].filter(Boolean).join(', '))}
+        ${row('Target Area 1', data.geo_interest_1)}
+        ${row('Target Area 2', data.geo_interest_2)}
+        ${row('Timeframe', data.timeframe)}
+        ${row('Liquid Assets', data.liquid_assets)}
+        ${row('Full-time', data.full_time)}
+      `;
+    }
+
+    async function loadReceiptSection(l) {
+      const el = document.getElementById('receiptSection');
+      if (!el) return;
+      const { data } = await _sb.from('fdd_receipts').select('*').eq('lead_id', l.id).order('id', { ascending: false }).limit(1).maybeSingle();
+      if (!data) { el.innerHTML = '<div class="pipe-desc" style="opacity:0.5;font-size:12px">No receipt data found.</div>'; return; }
+      el.innerHTML = `
+        <div style="margin:8px 0 4px">
+          <div class="pipe-desc"><strong>Signed by:</strong> ${e(data.sig1_name || '—')}</div>
+          <div class="pipe-desc"><strong>Date:</strong> ${e(data.sig1_date || '—')}</div>
+          ${data.sig1_img ? `<img src="${data.sig1_img}" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,229,176,0.3);margin-top:8px" alt="Signature 1">` : ''}
+          ${data.sig2_name ? `<div class="pipe-desc" style="margin-top:8px"><strong>Co-applicant:</strong> ${e(data.sig2_name)}</div>` : ''}
+          ${data.sig2_img ? `<img src="${data.sig2_img}" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,229,176,0.3);margin-top:4px" alt="Signature 2">` : ''}
+        </div>
+      `;
+    }
+
     async function loadFollowupNotes(l) {
       const section = document.getElementById('followupSection');
       if (!section) return;
