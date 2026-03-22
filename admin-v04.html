@@ -595,6 +595,7 @@
       document.getElementById('panelBody').innerHTML = `
         ${pipelineHtml}
         <div id="rfcSection"></div>
+        <div id="receiptSection"></div>
         <div class="pf-label">Full Name</div><div class="pf-value">${e(l.name)}</div>
         <div class="pf-label">Email</div><div class="pf-value"><a href="mailto:${e(l.email)}">${e(l.email)}</a></div>
         <div class="pf-label">Phone</div><div class="pf-value">${l.phone ? `<a href="tel:${e(l.phone)}">${e(l.phone)}</a>` : '—'}</div>
