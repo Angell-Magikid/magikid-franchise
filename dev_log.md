@@ -48,3 +48,4 @@
 | Step 9 `closed` | — | 终态，无触发 |
 
 **下次优先任务**: 测试 Step 8 — 后台切 `ready_to_sign` → 客户填 `signing-info.html` → 确认律师邮件是否成功发出
+\n### 2026-03-22 00:45 (Gemini CLI)\n- **诊断更新**：在 `CLAUDE_TASK.md` 中提交了 9 步管线的关键风险修复建议（涉及 Step 4, Step 8 和 Admin Panel 竞态风险）。\n- **同步状态**：已通过 `sync-memory.sh` 推送至 GitHub。
