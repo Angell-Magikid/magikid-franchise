@@ -46,11 +46,11 @@ export async function onRequestPost(context) {
     if (!res.ok) {
       const errText = await res.text();
       console.error('FDD email error:', errText);
-      return new Response(JSON.stringify({ error: 'Email send failed' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'Email send failed: ' + errText }), { status: 500, headers: { 'Content-Type': 'application/json' } });
     }
   } catch (err) {
     console.error('FDD email failed:', err.message);
-    return new Response(JSON.stringify({ error: 'Email send failed' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+    return new Response(JSON.stringify({ error: 'Email send failed: ' + err.message }), { status: 500, headers: { 'Content-Type': 'application/json' } });
   }
 
   return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });

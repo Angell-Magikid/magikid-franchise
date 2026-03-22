@@ -793,6 +793,7 @@
         return true;
       } catch (err) {
         console.error('FDD send failed:', err.message);
+        alert('FDD 發送失败 (Send failed): ' + err.message);
         return false;
       }
     }
