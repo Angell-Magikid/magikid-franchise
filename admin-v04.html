@@ -886,7 +886,64 @@
         ${row('Timeframe', data.timeframe)}
         ${row('Liquid Assets', data.liquid_assets)}
         ${row('Full-time', data.full_time)}
+        <button onclick="viewFullRfc(${data.id})" style="margin-top:10px;width:100%;padding:9px;border-radius:8px;border:1px solid rgba(41,195,224,0.4);background:rgba(41,195,224,0.08);color:#29C3E0;font-size:0.85rem;cursor:pointer;">📄 View Full RFC / Download PDF</button>
       `;
+      el._rfcData = data;
+    }
+
+    function viewFullRfc(id) {
+      const el = document.getElementById('rfcSection');
+      const d = el._rfcData;
+      if (!d) return;
+      const fmt = (label, val) => val != null && val !== '' ? `<tr><td style="padding:6px 12px 6px 0;color:#555;white-space:nowrap;vertical-align:top;font-weight:600">${label}</td><td style="padding:6px 0;color:#111">${String(val)}</td></tr>` : '';
+      const sec = (title) => `<tr><td colspan="2" style="padding:14px 0 4px;font-size:1rem;font-weight:700;color:#111;border-bottom:2px solid #29C3E0">${title}</td></tr>`;
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>RFC — ${d.first_name} ${d.last_name}</title>
+      <style>body{font-family:Arial,sans-serif;max-width:800px;margin:30px auto;color:#222;font-size:14px}h1{color:#111}table{width:100%;border-collapse:collapse}@media print{.no-print{display:none}}</style>
+      </head><body>
+      <div class="no-print" style="margin-bottom:16px"><button onclick="window.print()" style="padding:8px 20px;background:#29C3E0;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px">🖨 Print / Save as PDF</button></div>
+      <h1>Request for Consideration — ${d.first_name} ${d.last_name}</h1>
+      <p style="color:#888">Submitted: ${d.created_at ? new Date(d.created_at).toLocaleString() : '—'}</p>
+      <table>
+        ${sec('1. Personal Information')}
+        ${fmt('First Name', d.first_name)}${fmt('Last Name', d.last_name)}
+        ${fmt('Address', d.address)}${fmt('City', d.city)}${fmt('State', d.state)}${fmt('Zip', d.zip)}${fmt('Country', d.country)}
+        ${fmt('Email', d.email)}${fmt('Cell Phone', d.cell_phone)}${fmt('Work Phone', d.work_phone)}
+        ${fmt('Citizenship', d.citizenship)}${fmt('Veteran', d.veteran)}
+        ${fmt('How Learned', d.how_learned)}${fmt('Why Interested', d.why_interested)}
+        ${sec('2. Background & Experience')}
+        ${fmt('Education', d.education)}${fmt('Certifications', d.certifications)}
+        ${fmt('Children Experience', d.children_experience)}${fmt('Management Experience', d.management_experience)}
+        ${fmt('Community Involvement', d.community_involvement)}${fmt('Franchise Experience', d.franchise_experience)}
+        ${fmt('Robotics Enjoyment', d.robotics_enjoyment)}${fmt('Operations Experience', d.operations_experience)}
+        ${fmt('Felony', d.felony)}
+        ${sec('3. Business History')}
+        ${fmt('Self-Employed', d.self_employed)}${fmt('Business Name', d.business_name)}${fmt('Business Description', d.business_description)}
+        ${fmt('Ownership From', d.ownership_from)}${fmt('Ownership To', d.ownership_to)}
+        ${fmt('Litigation', d.litigation)}
+        ${fmt('Employer 1', d.employer1)}${fmt('Position 1', d.position1)}${fmt('Accomplishments 1', d.accomplishments1)}
+        ${fmt('Employer 2', d.employer2)}${fmt('Position 2', d.position2)}${fmt('Accomplishments 2', d.accomplishments2)}
+        ${fmt('Additional Experience', d.additional_experience)}
+        ${sec('4. Financial Information')}
+        ${fmt('Meets Financial Req', d.meets_financial)}${fmt('Funding Plan', d.funding_plan)}
+        ${fmt('Liquid Assets', d.liquid_assets)}${fmt('Net Worth', d.net_worth)}
+        ${fmt('Cash', d.asset_cash)}${fmt('Savings', d.asset_savings)}
+        ${fmt('Real Estate (Home)', d.asset_real_estate_home)}${fmt('Real Estate (Other)', d.asset_real_estate_other)}
+        ${fmt('Other Assets', d.asset_other)}
+        ${fmt('Bank Liabilities', d.liability_bank)}${fmt('Mortgage', d.liability_mortgage)}
+        ${fmt('Other Notes', d.liability_other_notes)}${fmt('Other Liabilities', d.liability_other)}
+        ${fmt('Bankruptcy', d.bankruptcy)}${fmt('Credit Rating', d.credit_rating)}
+        ${sec('5. Franchise Plans')}
+        ${fmt('Full-time', d.full_time)}${fmt('Marital Status', d.marital_status)}
+        ${fmt('Has Partners', d.has_partners)}${fmt('Spouse Active', d.spouse_active)}
+        ${fmt('Timeframe', d.timeframe)}
+        ${fmt('Target Area 1', d.geo_interest_1)}${fmt('Target Area 2', d.geo_interest_2)}${fmt('Other Areas', d.other_areas)}
+        ${sec('6. Signature')}
+        ${fmt('Signature', d.signature)}${fmt('Date', d.signature_date)}
+      </table>
+      </body></html>`;
+      const w = window.open('', '_blank');
+      w.document.write(html);
+      w.document.close();
     }
 
     async function loadReceiptSection(l) {
