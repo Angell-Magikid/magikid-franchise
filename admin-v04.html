@@ -629,6 +629,11 @@
 
     function buildPipelineBlock(l) {
       const { status, id, name, email, fdd_sent_at, receipt_received_at, signed_at } = l;
+      const fddStatuses = ['fdd_sent','receipt_received','signed','ready_to_sign','closed'];
+      const fddUrl = '/assets/MagiKid.%202025%20FDD.%202025.04.14.%20ISSUED%20.pdf';
+      const fddBtn = fddStatuses.includes(status)
+        ? `<a href="${fddUrl}" target="_blank" download style="display:block;margin-top:10px;padding:8px 0;text-align:center;border-radius:8px;border:1px solid rgba(41,195,224,0.35);background:rgba(41,195,224,0.07);color:#29C3E0;font-size:0.83rem;text-decoration:none;">📥 View / Download FDD Source File</a>`
+        : '';
 
       if (status === 'meeting_completed') {
         return `<div class="pipe-block" style="background:rgba(1,193,200,0.1);border:1px solid rgba(1,193,200,0.3)">
@@ -645,6 +650,7 @@
           <div class="pipe-title" style="color:#fdba74">📄 FDD Sent — Awaiting Receipt</div>
           <div class="pipe-desc">Days until signing allowed: <strong style="color:#fdba74">${daysLeft}</strong></div>
           <button class="pipe-btn" style="background:rgba(251,146,60,0.2);border:1px solid rgba(251,146,60,0.4);color:#fdba74" onclick="sendReminder('${e(email)}','${e(name)}','${receiptUrl}',this)">🔔 Send Receipt Reminder</button>
+          ${fddBtn}
         </div>`;
       }
 
@@ -654,6 +660,7 @@
           <div class="pipe-desc">Review the receipt signature. If correct, confirm below to start the 14 business day countdown.</div>
           <div id="receiptSection"><div class="pipe-desc" style="opacity:0.5;font-size:12px">Loading signature…</div></div>
           <button class="pipe-btn" style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;margin-top:12px" onclick="confirmReceipt('${e(id)}','${e(name)}','${e(email)}',this)">✓ Confirm Receipt is Correct</button>
+          ${fddBtn}
         </div>`;
       }
 
@@ -669,6 +676,7 @@
             : `<div class="pipe-desc">${daysPassed} of 14 business days completed &nbsp;·&nbsp; <strong style="color:#fde047">${remaining} days remaining</strong></div>
                <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>`
           }
+          ${fddBtn}
         </div>`;
       }
 
@@ -685,6 +693,7 @@
           <div class="pipe-title" style="color:#ffc94d">📝 Ready to Sign</div>
           <div class="pipe-desc">Signing information request has been sent to the applicant.</div>
           <button class="pipe-btn" style="background:rgba(255,160,0,0.2);border:1px solid rgba(255,160,0,0.4);color:#ffc94d" onclick="resendSigningRequest('${e(id)}','${e(name)}','${e(email)}',this)">🔄 Resend Signing Request</button>
+          ${fddBtn}
         </div>`;
       }
 
