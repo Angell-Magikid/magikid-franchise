@@ -32,20 +32,35 @@
 
 ---
 
-## 全流程测试进度（截至 2026-03-22）
+### 新增：FDD 源文件下载按钮
+- fdd_sent 及之后所有状态，pipeline block 底部加"📥 View / Download FDD Source File"
+
+### 新增：签名回执 PDF 下载
+- `receipt_received` / `signed` / `ready_to_sign` 状态均显示"📥 Download Signed Receipt PDF"按钮
+- 弹出新窗口含法律文本 + 签名图，可打印存档
+- **提交**: `c5877a4`
+
+### Bug 修复（Gemini 诊断，Claude 执行）
+- `send-fdd.js`：FDD 域名回退从 `.pages.dev` 改为 `franchise.magikid.com`
+- `signing-info-submit.js`：律师邮件失败不再静默，返回 500 + 错误信息
+
+---
+
+## 全流程测试进度（截至 2026-03-22 深夜 — 全部通过 🎉）
 
 | 步骤 | 状态 | 测试结果 |
 |------|------|---------|
-| Step 1 `new` | ✅ 已确认 | 首页提交 + 欢迎邮件正常 |
-| Step 2 `rfc_submitted` | ✅ 已确认 | consideration-form.html 提交 + 数据存库 + Calendly 邮件发出 |
-| Step 3 `qa_meeting` | ✅ 已确认 | Echo 收到 Calendly 链接，预约 3/24 Discovery Call |
-| Step 4 `meeting_completed` | ✅ 已确认 | FDD 邮件成功发出 |
-| Step 5 `fdd_sent` | ✅ 连带确认 | |
-| Step 6 `receipt_received` | ✅ 已确认 | Echo 签名提交，签名白底可见 |
-| Step 7 `signed` | ✅ 已确认 | Confirm Receipt 正常，14天倒计时启动 |
-| RFC 后台显示 | ✅ 已修复 | 建表后数据正常显示，可查看完整/下载PDF |
-| **Step 8** `ready_to_sign` | 🔴 未测试 | 律师邮件，下次优先测 |
+| Step 1 `new` | ✅ | 首页提交 + 欢迎邮件正常 |
+| Step 2 `rfc_submitted` | ✅ | RFC 存库 + Calendly 邮件发出 |
+| Step 3 `qa_meeting` | ✅ | Echo 预约 3/24 Discovery Call |
+| Step 4 `meeting_completed` | ✅ | FDD 邮件成功发出 |
+| Step 5 `fdd_sent` | ✅ | 连带确认 |
+| Step 6 `receipt_received` | ✅ | 签名提交，白底可见，可下载回执 |
+| Step 7 `signed` | ✅ | Confirm Receipt 正常，14天倒计时启动 |
+| Step 8 `ready_to_sign` | ✅ | Gemini curl 实测，ok:true，律师+管理员邮件均发出 |
 | Step 9 `closed` | — | 终态，无触发 |
+| RFC 后台 | ✅ | 建表+完整查看+PDF下载 |
+| FDD 签名回执 | ✅ | 后台签名可见+PDF下载 |
 
-**下次优先任务**: 测试 Step 8 — 后台切 `ready_to_sign` → 客户填 `signing-info.html` → 确认律师邮件是否成功发出
+**下次关注**：Step 8 后台显示客户填写的签约信息（signing_info 表数据目前后台未展示）
 \n### 2026-03-22 00:45 (Gemini CLI)\n- **诊断更新**：在 `CLAUDE_TASK.md` 中提交了 9 步管线的关键风险修复建议（涉及 Step 4, Step 8 和 Admin Panel 竞态风险）。\n- **同步状态**：已通过 `sync-memory.sh` 推送至 GitHub。
