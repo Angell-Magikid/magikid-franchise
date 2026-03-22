@@ -979,46 +979,69 @@
       const el = document.getElementById('receiptSection');
       const d = el && el._receiptData;
       if (!d) return;
+      const sigRow = (date, name, img) => `
+        <tr>
+          <td style="padding:6px 8px;border:1px solid #000;vertical-align:bottom;width:18%">
+            <div style="font-size:11px;color:#333;margin-bottom:2px">Date</div>
+            <div style="font-size:13px">${date || ''}</div>
+          </td>
+          <td style="padding:6px 8px;border:1px solid #000;vertical-align:bottom;width:30%">
+            <div style="font-size:11px;color:#333;margin-bottom:2px">Print Name</div>
+            <div style="font-size:13px">${name || ''}</div>
+          </td>
+          <td style="padding:4px 8px;border:1px solid #000;vertical-align:bottom;width:52%">
+            <div style="font-size:11px;color:#333;margin-bottom:2px">Signature</div>
+            ${img ? `<img src="${img}" style="max-height:52px;max-width:100%;display:block;background:#fff">` : '<div style="height:52px"></div>'}
+          </td>
+        </tr>`;
       const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
       <title>FDD Receipt — ${d.sig1_name}</title>
       <style>
-        body{font-family:'Times New Roman',serif;max-width:760px;margin:40px auto;color:#111;font-size:14px;line-height:1.8;padding:0 24px}
-        h2{text-align:center;font-size:1.1rem;margin-bottom:4px}
-        p{margin-bottom:12px}
-        .sig-block{margin-top:32px;display:flex;gap:40px;flex-wrap:wrap}
-        .sig-item{flex:1;min-width:200px}
-        .sig-label{font-size:12px;color:#555;margin-bottom:4px;font-weight:600}
-        .sig-img{border:1px solid #ccc;border-radius:4px;background:#fff;padding:4px;max-width:100%}
-        .sig-name{border-top:1px solid #333;margin-top:8px;padding-top:4px;font-size:13px}
+        body{font-family:'Times New Roman',serif;max-width:720px;margin:48px auto;color:#000;font-size:13.5px;line-height:1.7;padding:0 32px}
+        h2{text-align:center;margin:2px 0}
+        p{margin:0 0 10px;text-align:justify}
+        table{width:100%;border-collapse:collapse;margin:10px 0}
+        td,th{border:1px solid #000;padding:4px 8px;font-size:12.5px}
+        th{font-weight:bold;text-align:left}
         @media print{.no-print{display:none}}
       </style>
       </head><body>
-      <div class="no-print" style="margin-bottom:20px">
-        <button onclick="window.print()" style="padding:8px 20px;background:#00e5b0;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px">🖨 Print / Save as PDF</button>
+      <div class="no-print" style="margin-bottom:24px">
+        <button onclick="window.print()" style="padding:8px 20px;background:#1a1a2e;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px">🖨 Print / Save as PDF</button>
       </div>
-      <h2>MAGIKID FRANCHISING INC.</h2>
-      <h2>FRANCHISE DISCLOSURE DOCUMENT — RECEIPT</h2>
-      <p style="text-align:center;font-size:12px;color:#555">This receipt acknowledges delivery of the Franchise Disclosure Document</p>
-      <hr style="margin:24px 0">
-      <p>The undersigned received a copy of the Magikid Franchising Inc. Franchise Disclosure Document (FDD) dated 2025, including all exhibits and attachments, on the date shown below.</p>
-      <p>The prospective franchisee understands that this Franchise Disclosure Document contains important information about the franchisor, the franchise relationship, and their investment. The prospective franchisee should read this disclosure document carefully.</p>
-      <p><strong>Note:</strong> You may not sign a franchise agreement or pay any consideration until at least 14 calendar days after you receive this disclosure document. See Item 23 of the Franchise Disclosure Document.</p>
-      <div class="sig-block">
-        <div class="sig-item">
-          <div class="sig-label">Applicant Signature</div>
-          ${d.sig1_img ? `<img src="${d.sig1_img}" class="sig-img" style="width:100%;max-height:100px;object-fit:contain">` : ''}
-          <div class="sig-name"><strong>${d.sig1_name || ''}</strong></div>
-          <div style="font-size:12px;color:#555">Date: ${d.sig1_date || ''}</div>
-        </div>
-        ${d.sig2_name ? `<div class="sig-item">
-          <div class="sig-label">Co-Applicant Signature</div>
-          ${d.sig2_img ? `<img src="${d.sig2_img}" class="sig-img" style="width:100%;max-height:100px;object-fit:contain">` : ''}
-          <div class="sig-name"><strong>${d.sig2_name}</strong></div>
-          <div style="font-size:12px;color:#555">Date: ${d.sig2_date || ''}</div>
-        </div>` : ''}
-      </div>
-      <hr style="margin:32px 0">
-      <p style="font-size:11px;color:#888;text-align:center">Magikid Franchising Inc. · Generated ${new Date().toLocaleDateString()}</p>
+      <h2>Magikid Franchising Inc.</h2>
+      <h2><strong>RECEIPT</strong></h2>
+      <br>
+      <p>This Disclosure Document summarizes certain provisions of the Franchise Agreement and other information in plain language. Read this Disclosure Document and all the agreements carefully.</p>
+      <p>If Magikid Franchising Inc. offers you a franchise, we must provide this Disclosure Document to you 14 calendar days before you sign a binding agreement with, or make a payment to, us or an affiliate of ours in connection with the proposed franchise sale, or sooner if required by applicable law.</p>
+      <p>Applicable state laws in New York and Rhode Island require that we give you this document at the earlier of the first personal meeting or 10 business days before the execution of the franchise or other agreements or the payment of any consideration that relates to the franchise relationship. Michigan requires that we give you this Disclosure Document at least 10 business days before the signing of any binding franchise or other agreement, or the payment of any consideration, whichever occurs first.</p>
+      <p>If Magikid Franchising Inc. does not deliver this Disclosure Document on time of if it contains a false or misleading statement, or a material omission, a violation of federal law and state law may have occurred and should be reported to the Federal Trade Commission, Washington, D.C. 20580 and the applicable state administrator identified in <u>Exhibit A</u> of this Disclosure Document. We authorize the respective state agencies identified in <u>Exhibit B</u> of this Disclosure Document to receive service of process for us in the particular state.</p>
+      <p>The Issuance Date of this Disclosure Document is: <u>April 10, 2025</u><br>
+      The franchise sellers for this offering are:</p>
+      <table>
+        <tr><th>Name</th><th>Principal Business Address</th><th>Telephone Number</th></tr>
+        <tr><td>Angell You</td><td>9244 Prestmont Place, Suite 304, Frisco, Texas 75035</td><td>(818) 942-3366</td></tr>
+        <tr><td>Echo You</td><td>9244 Prestmont Place, Suite 304, Frisco, Texas 75035</td><td>(818) 942-3366</td></tr>
+        <tr><td></td><td></td><td></td></tr>
+      </table>
+      <p>I received a Disclosure Document issued on April 10, 2025 that included the following exhibits:</p>
+      <table>
+        <tr><td>A. List of State Administrators</td><td>G. List of Franchisees</td></tr>
+        <tr><td>B. List of Agents for Service of Process</td><td>H. List of Franchisees Who Have Left the System</td></tr>
+        <tr><td>C. Operations Manual Table of Contents</td><td>I. State Specific Addenda</td></tr>
+        <tr><td>D. Financial Statements</td><td>J. State Effective Dates</td></tr>
+        <tr><td>E. Franchise Agreement</td><td>K. Receipts</td></tr>
+        <tr><td>F. Multi-Unit Development Agreement</td><td></td></tr>
+      </table>
+      <br>
+      <table style="border:none">
+        ${sigRow(d.sig1_date, d.sig1_name, d.sig1_img)}
+        <tr><td colspan="3" style="border:none;height:10px"></td></tr>
+        ${sigRow(d.sig2_date, d.sig2_name, d.sig2_img)}
+      </table>
+      <br>
+      <p><strong>Please sign this copy of the receipt, date your signature, and return it to Magikid Franchising Inc., 9244 Prestmont Place, Suite 304, Frisco, Texas 75035.</strong></p>
+      <p style="text-align:right;font-size:11px;margin-top:40px">Magikid FDD April 10, 2025</p>
       </body></html>`;
       const w = window.open('', '_blank');
       w.document.write(html);
