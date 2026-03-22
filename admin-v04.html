@@ -596,6 +596,7 @@
         ${pipelineHtml}
         <div id="rfcSection"></div>
         <div id="receiptSection"></div>
+        <div id="signingInfoSection"></div>
         <div class="pf-label">Full Name</div><div class="pf-value">${e(l.name)}</div>
         <div class="pf-label">Email</div><div class="pf-value"><a href="mailto:${e(l.email)}">${e(l.email)}</a></div>
         <div class="pf-label">Phone</div><div class="pf-value">${l.phone ? `<a href="tel:${e(l.phone)}">${e(l.phone)}</a>` : '—'}</div>
@@ -638,6 +639,7 @@
       // Load RFC and receipt data
       if (l.status !== 'new') loadRfcSection(l);
       if (['receipt_received', 'signed', 'ready_to_sign', 'closed'].includes(l.status)) loadReceiptSection(l);
+      if (['ready_to_sign', 'signed', 'closed'].includes(l.status)) loadSigningInfoSection(l);
     }
 
     function buildPipelineBlock(l) {
@@ -1001,6 +1003,59 @@
         </div>
       `;
       el._receiptData = data;
+    }
+
+    async function loadSigningInfoSection(l) {
+      const el = document.getElementById('signingInfoSection');
+      if (!el) return;
+      const { data } = await _sb.from('signing_info').select('*').eq('lead_id', l.id).order('created_at', { ascending: false }).limit(1).maybeSingle();
+      if (!data) return;
+      const fileLinks = (arr) => (arr || []).map(f => `<a href="${e(f.url)}" target="_blank" style="display:block;color:#01abff;font-size:12px;margin-top:4px">📄 ${e(f.name)}</a>`).join('') || '—';
+      el.innerHTML = `
+        <div class="panel-divider">🏢 Signing Information</div>
+        <div class="pf-label">Company</div><div class="pf-value">${e(data.company_name || '—')}</div>
+        <div class="pf-label">Lab City</div><div class="pf-value">${e(data.lab_city || '—')}</div>
+        <div class="pf-label">Signer</div><div class="pf-value">${e(data.signer_name || '—')}${data.signer_title ? ` <span style="opacity:0.6;font-size:12px">(${e(data.signer_title)})</span>` : ''}</div>
+        <div class="pf-label">Signer Email</div><div class="pf-value">${e(data.signer_email || '—')}</div>
+        <div class="pf-label">Legal Docs</div><div class="pf-value">${fileLinks(data.docs_urls)}</div>
+        <div class="pf-label">ID / Licenses</div><div class="pf-value">${fileLinks(data.license_urls)}</div>
+        <button onclick="viewFullSigningInfo()" style="margin-top:10px;width:100%;padding:9px;border-radius:8px;border:1px solid rgba(0,229,176,0.4);background:rgba(0,229,176,0.08);color:var(--green);font-size:0.85rem;cursor:pointer;">🔍 View Full Company & Shareholders</button>
+      `;
+      el._signingData = data;
+    }
+
+    function viewFullSigningInfo() {
+      const el = document.getElementById('signingInfoSection');
+      const d = el && el._signingData;
+      if (!d) return;
+      const fmt = (label, val) => val != null && val !== '' ? `<tr><td style="padding:6px 12px 6px 0;color:#555;white-space:nowrap;vertical-align:top;font-weight:600">${label}</td><td style="padding:6px 0;color:#111">${String(val)}</td></tr>` : '';
+      const sec = (title) => `<tr><td colspan="2" style="padding:14px 0 4px;font-size:1rem;font-weight:700;color:#111;border-bottom:2px solid #29C3E0">${title}</td></tr>`;
+      const fileLinks = (arr) => (arr || []).map(f => `<a href="${e(f.url)}" target="_blank" style="color:#01abff">${e(f.name)}</a>`).join('<br>') || '—';
+      const shRows = (d.shareholders || []).map((s, i) => `
+        <tr><td colspan="2" style="padding:10px 0 2px;font-weight:700;color:#374151">Shareholder ${i+1}</td></tr>
+        ${fmt('Name', s.name)}${fmt('Address', s.address)}${fmt('Ownership %', s.ownership_pct)}${fmt('Spouse', s.spouse_name)}
+      `).join('');
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Signing Info — ${d.company_name}</title>
+      <style>body{font-family:Arial,sans-serif;max-width:800px;margin:30px auto;color:#222;font-size:14px}h1{color:#111}table{width:100%;border-collapse:collapse}@media print{.no-print{display:none}}</style>
+      </head><body>
+      <div class="no-print" style="margin-bottom:16px"><button onclick="window.print()" style="padding:8px 20px;background:#29C3E0;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px">🖨 Print / Save as PDF</button></div>
+      <h1>Signing Information — ${e(d.company_name)}</h1>
+      <table>
+        ${sec('Company Information')}
+        ${fmt('Company Name', d.company_name)}${fmt('Company Address', d.company_address)}
+        ${fmt('Lab City', d.lab_city)}${fmt('Manager', d.manager_name)}
+        ${sec('Shareholders')}
+        ${shRows}
+        ${sec('Signer')}
+        ${fmt('Name', d.signer_name)}${fmt('Title', d.signer_title)}${fmt('Email', d.signer_email)}
+        ${sec('Documents')}
+        <tr><td style="padding:6px 12px 6px 0;font-weight:600;color:#555">Legal Docs</td><td style="padding:6px 0">${fileLinks(d.docs_urls)}</td></tr>
+        <tr><td style="padding:6px 12px 6px 0;font-weight:600;color:#555">ID / Licenses</td><td style="padding:6px 0">${fileLinks(d.license_urls)}</td></tr>
+      </table>
+      </body></html>`;
+      const w = window.open('', '_blank');
+      w.document.write(html);
+      w.document.close();
     }
 
     function viewSignedReceipt() {
