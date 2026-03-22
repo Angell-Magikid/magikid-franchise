@@ -9,6 +9,9 @@
 - **类型**: Web 应用，包含前端页面和可能的 Netlify Functions (基于 `netlify.toml` 和 `functions/` 目录判断)
 - **主要文件**: 多版本 HTML (如 `index.html`, `admin.html`), `styles.css`, `script.js`, `i18n.js`
 
+## 工作日志
+- **`dev_log.md`** — 每次修改后必读，记录了所有改动历史和全流程测试进度
+
 ## 编码规范
 - **包管理**: 使用 `npm` (存在 `package.json`)。
 - **前端页面**: 注意多版本的 HTML 和 CSS (带有 `v0x` 后缀)。修改前必须确认目标版本。
