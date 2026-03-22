@@ -47,10 +47,21 @@
 三个根本原因全部修复：openPanel 缓存、receiptSection div 缺失、order by UUID。
 现在 "Signed by: Angell Liao" 正确显示。
 
-### Step 8 后台数据展示（唯一遗留）
-- **问题**：客户通过 `signing-info.html` 提交的公司信息、股东、上传文件，存在 `signing_info` 表，但后台 `admin-v04.html` **完全没有展示**
-- **参考**：做法和 `loadRfcSection` 完全一样，从 `signing_info` 表按 `lead_id` 查询，渲染到面板
-- **优先级**：中（功能缺失，不影响流程运转）
+### ✅ Step 8 后台数据展示（已完成）
+- `loadSigningInfoSection` + `viewFullSigningInfo` 已加入 `admin-v04.html`
+- `ready_to_sign` / `signed` / `closed` 状态下显示公司信息、股东、文件链接
+- commit: `cdcf3aa`
+
+---
+
+## 🎉 项目状态：后台管线功能完全闭环
+Step 1–9 全通，后台展示 RFC / FDD签名 / Signing Info 三大模块全齐。
+**可以交接给 Echo 正式使用。**
+
+## 🔜 下次优先任务
+无紧急遗留。若有需要：
+- 清理测试数据（fdd_receipts 中多条 TEST YOU 记录）
+- 真实客户端到端测试（非 TEST YOU）
 
 ---
 

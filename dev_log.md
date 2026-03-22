@@ -81,3 +81,12 @@
 - **根本原因 3**: `fdd_receipts` 同一 `lead_id` 有多条测试记录，排序用 `order('id')` — UUID 不保证时间顺序，拿到的是旧记录而非最新签名
 - **修复 3**: 改为 `order('created_at', { ascending: false })`，始终取最新提交的签名
 - **验证**: 后台面板显示 "Signed by: Angell Liao" ✅，签名图正确渲染 ✅
+
+### 新增：Step 8 Signing Info 后台展示
+- **文件**: `admin-v04.html`
+- **功能**: `ready_to_sign` / `signed` / `closed` 状态下，面板显示 🏢 Signing Information 区块
+  - 公司名、Lab City、签署人姓名+职称+邮件
+  - Legal Docs / ID & Licenses 文件链接（直接点开）
+  - "🔍 View Full Company & Shareholders" 按钮：弹出新窗口显示完整股东列表，可打印/存PDF
+- **新增函数**: `loadSigningInfoSection(l)`、`viewFullSigningInfo()`
+- **提交**: `cdcf3aa`
