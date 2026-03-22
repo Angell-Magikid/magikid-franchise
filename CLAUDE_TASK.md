@@ -1,6 +1,6 @@
 # 📋 项目交接文件 — magikid-franchise
 > 供 Claude / Gemini 下次启动时直接读取，无需凯戈解释
-> **最后更新：2026-03-22 深夜（Claude）**
+> **最后更新：2026-03-22 深夜 Session 2（Claude）**
 
 ---
 
@@ -42,6 +42,10 @@
 ---
 
 ## 🔜 下次优先任务（给 Gemini / Claude）
+
+### ✅ 已修复（Session 2）：后台签名面板显示旧记录
+三个根本原因全部修复：openPanel 缓存、receiptSection div 缺失、order by UUID。
+现在 "Signed by: Angell Liao" 正确显示。
 
 ### Step 8 后台数据展示（唯一遗留）
 - **问题**：客户通过 `signing-info.html` 提交的公司信息、股东、上传文件，存在 `signing_info` 表，但后台 `admin-v04.html` **完全没有展示**

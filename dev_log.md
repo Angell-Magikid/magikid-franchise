@@ -63,4 +63,21 @@
 | FDD 签名回执 | ✅ | 后台签名可见+PDF下载 |
 
 **下次关注**：Step 8 后台显示客户填写的签约信息（signing_info 表数据目前后台未展示）
-\n### 2026-03-22 00:45 (Gemini CLI)\n- **诊断更新**：在 `CLAUDE_TASK.md` 中提交了 9 步管线的关键风险修复建议（涉及 Step 4, Step 8 和 Admin Panel 竞态风险）。\n- **同步状态**：已通过 `sync-memory.sh` 推送至 GitHub。
+
+### 2026-03-22 00:45 (Gemini CLI)
+- **诊断更新**：在 `CLAUDE_TASK.md` 中提交了 9 步管线的关键风险修复建议（涉及 Step 4, Step 8 和 Admin Panel 竞态风险）。
+- **同步状态**：已通过 `sync-memory.sh` 推送至 GitHub。
+
+---
+
+## 2026-03-22 深夜 Session 2（Claude）
+
+### Bug 修复：后台签名面板显示旧记录
+- **文件**: `admin-v04.html`
+- **根本原因 1**: `openPanel()` 直接用本地缓存的 `leads` 数组，客户签名后 status 更新为 `receipt_received`，但缓存仍是旧 status，导致 `loadReceiptSection` 根本不被调用
+- **修复 1**: `openPanel()` 打开时先从 Supabase `leads` 表重新拉该条 lead 的最新状态，再 `Object.assign` 更新本地缓存
+- **根本原因 2**: 面板 HTML 模板缺少 `<div id="receiptSection"></div>`，`loadReceiptSection` 第一行找不到元素直接 return
+- **修复 2**: 在 `panelBody` 模板中 `rfcSection` 下方插入 `<div id="receiptSection"></div>`
+- **根本原因 3**: `fdd_receipts` 同一 `lead_id` 有多条测试记录，排序用 `order('id')` — UUID 不保证时间顺序，拿到的是旧记录而非最新签名
+- **修复 3**: 改为 `order('created_at', { ascending: false })`，始终取最新提交的签名
+- **验证**: 后台面板显示 "Signed by: Angell Liao" ✅，签名图正确渲染 ✅
