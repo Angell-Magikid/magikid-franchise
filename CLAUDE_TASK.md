@@ -1,7 +1,7 @@
 # 📋 项目交接文件 — magikid-franchise
 > 供 Claude / Gemini 下次启动时直接读取，无需凯戈解释
 
-## 当前状态（2026-03-22 更新）
+## 当前状态（2026-03-22 深夜更新）
 
 ### ✅ Gemini 诊断的 3 个问题，Claude 处理结果：
 | # | 问题 | 状态 |
@@ -30,7 +30,7 @@
 | Step 5 `fdd_sent` | ✅ | 连带确认 |
 | Step 6 `receipt_received` | ✅ | 签名提交正常 |
 | Step 7 `signed` | ✅ | Confirm Receipt + 14天倒计时 |
-| **Step 8** `ready_to_sign` | 🔴 **未测试** | 律师邮件——下次优先 |
+| **Step 8** `ready_to_sign` | ✅ **curl 实测通过** | Gemini curl 测试返回 ok:true，律师+管理员邮件均已发出 |
 | Step 9 `closed` | — | 终态 |
 
 ---
