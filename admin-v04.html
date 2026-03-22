@@ -572,8 +572,20 @@
 
     // ── Detail Panel ───────────────────────────────────────────────────────────
     async function openPanel(id) {
-      const l = leads.find(x => x.id == id);
+      let l = leads.find(x => x.id == id);
       if (!l) return;
+      // Always re-fetch from DB to get latest status (e.g. client just signed receipt)
+      const { data: fresh } = await _sb.from('leads').select('*').eq('id', id).maybeSingle();
+      if (fresh) {
+        Object.assign(l, {
+          status:               fresh.status,
+          notes:                fresh.notes,
+          fdd_sent_at:          fresh.fdd_sent_at,
+          receipt_received_at:  fresh.receipt_received_at,
+          signed_at:            fresh.signed_at,
+        });
+        render(leads);
+      }
       currentLeadId = id;
       document.getElementById('panelName').textContent = l.name;
 
