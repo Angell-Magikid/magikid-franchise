@@ -905,22 +905,32 @@
 
     async function triggerQaMeeting(id, name, email) {
       try {
-        await fetch('/functions/send-qa-meeting', {
+        const res = await fetch('/functions/send-qa-meeting', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ lead_id: id, name, email }),
         });
-      } catch (err) { console.error('Q&A email failed:', err.message); }
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Send failed');
+      } catch (err) {
+        console.error('Q&A email failed:', err.message);
+        alert('Q&A 邀请发送失败: ' + err.message);
+      }
     }
 
     async function triggerSigningRequest(id, name, email) {
       try {
-        await fetch('/functions/send-signing-request', {
+        const res = await fetch('/functions/send-signing-request', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ lead_id: id, name, email }),
         });
-      } catch (err) { console.error('Signing request email failed:', err.message); }
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Send failed');
+      } catch (err) {
+        console.error('Signing request email failed:', err.message);
+        alert('签约邀请发送失败: ' + err.message);
+      }
     }
 
     async function resendQaMeeting(id, name, email, btn) {
