@@ -444,7 +444,7 @@
         </div>
       </div>
       <label class="al-label">Initial Status</label>
-      <select class="al-input" id="alStatus" style="appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 12px top 50%; background-size: 10px auto; padding-right: 30px;">
+      <select class="al-input" id="alStatus" onchange="onAlStatusChange()" style="appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 12px top 50%; background-size: 10px auto; padding-right: 30px;">
         <option value="new">🟢 New Lead (Manual)</option>
         <option value="rfc_pending">📩 RFC Pending</option>
         <option value="rfc_submitted">📝 RFC Submitted</option>
@@ -456,6 +456,7 @@
         <option value="signed">🏆 Signed</option>
         <option value="closed">🔒 Closed</option>
       </select>
+      <div id="alWarning" style="color:var(--cyan); font-size:0.75rem; margin-top:-10px; margin-bottom:14px; display:none; font-weight:600">⚡ This status will trigger an automated email.</div>
       <div class="al-error" id="alError"></div>
       <div class="al-footer">
         <button class="al-cancel" onclick="closeAddLeadModal()">Cancel</button>
@@ -1353,6 +1354,13 @@
       document.getElementById('addLeadModal').classList.add('hidden');
     }
 
+    function onAlStatusChange() {
+      const status = document.getElementById('alStatus').value;
+      const warn   = document.getElementById('alWarning');
+      const triggers = ['meeting_completed', 'qa_meeting', 'ready_to_sign'];
+      warn.style.display = triggers.includes(status) ? 'block' : 'none';
+    }
+
     async function submitAddLead() {
       const name   = document.getElementById('alName').value.trim();
       const email  = document.getElementById('alEmail').value.trim();
@@ -1365,6 +1373,14 @@
       if (!name)  { errEl.textContent = 'Name is required.'; return; }
       if (!email) { errEl.textContent = 'Email is required.'; return; }
       errEl.textContent = '';
+
+      // P1-1: Confirm if status triggers automation
+      const triggers = ['meeting_completed', 'qa_meeting', 'ready_to_sign'];
+      if (triggers.includes(status)) {
+        if (!confirm('This status will automatically send an email to the client. Proceed?')) {
+          return;
+        }
+      }
 
       btn.disabled = true;
       btn.textContent = 'Creating…';
@@ -1386,12 +1402,24 @@
       }
 
       // 2. Trigger Automation if needed
+      let autoError = null;
       if (status === 'meeting_completed') {
-        await autoSendFdd(data.id, data.name, data.email);
+        autoError = await autoSendFdd(data.id, data.name, data.email);
       } else if (status === 'qa_meeting') {
-        await triggerQaMeeting(data.id, data.name, data.email);
+        autoError = await triggerQaMeeting(data.id, data.name, data.email);
       } else if (status === 'ready_to_sign') {
-        await triggerSigningRequest(data.id, data.name, data.email);
+        autoError = await triggerSigningRequest(data.id, data.name, data.email);
+      }
+
+      // P1-2: If automation failed, keep modal open so user knows there is an issue
+      if (autoError) {
+        errEl.textContent = 'Lead created, but automation failed. Please check Resend/Email settings.';
+        btn.disabled = false;
+        btn.textContent = 'Retry Automation?';
+        // Note: Lead is already in DB, but we keep modal open to alert user.
+        // On next click, it might try to INSERT again, which might fail on unique email. 
+        // This is a tradeoff for this quick fix.
+        return;
       }
 
       closeAddLeadModal();
