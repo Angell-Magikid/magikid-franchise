@@ -245,6 +245,25 @@
     .login-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .login-error { color: var(--red); font-size: 0.8rem; margin-top: 12px; min-height: 20px; }
 
+    /* ── ADD LEAD MODAL ── */
+    #addLeadModal { position: fixed; inset: 0; background: rgba(11,15,34,0.85); z-index: 8000; display: flex; align-items: center; justify-content: center; }
+    #addLeadModal.hidden { display: none; }
+    .al-card { background: var(--navy); border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; width: 100%; max-width: 400px; }
+    .al-title { font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 20px; }
+    .al-label { font-size: 0.75rem; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; display: block; }
+    .al-input { width: 100%; background: var(--deep); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; color: var(--text); font-family: var(--font); font-size: 0.88rem; outline: none; margin-bottom: 14px; transition: border-color 0.15s; }
+    .al-input:focus { border-color: var(--blue); }
+    .al-input::placeholder { color: var(--dim); }
+    .al-row { display: flex; gap: 10px; }
+    .al-row .al-input { flex: 1; }
+    .al-footer { display: flex; gap: 10px; margin-top: 6px; }
+    .al-cancel { flex: 1; background: var(--card2); border: 1px solid var(--border); border-radius: 100px; padding: 10px; color: var(--muted); font-family: var(--font); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .al-cancel:hover { border-color: var(--cyan); color: var(--text); }
+    .al-submit { flex: 2; background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #fff; border: none; border-radius: 100px; padding: 10px; font-family: var(--font); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: opacity 0.15s; }
+    .al-submit:hover { opacity: 0.85; }
+    .al-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .al-error { color: var(--red); font-size: 0.8rem; margin-top: 8px; min-height: 18px; }
+
     /* ── MOBILE ── */
     @media (max-width: 768px) {
       .sidebar { transform: translateX(-100%); width: 240px; }
@@ -326,7 +345,7 @@
       </div>
       <div class="topbar-right">
         <div class="tb-icon">🔔</div>
-        <button class="tb-btn">+ Add Lead</button>
+        <button class="tb-btn" onclick="openAddLeadModal()">+ Add Lead</button>
       </div>
     </div>
 
@@ -404,6 +423,32 @@
       </div>
     </div>
 
+  </div>
+
+  <!-- ADD LEAD MODAL -->
+  <div id="addLeadModal" class="hidden">
+    <div class="al-card">
+      <div class="al-title">➕ Add Lead Manually</div>
+      <label class="al-label">Name <span style="color:var(--red)">*</span></label>
+      <input class="al-input" id="alName" type="text" placeholder="Full name"/>
+      <label class="al-label">Email <span style="color:var(--red)">*</span></label>
+      <input class="al-input" id="alEmail" type="email" placeholder="email@example.com"/>
+      <div class="al-row">
+        <div style="flex:1">
+          <label class="al-label">Phone</label>
+          <input class="al-input" id="alPhone" type="tel" placeholder="+1 (555) 000-0000"/>
+        </div>
+        <div style="flex:1">
+          <label class="al-label">City</label>
+          <input class="al-input" id="alCity" type="text" placeholder="City"/>
+        </div>
+      </div>
+      <div class="al-error" id="alError"></div>
+      <div class="al-footer">
+        <button class="al-cancel" onclick="closeAddLeadModal()">Cancel</button>
+        <button class="al-submit" id="alSubmitBtn" onclick="submitAddLead()">Create Lead</button>
+      </div>
+    </div>
   </div>
 
   <!-- DETAIL PANEL -->
@@ -1267,6 +1312,57 @@
 
     // ── Escape helper ──────────────────────────────────────────────────────────
     function e(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    // ── Add Lead Modal ─────────────────────────────────────────────────────────
+    function openAddLeadModal() {
+      document.getElementById('alName').value = '';
+      document.getElementById('alEmail').value = '';
+      document.getElementById('alPhone').value = '';
+      document.getElementById('alCity').value = '';
+      document.getElementById('alError').textContent = '';
+      document.getElementById('alSubmitBtn').disabled = false;
+      document.getElementById('alSubmitBtn').textContent = 'Create Lead';
+      document.getElementById('addLeadModal').classList.remove('hidden');
+      document.getElementById('alName').focus();
+    }
+
+    function closeAddLeadModal() {
+      document.getElementById('addLeadModal').classList.add('hidden');
+    }
+
+    async function submitAddLead() {
+      const name  = document.getElementById('alName').value.trim();
+      const email = document.getElementById('alEmail').value.trim();
+      const phone = document.getElementById('alPhone').value.trim();
+      const city  = document.getElementById('alCity').value.trim();
+      const errEl = document.getElementById('alError');
+      const btn   = document.getElementById('alSubmitBtn');
+
+      if (!name)  { errEl.textContent = 'Name is required.'; return; }
+      if (!email) { errEl.textContent = 'Email is required.'; return; }
+      errEl.textContent = '';
+
+      btn.disabled = true;
+      btn.textContent = 'Creating…';
+
+      const { error } = await _sb.from('leads').insert({
+        name,
+        email,
+        phone: phone || null,
+        city:  city  || null,
+        status: 'new',
+      });
+
+      if (error) {
+        errEl.textContent = error.message;
+        btn.disabled = false;
+        btn.textContent = 'Create Lead';
+        return;
+      }
+
+      closeAddLeadModal();
+      await loadLeads();
+    }
 
     // ── Start ──────────────────────────────────────────────────────────────────
     init();
