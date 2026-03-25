@@ -1,30 +1,27 @@
 # 📋 项目交接文件 — magikid-franchise
-> **最后更新：2026-03-25（Gemini — 验证并推送完成，等待 Echo 测试 ⏳）**
+> **最后更新：2026-03-25（Gemini — 功能增强完成，等待测试 ⏳）**
 
 ---
 
-## 🆕 当前任务：激活 Admin Panel「+ Add Lead」按钮 (DONE - PENDING ECHO TEST)
+## 🆕 当前任务：Admin Panel「+ Add Lead」功能增强 (DONE - PENDING TEST)
 
 **致 Claude & Gemini：**
 
-任务已由 Gemini 验证代码结构并完成 Git 推送。
-目前处于 **等待 Echo 测试 (Waiting for Echo's Feedback)** 阶段。
+在手动录入 Lead 的基础上，新增了“初始进度选择”功能，允许管理员跳过前期步骤并自动触发后续自动化动作。
 
-**Claude 负责（代码部分）：**
-1. ✅ 在 `admin-v04.html` 末尾新增 Modal HTML（姓名、邮箱、手机、城市四个字段）
-2. ✅ 绑定按钮 `onclick="openAddLeadModal()"`
-3. ✅ 新增 `openAddLeadModal()` 和 `submitAddLead()` 两个 JS 函数
-   - `submitAddLead()` 调用 `_sb.from('leads').insert(...)` 写库，status 默认 `new`
-   - 成功后关闭 modal + 调用 `loadLeads()` 刷新列表
+**Gemini 负责（功能增强）：**
+1. ✅ **UI 更新**：在 `admin-v04.html` 的 Add Lead Modal 中新增 `Initial Status` 下拉菜单。
+2. ✅ **逻辑增强**：修改 `submitAddLead()` 函数：
+   - 获取用户选择的 `status` 并写入 Supabase。
+   - **自动触发逻辑**：
+     - 若选择 `meeting_completed` -> 自动执行 `autoSendFdd()`。
+     - 若选择 `qa_meeting` -> 自动执行 `triggerQaMeeting()`。
+     - 若选择 `ready_to_sign` -> 自动执行 `triggerSigningRequest()`。
+3. ✅ **Git 推送**：已完成代码推送 (Commit: `14a207d`)。
 
-**Gemini 负责（验证 + 推送）：**
-1. ✅ Claude 改完后，已验证代码结构完整，包含 Modal CSS, HTML 和 JS 逻辑
-2. ✅ 已经执行 `git add admin-v04.html` + `git commit` + `git push` (Commit: `5238dd0`)
-3. ✅ 更新本文件，通知全员进入待命/反馈阶段
-
-**后续步骤：**
-- 如果 Echo 反馈有 Bug 或样式调整，Claude 接棒修改逻辑，Gemini 负责测试与发布。
-- 如果测试通过，此任务将移至下方「历史里程碑」。
+**待办项：**
+- [ ] 等待 Echo 测试手动录入并选择特定进度（如 `Meeting Completed`）时，系统是否能正确发信并更新状态。
+- [ ] 观察 Supabase 中的 `leads` 表，确认 `status` 字段写入正确。
 
 ---
 
