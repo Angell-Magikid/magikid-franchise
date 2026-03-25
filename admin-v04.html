@@ -913,9 +913,11 @@
         });
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || 'Send failed');
+        return true;
       } catch (err) {
         console.error('Q&A email failed:', err.message);
         alert('Q&A 邀请发送失败: ' + err.message);
+        return false;
       }
     }
 
@@ -928,9 +930,11 @@
         });
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || 'Send failed');
+        return true;
       } catch (err) {
         console.error('Signing request email failed:', err.message);
         alert('签约邀请发送失败: ' + err.message);
+        return false;
       }
     }
 
@@ -1343,6 +1347,8 @@
       document.getElementById('alEmail').value = '';
       document.getElementById('alPhone').value = '';
       document.getElementById('alCity').value = '';
+      document.getElementById('alStatus').value = 'new';
+      document.getElementById('alWarning').style.display = 'none';
       document.getElementById('alError').textContent = '';
       document.getElementById('alSubmitBtn').disabled = false;
       document.getElementById('alSubmitBtn').textContent = 'Create Lead';
@@ -1402,23 +1408,20 @@
       }
 
       // 2. Trigger Automation if needed
-      let autoError = null;
+      let autoOk = true;
       if (status === 'meeting_completed') {
-        autoError = await autoSendFdd(data.id, data.name, data.email);
+        autoOk = await autoSendFdd(data.id, data.name, data.email);
       } else if (status === 'qa_meeting') {
-        autoError = await triggerQaMeeting(data.id, data.name, data.email);
+        autoOk = await triggerQaMeeting(data.id, data.name, data.email);
       } else if (status === 'ready_to_sign') {
-        autoError = await triggerSigningRequest(data.id, data.name, data.email);
+        autoOk = await triggerSigningRequest(data.id, data.name, data.email);
       }
 
-      // P1-2: If automation failed, keep modal open so user knows there is an issue
-      if (autoError) {
-        errEl.textContent = 'Lead created, but automation failed. Please check Resend/Email settings.';
+      // P1-2: If automation failed, keep modal open so user is aware
+      if (autoOk === false) {
+        errEl.textContent = 'Lead created, but automated email failed. Check Resend / email settings.';
         btn.disabled = false;
-        btn.textContent = 'Retry Automation?';
-        // Note: Lead is already in DB, but we keep modal open to alert user.
-        // On next click, it might try to INSERT again, which might fail on unique email. 
-        // This is a tradeoff for this quick fix.
+        btn.textContent = 'Close';
         return;
       }
 
