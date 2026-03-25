@@ -3,6 +3,12 @@
 
 ---
 
+## 🎯 下一步测试与监控重点 (HIGH RISK)
+- [ ] **监控节点 4**：`meeting_completed` -> 触发 `send-fdd.js`。验证客户是否收到 FDD 邮件。
+- [ ] **监控节点 8**：客户提交 Signing Info -> 触发 `signing-info-submit.js`。验证律师邮件通知是否成功发出。
+
+---
+
 ## 🚨 紧急发布记录 (2026-03-25)
 - **问题**：Echo 反馈无法进入正确网址/看不到新功能。
 - **原因**：线上 `admin.html` 仍为旧版，而最新逻辑在 `admin-v04.html`。
