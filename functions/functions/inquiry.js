@@ -26,7 +26,7 @@ export async function onRequestPost(context) {
 
   if (dbError) console.error('Supabase insert error:', dbError.message);
 
-  const siteUrl = env.SITE_URL || 'https://magikid-franchise.pages.dev';
+  const siteUrl = env.SITE_URL || 'https://franchise.magikid.com';
 
   // Admin notification
   try {

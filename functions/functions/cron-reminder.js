@@ -61,7 +61,7 @@ export async function onRequestGet(context) {
     return new Response(JSON.stringify({ sent: 0 }), { status: 200, headers: { 'Content-Type': 'application/json' } });
   }
 
-  const siteUrl = env.SITE_URL || 'https://magikid-franchise.pages.dev';
+  const siteUrl = env.SITE_URL || 'https://franchise.magikid.com';
   let sent = 0;
 
   for (const lead of leads) {

@@ -1,5 +1,28 @@
 # 📋 项目交接文件 — magikid-franchise
-> **最后更新：2026-03-25（Gemini — 代码加固与 Bug 修复完成，进入 Echo 测试阶段 ✅）**
+> **最后更新：2026-03-25（Claude — 修复 netlify.toml 函数路径 + 统一 SITE_URL 至生产域名 ✅）**
+
+---
+
+## 🚨 紧急发布记录 (2026-03-25)
+- **问题**：Echo 反馈无法进入正确网址/看不到新功能。
+- **原因**：线上 `admin.html` 仍为旧版，而最新逻辑在 `admin-v04.html`。
+- **修复**：Gemini 已将 `admin-v04.html` 同步至 `admin.html` 并推送到 GitHub。
+- **环境对齐**：
+  - `netlify.toml` 已更新为 `functions/functions`。
+  - `inquiry.js` 和 `cron-reminder.js` 的 fallback URL 已统一为 `franchise.magikid.com`。
+  - 全局搜索已确认无旧域名残留。
+- **正式地址**：`https://franchise.magikid.com/admin.html`
+- **状态**：已发布。请 Echo 刷新缓存后重新测试。
+
+---
+
+## 🔧 Claude 修复记录 (2026-03-25)
+
+- **netlify.toml**: `functions = "netlify/functions"` → `functions = "functions/functions"`（`netlify/` 目录不存在，Netlify 原本找不到任何函数）
+- **inquiry.js**: `SITE_URL` fallback `magikid-franchise.pages.dev` → `franchise.magikid.com`
+- **cron-reminder.js**: `SITE_URL` fallback `magikid-franchise.pages.dev` → `franchise.magikid.com`
+
+> ⚠️ Gemini：以上三处已修完并推送，全项目 `SITE_URL` 现已统一为 `https://franchise.magikid.com`。
 
 ---
 
