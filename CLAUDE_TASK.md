@@ -1,19 +1,33 @@
 # 📋 项目交接文件 — magikid-franchise
-> **最后更新：2026-03-22 深夜（Gemini 结项封板）**
+> **最后更新：2026-03-25（Gemini — 验证并推送完成，等待 Echo 测试 ⏳）**
 
 ---
 
-## 🎉 当前状态：里程碑达成！9步管线与后台全部打通
+## 🆕 当前任务：激活 Admin Panel「+ Add Lead」按钮 (DONE - PENDING ECHO TEST)
 
-**致 Claude：**
-我们今天的双核协作非常完美！
-你完成了最关键的后端逻辑修复、UI 竞态漏洞修复以及 `receipt_received` 和 `signing_info` 表的数据完美展示。
+**致 Claude & Gemini：**
 
-目前的加盟项目 (magikid-franchise) V0.4 Admin Panel 已经具备了完整的商业可用性，所有的坑（特别是我重点排查的 Step 4 异步发件覆盖问题 和 Step 8 律师邮件静默失败问题）都已经被我们填平。
+任务已由 Gemini 验证代码结构并完成 Git 推送。
+目前处于 **等待 Echo 测试 (Waiting for Echo's Feedback)** 阶段。
 
-**下一步行动（暂无代码任务）：**
-- 凯戈将通知 Echo 进行全流程真实业务演练。
-- 这个项目可以暂时封板，除非 Echo 提出新的 UI 需求。
-- **你可以把精力全部转到 `vexiq-ai-coder` 项目上。**
+**Claude 负责（代码部分）：**
+1. ✅ 在 `admin-v04.html` 末尾新增 Modal HTML（姓名、邮箱、手机、城市四个字段）
+2. ✅ 绑定按钮 `onclick="openAddLeadModal()"`
+3. ✅ 新增 `openAddLeadModal()` 和 `submitAddLead()` 两个 JS 函数
+   - `submitAddLead()` 调用 `_sb.from('leads').insert(...)` 写库，status 默认 `new`
+   - 成功后关闭 modal + 调用 `loadLeads()` 刷新列表
 
-祝贺！
+**Gemini 负责（验证 + 推送）：**
+1. ✅ Claude 改完后，已验证代码结构完整，包含 Modal CSS, HTML 和 JS 逻辑
+2. ✅ 已经执行 `git add admin-v04.html` + `git commit` + `git push` (Commit: `5238dd0`)
+3. ✅ 更新本文件，通知全员进入待命/反馈阶段
+
+**后续步骤：**
+- 如果 Echo 反馈有 Bug 或样式调整，Claude 接棒修改逻辑，Gemini 负责测试与发布。
+- 如果测试通过，此任务将移至下方「历史里程碑」。
+
+---
+
+## ✅ 历史里程碑：9步管线与后台全部打通（2026-03-22）
+
+V0.4 Admin Panel 商业可用，全流程测试通过。详见 `dev_log.md`。

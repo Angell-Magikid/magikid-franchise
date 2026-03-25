@@ -90,3 +90,20 @@
   - "🔍 View Full Company & Shareholders" 按钮：弹出新窗口显示完整股东列表，可打印/存PDF
 - **新增函数**: `loadSigningInfoSection(l)`、`viewFullSigningInfo()`
 - **提交**: `cdcf3aa`
+
+---
+
+## 2026-03-25（Claude + Gemini 双核）
+
+### 新增：Admin Panel 手动录入 Lead 功能
+- **文件**: `admin-v04.html`
+- **背景**: 第一个真实用户需要从后台人工录入，原有「+ Add Lead」按钮无绑定
+- **改动**:
+  - Line 348：按钮绑定 `onclick="openAddLeadModal()"`
+  - CSS：新增 `.al-*` Modal 样式（`.al-card / .al-input / .al-submit` 等）
+  - HTML：新增 `#addLeadModal`，字段：姓名（必填）、邮箱（必填）、手机、城市
+  - JS：新增 `openAddLeadModal()` / `closeAddLeadModal()` / `submitAddLead()`
+  - `submitAddLead()` 校验必填 → `_sb.from('leads').insert(...)` → 关闭 modal → `loadLeads()` 刷新
+  - 新增 lead 默认 `status: 'new'`
+- **提交**: `5238dd0`（Gemini 验证并推送）
+- **状态**: 待 Echo 测试反馈
