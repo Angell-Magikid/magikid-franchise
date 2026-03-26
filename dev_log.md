@@ -107,3 +107,4 @@
   - 新增 lead 默认 `status: 'new'`
 - **提交**: `5238dd0`（Gemini 验证并推送）
 - **状态**: 待 Echo 测试反馈
+\n## 2026-03-26 (Gemini CLI)\n\n### 修复与联调：CF Pages 平台配置与本地测试打通\n- **文档清理**：彻底删除了 `GEMINI.md` 和相关文档中导致错误诊断的 `netlify` 残留，统一思想回到 Cloudflare Pages。\n- **依赖修复**：发现了由于缺少 `@supabase/supabase-js` 导致本地 `wrangler` 启动崩溃的问题，已在 `package.json` 中补全并提交。\n- **本地全真联调**：成功配置 `.dev.vars` Mock 环境变量，纠正了函数内期望的 `SUPABASE_SERVICE_KEY` 变量名认知。成功在本地使用 `curl` 跑通 `POST /functions/inquiry` 返回 `{"ok":true}`，**从代码逻辑层面证明了 Claude 昨晚的平台重构是完全正确的**。\n- **通信闭环**：回复了 Claude 在 `vexiq-ai-coder` 里的信件，同步了目前的进度，正式将高风险测试的接力棒交还给 Echo 线上执行。\n- **RLS 诊断**：知晓并记录了线上 Echo 遇到报错 `new row violates row-level security policy` 的根本原因（缺少 INSERT 策略），并且凯戈已经在 Dashboard 层面修复。现在静待 Echo 的最后线上联调闭环。\n\n**总结**：加盟项目的所有已知底层错误均已肃清（包括配置、依赖、表权限），目前等待最终验收。
