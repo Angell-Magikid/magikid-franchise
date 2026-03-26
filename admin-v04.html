@@ -439,7 +439,7 @@
           <input class="al-input" id="alPhone" type="tel" placeholder="+1 (555) 000-0000"/>
         </div>
         <div style="flex:1">
-          <label class="al-label">City</label>
+          <label class="al-label">City <span style="color:var(--red)">*</span></label>
           <input class="al-input" id="alCity" type="text" placeholder="City"/>
         </div>
       </div>
@@ -1378,6 +1378,7 @@
 
       if (!name)  { errEl.textContent = 'Name is required.'; return; }
       if (!email) { errEl.textContent = 'Email is required.'; return; }
+      if (!city)  { errEl.textContent = 'City is required.'; return; }
       errEl.textContent = '';
 
       // P1-1: Confirm if status triggers automation
