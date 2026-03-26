@@ -46,7 +46,8 @@
 - [x] **UI 反馈**: 切换状态时有动态警告提示文字。
 
 **待办测试项：**
-- [ ] 等待 Echo 在函数修复后测试完整流程。
+- [x] **RLS 修复（2026-03-26）**：`leads` 表缺少 INSERT 策略，已在 Supabase Dashboard 执行：`CREATE POLICY "admin can insert leads" ON leads FOR INSERT TO authenticated WITH CHECK (true);`
+- [ ] Echo 重新测试完整流程（录入 + 自动发信）。
 
 ---
 
