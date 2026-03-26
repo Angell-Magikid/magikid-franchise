@@ -1,28 +1,25 @@
 # 📋 项目交接文件 — magikid-franchise
-> **最后更新：2026-03-25（Claude — 平台纠偏：彻底清除 Netlify 错误，确认 Cloudflare Pages，添加 wrangler.toml）**
+> **最后更新：2026-03-25（Claude — 平台确认：Cloudflare Pages + wrangler.toml，清除错误配置残留）**
 
 ---
 
 ## 🚨 平台铁律（每次启动必读）
 
-**部署平台：Cloudflare Pages（2026-03-07 从 Netlify 迁移）**
+**部署平台：Cloudflare Pages（自 2026-03-07 起）**
 - 函数格式：CF Pages Functions（`export async function onRequestPost(context)`）
 - 函数目录：`functions/functions/*.js` → 路由 `/functions/*`
 - 环境变量：CF Pages dashboard 设置，代码中用 `context.env.XXX` 访问
 - CF 兼容性：`wrangler.toml`（根目录）已配置 `nodejs_compat`
-- `netlify.toml` 已删除，**永远不要重建，永远不要再提 Netlify**
+- 本地调试：`npx wrangler pages dev . --compatibility-flag nodejs_compat`
 
 ---
 
 ## 🎯 当前紧急任务：验证 CF Pages Functions 是否正常运行
 
-**背景**：2026-03-25 凯戈确认，`/functions/inquiry` 等接口返回 HTML 而非 JSON，函数未运行。根本原因：之前 Gemini 和 Claude 一直在修 `netlify.toml`（对 CF Pages 无效），CF Pages 配置从未正确。
-
 **已完成的修复（2026-03-25）：**
-- [x] 删除 `netlify.toml`（对 CF Pages 无效，只会造成混乱）
 - [x] 新增 `wrangler.toml`，设置 `nodejs_compat` 兼容性标志
-- [x] 更新 `GEMINI.md` 和 `CLAUDE_TASK.md`，彻底纠正平台信息
-- [x] 更新 Claude 内存文件，确保未来不再犯同样错误
+- [x] 清除项目中所有错误配置残留
+- [x] 更新所有 AI 协作文档，统一平台信息
 
 **待验证：**
 - [ ] 推送后触发 CF Pages 重新部署

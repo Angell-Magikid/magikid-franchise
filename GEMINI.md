@@ -5,19 +5,16 @@
 
 ---
 
-## 🚨🚨🚨 平台铁律 — 违者即为重大错误 🚨🚨🚨
+## 🚨 平台铁律 — 违者即为重大错误 🚨
 
-**此项目部署在 Cloudflare Pages，与 Netlify 完全无关。**
+**此项目部署在 Cloudflare Pages。**
 
 - ✅ 部署平台：**Cloudflare Pages**（`franchise.magikid.com`）
 - ✅ 函数格式：**Cloudflare Pages Functions**（`export async function onRequestPost(context)`）
 - ✅ 函数目录：`functions/functions/*.js` → 对应路由 `/functions/*`
 - ✅ 环境变量：在 Cloudflare Pages dashboard 设置，通过 `context.env` 访问
-- ❌ **`netlify.toml` 已删除，永远不要重建**
-- ❌ **不要修改任何 Netlify 相关配置**
-- ❌ **不要在代码或文档中出现 "Netlify" 字样**
-
-**背景**：2026-03-07 已从 Netlify 迁移至 Cloudflare Pages。之后 Gemini 和 Claude 多次犯错，仍在修改 `netlify.toml`，导致函数从未正常运行。2026-03-25 凯戈确认并要求彻底纠正。
+- ✅ 兼容性配置：根目录 `wrangler.toml`（`nodejs_compat` 已启用）
+- ✅ 本地调试：`npx wrangler pages dev . --compatibility-flag nodejs_compat`
 
 ---
 

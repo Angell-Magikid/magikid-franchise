@@ -21,7 +21,7 @@
 | **9** | `closed` | 后台手动切 | 🟢 正常 | 终结状态。 |
 
 ## 已提前排除的隐患
-- **已修复**：`script.js` 中存在旧的 `/.netlify/functions/inquiry` 遗留路径，可能导致某些边缘情况下的表单提交 404 崩溃。Gemini 已在 3月20日 晚将其修正为 `/functions/inquiry` 并推送到 GitHub。
+- **已修复**：`script.js` 中存在旧的遗留 API 路径，可能导致某些边缘情况下的表单提交 404 崩溃。已在 3月20日 晚将其修正为 `/functions/inquiry` 并推送到 GitHub。
 
 ---
 **明日行动计划：** 根据 Echo 指出的具体断点编号（如：卡在步骤 4 或步骤 8），直接锁定后端对应的 Serverless Function 进行修复。

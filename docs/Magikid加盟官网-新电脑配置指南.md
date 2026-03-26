@@ -177,17 +177,17 @@ github.com
 
 ---
 
-### 第八步：安装 Netlify CLI
+### 第八步：安装 Wrangler CLI（Cloudflare 开发工具）
 
 ```bash
-npm install -g netlify-cli
+npm install -g wrangler
 ```
 
 **验证：**
 ```bash
-netlify --version
+wrangler --version
 ```
-✅ 输出：`netlify-cli/17.x.x`
+✅ 输出：`⛅️ wrangler x.x.x`
 
 ---
 
@@ -238,8 +238,8 @@ ls
 
 ✅ 应看到：
 ```
-index-v03.html   admin-v03.html   i18n.js
-styles-v03.css   netlify/         netlify.toml   package.json
+index.html   admin.html   i18n.js   script.js
+styles.css   wrangler.toml   package.json   functions/
 ```
 
 > **未来其他 Magikid 项目也放在 ~/projects/ 下：**
@@ -291,12 +291,12 @@ NOTIFY_EMAIL=echo@magikid.com
 ### 第十三步：本地预览验证
 
 ```bash
-netlify dev
+npx wrangler pages dev . --compatibility-flag nodejs_compat
 ```
 
-✅ 看到：`◈ Netlify Dev ✔ Ready on http://localhost:8888`
+✅ 看到：`Ready on http://localhost:8788`
 
-打开浏览器，访问 `http://localhost:8888`，确认网站正常显示。
+打开浏览器，访问 `http://localhost:8788`，确认网站正常显示。
 
 按 `Control + C` 停止服务。
 
@@ -403,7 +403,7 @@ A：确认已接受协作者邀请（查收邮件）。若已接受仍报错，�
 **Q：`git pull` 提示冲突**
 A：联系凯戈，确认保留哪一方的修改后，手动修改文件，重新 commit 推送。
 
-**Q：`netlify dev` 启动报错**
+**Q：`wrangler pages dev` 启动报错**
 A：检查 `.env` 文件格式，每行 `KEY=value`，等号两侧不要有空格，文件开头不要有 BOM。
 
 **Q：Claude Code 不认识项目背景**
@@ -420,12 +420,12 @@ A：确认记忆文件已按第十五步正确放置，路径中的哈希值要�
 - [ ] `node --version` 和 `npm --version` 均有输出
 - [ ] 新 GitHub 账号已注册，已接受仓库协作者邀请
 - [ ] `gh auth status` 显示新账号已登录
-- [ ] `netlify --version` 有输出
+- [ ] `wrangler --version` 有输出
 - [ ] `claude --version` 有输出
 - [ ] `~/projects/magikid-franchise/` 已克隆成功
 - [ ] `npm install` 已执行，`node_modules` 存在
 - [ ] `.env` 文件已配置真实 key
-- [ ] `netlify dev` 能正常启动，浏览器能看到页面
+- [ ] `wrangler pages dev` 能正常启动，浏览器能看到页面
 - [ ] Claude Code 记忆文件已从上海同步
 
 **全部勾选 = 配置完成，可以开始开发。**
