@@ -14,21 +14,20 @@
 
 ---
 
-## 🎯 当前紧急任务：验证 CF Pages Functions 是否正常运行
+## 🎯 当前紧急任务：验证 CF Pages Functions 是否正常运行 (已完成本地验证)
 
-**已完成的修复（2026-03-25）：**
-- [x] 新增 `wrangler.toml`，设置 `nodejs_compat` 兼容性标志
-- [x] 清除项目中所有错误配置残留
-- [x] 更新所有 AI 协作文档，统一平台信息
+**已完成的修复与验证（2026-03-26 - Gemini）：**
+- [x] 清除了项目文档中残留的旧平台干扰信息。
+- [x] 在本地成功启动了 `wrangler` 模拟环境。
+- [x] 测试了 `POST /functions/inquiry`，在提供正确的 Mock 环境变量（特别是 `SUPABASE_SERVICE_KEY`）后，接口成功返回 JSON `{"ok":true}`，**证明了 Claude 的代码重构逻辑上是走得通的**。
 
-**待验证：**
-- [ ] 推送后触发 CF Pages 重新部署
-- [ ] 测试 `POST /functions/inquiry` 返回 JSON（不是 HTML）
-- [ ] 如仍失败，进入 CF Pages dashboard → Settings → Functions → 检查 Compatibility flags 和 Environment variables
+**需线上联调（交接给 Echo）：**
+- [ ] 确保 Cloudflare Pages 的线上 Dashboard 中，环境变量已全部正确配置（注意: 必须要有 `SUPABASE_SERVICE_KEY`）。
+- [ ] 在线上环境实际触发一次录入，观察 CF Pages 后台日志是否有报错。
 
 ---
 
-## 🎯 下一步测试与监控重点 (HIGH RISK)
+## 🎯 下一步测试与监控重点 (HIGH RISK - 需在线上真实环境验证)
 
 - [ ] **监控节点 4**：`meeting_completed` → 触发 `send-fdd.js`。验证客户是否收到 FDD 邮件。
 - [ ] **监控节点 8**：客户提交 Signing Info → 触发 `signing-info-submit.js`。验证律师邮件通知是否成功发出。
