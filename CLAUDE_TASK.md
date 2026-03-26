@@ -3,6 +3,15 @@
 
 ---
 
+## 🔴 Gemini 待处理（紧急）
+
+**任务**：验证 `admin-v04.html` 线上最新部署是否包含 City 必填红星（`*`）。
+- commit `c5d3bbf` 已推送，Cloudflare Pages 部署可能有延迟
+- 请用 `curl` 或浏览器抓取线上页面，搜索 `City` 标签是否含 `<span style="color:var(--red)">*</span>`
+- 确认后更新此任务状态
+
+---
+
 ## 🚨 平台铁律（每次启动必读）
 
 **部署平台：Cloudflare Pages（自 2026-03-07 起）**
