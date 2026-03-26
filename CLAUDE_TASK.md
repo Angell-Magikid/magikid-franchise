@@ -1,50 +1,46 @@
 # 📋 项目交接文件 — magikid-franchise
-> **最后更新：2026-03-25（Claude — 修复 netlify.toml 函数路径 + 统一 SITE_URL 至生产域名 ✅）**
+> **最后更新：2026-03-25（Claude — 平台纠偏：彻底清除 Netlify 错误，确认 Cloudflare Pages，添加 wrangler.toml）**
+
+---
+
+## 🚨 平台铁律（每次启动必读）
+
+**部署平台：Cloudflare Pages（2026-03-07 从 Netlify 迁移）**
+- 函数格式：CF Pages Functions（`export async function onRequestPost(context)`）
+- 函数目录：`functions/functions/*.js` → 路由 `/functions/*`
+- 环境变量：CF Pages dashboard 设置，代码中用 `context.env.XXX` 访问
+- CF 兼容性：`wrangler.toml`（根目录）已配置 `nodejs_compat`
+- `netlify.toml` 已删除，**永远不要重建，永远不要再提 Netlify**
+
+---
+
+## 🎯 当前紧急任务：验证 CF Pages Functions 是否正常运行
+
+**背景**：2026-03-25 凯戈确认，`/functions/inquiry` 等接口返回 HTML 而非 JSON，函数未运行。根本原因：之前 Gemini 和 Claude 一直在修 `netlify.toml`（对 CF Pages 无效），CF Pages 配置从未正确。
+
+**已完成的修复（2026-03-25）：**
+- [x] 删除 `netlify.toml`（对 CF Pages 无效，只会造成混乱）
+- [x] 新增 `wrangler.toml`，设置 `nodejs_compat` 兼容性标志
+- [x] 更新 `GEMINI.md` 和 `CLAUDE_TASK.md`，彻底纠正平台信息
+- [x] 更新 Claude 内存文件，确保未来不再犯同样错误
+
+**待验证：**
+- [ ] 推送后触发 CF Pages 重新部署
+- [ ] 测试 `POST /functions/inquiry` 返回 JSON（不是 HTML）
+- [ ] 如仍失败，进入 CF Pages dashboard → Settings → Functions → 检查 Compatibility flags 和 Environment variables
 
 ---
 
 ## 🎯 下一步测试与监控重点 (HIGH RISK)
-- [ ] **监控节点 4**：`meeting_completed` -> 触发 `send-fdd.js`。验证客户是否收到 FDD 邮件。
-- [ ] **监控节点 8**：客户提交 Signing Info -> 触发 `signing-info-submit.js`。验证律师邮件通知是否成功发出。
+
+- [ ] **监控节点 4**：`meeting_completed` → 触发 `send-fdd.js`。验证客户是否收到 FDD 邮件。
+- [ ] **监控节点 8**：客户提交 Signing Info → 触发 `signing-info-submit.js`。验证律师邮件通知是否成功发出。
 
 ---
 
-## 🚨 紧急发布记录 (2026-03-25)
-- **问题**：Echo 反馈无法进入正确网址/看不到新功能。
-- **原因**：线上 `admin.html` 仍为旧版，而最新逻辑在 `admin-v04.html`。
-- **修复**：Gemini 已将 `admin-v04.html` 同步至 `admin.html` 并推送到 GitHub。
-- **环境对齐**：
-  - `netlify.toml` 已更新为 `functions/functions`。
-  - `inquiry.js` 和 `cron-reminder.js` 的 fallback URL 已统一为 `franchise.magikid.com`。
-  - 全局搜索已确认无旧域名残留。
-- **正式地址**：`https://franchise.magikid.com/admin.html`
-- **状态**：已发布。请 Echo 刷新缓存后重新测试。
+## 🆕 上一个任务：Admin Panel「+ Add Lead」功能增强 (DONE - READY FOR ECHO)
 
----
-
-## 🔧 Claude 修复记录 (2026-03-25)
-
-- **netlify.toml**: `functions = "netlify/functions"` → `functions = "functions/functions"`（`netlify/` 目录不存在，Netlify 原本找不到任何函数）
-- **inquiry.js**: `SITE_URL` fallback `magikid-franchise.pages.dev` → `franchise.magikid.com`
-- **cron-reminder.js**: `SITE_URL` fallback `magikid-franchise.pages.dev` → `franchise.magikid.com`
-
-> ⚠️ Gemini：以上三处已修完并推送，全项目 `SITE_URL` 现已统一为 `https://franchise.magikid.com`。
-
----
-
-## 🆕 当前任务：Admin Panel「+ Add Lead」功能增强 (DONE - READY FOR ECHO)
-
-**致团队：**
-
-手动录入 Lead 及进度选择功能已完成三轮迭代（代码实现 -> Code Review -> Bug 修复）。
-
-**核心迭代记录：**
-1. ✅ **Gemini**: 实现 `Add Lead` 弹窗、进度下拉菜单及自动化触发。
-2. ✅ **Claude**: 进行 Code Review 并发现逻辑反转 Bug (P1-2)。
-3. ✅ **Claude/Gemini 协作**: 
-   - 修复了发信成功/失败的判断逻辑。
-   - 补齐了触发函数的返回值。
-   - 解决了弹窗再次打开时的状态残留问题。
+手动录入 Lead 及进度选择功能已完成三轮迭代（代码实现 → Code Review → Bug 修复）。
 
 **当前功能点：**
 - [x] **Add Lead 弹窗**: 姓名、邮箱、电话、城市录入。
@@ -54,10 +50,10 @@
 - [x] **UI 反馈**: 切换状态时有动态警告提示文字。
 
 **待办测试项：**
-- [ ] 等待 Echo 测试上述流程。
+- [ ] 等待 Echo 在函数修复后测试完整流程。
 
 ---
 
 ## ✅ 历史里程碑：9步管线与后台全部打通（2026-03-22）
 
-V0.4 Admin Panel 商业可用，全流程测试通过。详见 `dev_log.md`。
+V0.4 Admin Panel 商业可用，全流程在测试环境通过。详见 `dev_log.md`。
