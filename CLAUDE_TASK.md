@@ -47,7 +47,7 @@
 
 **待办测试项：**
 - [x] **RLS 修复（2026-03-26）**：`leads` 表缺少 INSERT 策略，已在 Supabase Dashboard 执行：`CREATE POLICY "admin can insert leads" ON leads FOR INSERT TO authenticated WITH CHECK (true);`
-- [ ] Echo 重新测试完整流程（录入 + 自动发信）。
+- [ ] Echo 重新测试完整流程（录入 + 自动发信）。测试通过后将此任务移至历史里程碑。
 
 ---
 
