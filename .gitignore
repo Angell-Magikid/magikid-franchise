@@ -4,3 +4,5 @@ node_modules/
 .DS_Store
 .netlify/
 TEST-PLAN.html
+.dev.vars
+.wrangler/
