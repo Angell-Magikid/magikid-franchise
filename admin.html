@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Magikid Admin v0.4</title>
+  <title>Magikid Admin</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -439,7 +439,7 @@
           <input class="al-input" id="alPhone" type="tel" placeholder="+1 (555) 000-0000"/>
         </div>
         <div style="flex:1">
-          <label class="al-label">City</label>
+          <label class="al-label">City <span style="color:var(--red)">*</span></label>
           <input class="al-input" id="alCity" type="text" placeholder="City"/>
         </div>
       </div>
@@ -1378,6 +1378,7 @@
 
       if (!name)  { errEl.textContent = 'Name is required.'; return; }
       if (!email) { errEl.textContent = 'Email is required.'; return; }
+      if (!city)  { errEl.textContent = 'City is required.'; return; }
       errEl.textContent = '';
 
       // P1-1: Confirm if status triggers automation
