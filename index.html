@@ -31,10 +31,7 @@
 
   <!-- NAV -->
   <nav class="nav">
-    <div class="nav-logo">
-      Magikid
-      <span>AI Robotics Lab</span>
-    </div>
+    <img class="nav-logo-img" src="images/logo.png" alt="MAGIKID AI Robotics Lab">
     <div style="display:flex;align-items:center;gap:10px">
       <div class="lang-toggle">
         <button class="lang-btn active" data-lang="en">EN</button>
@@ -50,20 +47,34 @@
   <section class="contact-section hero-form" id="contact">
     <div class="contact-inner">
       <div class="contact-left">
-        <span class="sec-tag" data-i18n="v3.contact.tag">Get Started</span>
-        <h2 class="sec-title" data-i18n="v3.contact.h2">Own Your Magikid<br>Franchise Today</h2>
-        <p class="sec-sub" style="margin-top:16px">
-          Join 25+ labs across 3 continents. Build the future of STEM education in your community.
+        <span class="sec-tag en-text">🚀 Best Decision for Tomorrow</span>
+        <span class="sec-tag zh-text" style="display:none">🚀 赋能未来 最佳决策</span>
+        <h2 class="sec-title">
+          <span class="en-text">Own Your<br>AI Robotics Lab</span>
+          <span class="zh-text" style="display:none">拥有你的<br>AI机器人实验室</span>
+        </h2>
+        <p class="sec-sub en-text" style="margin-top:16px">
+          30+ Global Locations · 2025 Franchise 500<br>
+          Build the future of STEM education in your community.
         </p>
-        <div class="trust-list">
-          <div class="trust-item"><div class="trust-dot"></div><span>FDD Registered Franchise in the US</span></div>
-          <div class="trust-item"><div class="trust-dot"></div><span>Official VEX Robotics Partner</span></div>
-          <div class="trust-item"><div class="trust-dot"></div><span>NASA Space Apps Challenge Organizer</span></div>
-          <div class="trust-item"><div class="trust-dot"></div><span>25+ Global Locations</span></div>
+        <p class="sec-sub zh-text" style="margin-top:16px;display:none">
+          全球 30+ 校区 · 2025 加盟企业 500 强<br>
+          在你的社区建立STEM教育的未来
+        </p>
+        <!-- Top Image -->
+        <div class="hero-top-img">
+          <img src="images/TOP.png" alt="Magikid AI Robotics" onerror="this.parentElement.style.display='none'">
         </div>
       </div>
 
       <div class="contact-right">
+        <!-- Contact Info -->
+        <div class="hero-contact-info">
+          <span class="en-text">📞 <a href="tel:310-849-9937">310-849-9937</a></span>
+          <span class="zh-text" style="display:none">📞 <a href="tel:310-849-9937">310-849-9937</a></span>
+          <span class="en-text">✉️ <a href="mailto:echo@magikid.com">echo@magikid.com</a></span>
+          <span class="zh-text" style="display:none">✉️ <a href="mailto:echo@magikid.com">echo@magikid.com</a></span>
+        </div>
         <div class="form-card">
           <p class="form-intro">Takes 2 minutes. We'll reach out within 48 hours.</p>
           <form id="inquiry-form">
@@ -93,6 +104,37 @@
           </div>
         </div>
       </div>
+
+      <!-- Growth Cards - Below both columns, left-aligned -->
+      <div class="growth-cards">
+        <div class="growth-card">
+          <div class="growth-icon"><span class="check-mark">✓</span></div>
+          <div class="growth-text">
+            <strong class="en-text">Business Growth</strong>
+            <strong class="zh-text" style="display:none">商业成长</strong>
+            <span class="en-text">High-demand market and efficient systems driving fast, sustainable revenue.</span>
+            <span class="zh-text" style="display:none">高需求市场和高效体系支持快速且持续的收益。</span>
+          </div>
+        </div>
+        <div class="growth-card">
+          <div class="growth-icon"><span class="check-mark">✓</span></div>
+          <div class="growth-text">
+            <strong class="en-text">Family Growth</strong>
+            <strong class="zh-text" style="display:none">家庭成长</strong>
+            <span class="en-text">Real-world AI & robotics learning for future-ready minds.</span>
+            <span class="zh-text" style="display:none">为孩子的未来赋能的真实AI与机器人学习</span>
+          </div>
+        </div>
+        <div class="growth-card">
+          <div class="growth-icon"><span class="check-mark">✓</span></div>
+          <div class="growth-text">
+            <strong class="en-text">Community Growth</strong>
+            <strong class="zh-text" style="display:none">社区成长</strong>
+            <span class="en-text">A local hub connected to the global AI & robotics ecosystem.</span>
+            <span class="zh-text" style="display:none">连接全球AI与机器人生态系统的本地中心</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -102,83 +144,101 @@
   <section class="section stories-section" id="owners">
     <div class="container">
       <div class="section-header-center">
-        <span class="sec-tag">🌟 Lab Owner Stories</span>
-        <h2 class="sec-title">Meet Our Franchise Owners</h2>
-        <p class="sec-sub" style="margin:0 auto">
-          Real families. Real labs. Real impact on their communities.
-        </p>
+        <span class="sec-tag en-text">🌟 Lab Owner Stories</span>
+        <span class="sec-tag zh-text" style="display:none">🌟 Lab Owner 故事</span>
+        <h2 class="sec-title">
+          <span class="en-text">Meet Our Franchise Owners</span>
+          <span class="zh-text" style="display:none">认识我们的加盟伙伴</span>
+        </h2>
+        <p class="sec-sub en-text" style="margin:0 auto">Real families. Real labs. Real impact on their communities.</p>
+        <p class="sec-sub zh-text" style="margin:0 auto;display:none">真实的家庭，真实的实验室，对社区真实的影响力。</p>
       </div>
 
       <div class="owner-stories-grid">
         <!-- Owner Story 1 -->
         <div class="owner-story-card">
           <div class="owner-card-img">
-            <div class="img-placeholder" data-label="Owner Story 1">
-              <div class="placeholder-icon">🏠</div>
-              <span>Lab Owner Photo</span>
-              <small>Recommended: 400x300px</small>
+            <img src="images/owner-can-yixi.png" alt="Can & Yixi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="img-placeholder" data-label="Can & Yixi" style="display:none">
+              <div class="placeholder-icon">👨‍👩‍👧</div>
+              <span>Can & Yixi</span>
             </div>
           </div>
           <div class="owner-card-content">
             <div class="owner-badge">📍 Frisco, Texas</div>
-            <h3>Sarah Chen</h3>
-            <p class="owner-bio">
-              Former engineer turned STEM educator. Built her Frisco lab from scratch in 2021. Now serving 85+ students with a team of 4 instructors.
+            <h3 class="en-text">Engineer Mom & AI PhD Dad</h3>
+            <h3 class="zh-text" style="display:none">工程师妈妈和AI博士爸爸</h3>
+            <p class="owner-bio en-text">
+              A former software engineer and AI PhD couple. The wife left her job to run the Frisco lab in 2024, while the husband provides support as a senior AI executive at a Fortune 500 tech company. They now serve 100+ students, and in 2026 led 4 local teams to qualify for the World Championships. Their own children happily learn robotics together at the lab.
+            </p>
+            <p class="owner-bio zh-text" style="display:none">
+              前软件工程师与AI博士夫妻档。妻子于2024年辞职经营Frisco实验室，丈夫作为世界500强科技公司AI高管提供支持。现已服务100+学生，2026年带领4支本地赛队晋级世锦赛。他们的孩子也在实验室开心学习机器人。
             </p>
             <div class="owner-stats-mini">
-              <span><strong>85+</strong> Students</span>
-              <span><strong>4</strong> Instructors</span>
-              <span><strong>12</strong> Awards</span>
+              <span><strong>100+</strong> <span class="en-text">Students</span><span class="zh-text" style="display:none">学生</span></span>
+              <span><strong>4 Teams to World 2026</strong> <span class="en-text"></span><span class="zh-text" style="display:none"></span></span>
+              <span><strong>2024</strong> <span class="en-text">Start</span><span class="zh-text" style="display:none">开业</span></span>
             </div>
-            <a href="#" class="owner-link">Read Full Story →</a>
+            <a href="#" class="owner-link en-text">Read Full Story →</a>
+            <a href="#" class="owner-link zh-text" style="display:none">阅读完整故事 →</a>
           </div>
         </div>
 
         <!-- Owner Story 2 -->
         <div class="owner-story-card">
           <div class="owner-card-img">
-            <div class="img-placeholder" data-label="Owner Story 2">
-              <div class="placeholder-icon">🏠</div>
-              <span>Lab Owner Photo</span>
-              <small>Recommended: 400x300px</small>
+            <img src="images/owner-HP.png" alt="Attorney & Marketing Expert" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="img-placeholder" data-label="Highland Park Owner" style="display:none">
+              <div class="placeholder-icon">⚖️</div>
+              <span>Highland Park Owner Photo</span>
             </div>
           </div>
           <div class="owner-card-content">
-            <div class="owner-badge">📍 Irvine, California</div>
-            <h3>Jennifer Wu</h3>
-            <p class="owner-bio">
-              Mom of two, MIT parent. Her Irvine lab has become the go-to STEM destination in Orange County. Three students admitted to top universities.
+            <div class="owner-badge">📍 Highland Park, Texas</div>
+            <h3 class="en-text">Attorney &amp; Marketing Expert</h3>
+            <h3 class="zh-text" style="display:none">律师 &amp; 市场专家</h3>
+            <p class="owner-bio en-text">
+              A dynamic duo — an attorney and a marketing expert — co-running the Highland Park lab while raising their children side by side. Their kids have grown into U.S. National Champions, appeared on TV and in newspapers, and partnered with DreamWorks on a robotics education campaign that inspired thousands.
+            </p>
+            <p class="owner-bio zh-text" style="display:none">
+              律师与市场专家联手经营Highland Park实验室，让两个孩子一起在学习中共同成长。孩子们成为美国全国冠军，多次接受媒体采访，并与梦工厂合作机器人教育推广，激励了无数家庭。
             </p>
             <div class="owner-stats-mini">
-              <span><strong>120+</strong> Students</span>
-              <span><strong>3</strong> Ivy Admits</span>
-              <span><strong>380K</strong> Revenue</span>
+              <span><strong>200+</strong> <span class="en-text">Families</span><span class="zh-text" style="display:none">家庭</span></span>
+              <span><strong>🏆</strong> <span class="en-text">National Champions</span><span class="zh-text" style="display:none">全国冠军</span></span>
+              <span><strong>2023</strong> <span class="en-text">Start</span><span class="zh-text" style="display:none">开业</span></span>
             </div>
-            <a href="#" class="owner-link">Read Full Story →</a>
+            <a href="#" class="owner-link en-text">Read Full Story →</a>
+            <a href="#" class="owner-link zh-text" style="display:none">阅读完整故事 →</a>
           </div>
         </div>
 
         <!-- Owner Story 3 -->
         <div class="owner-story-card">
           <div class="owner-card-img">
-            <div class="img-placeholder" data-label="Owner Story 3">
-              <div class="placeholder-icon">🏠</div>
-              <span>Lab Owner Photo</span>
-              <small>Recommended: 400x300px</small>
+            <img src="images/owner-studiocity.png" alt="Studiocity" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="img-placeholder" data-label="Studio City" style="display:none">
+              <div class="placeholder-icon">👩‍👦‍👦</div>
+              <span>Studio City Lab</span>
             </div>
           </div>
           <div class="owner-card-content">
-            <div class="owner-badge">📍 Sydney, Australia</div>
-            <h3>Dr. Lisa Thompson</h3>
-            <p class="owner-bio">
-              PhD in Computer Science. Brought Magikid's world-class curriculum to Sydney. Now training the next generation of Australian tech leaders.
+            <div class="owner-badge">📍 Studio City, CA</div>
+            <h3 class="en-text">A Mom of 3 Running a 10-Year Lab</h3>
+            <h3 class="zh-text" style="display:none">3娃妈经营10年Lab</h3>
+            <p class="owner-bio en-text">
+              Studio City Lab is one of the earliest labs developed by headquarters. One devoted mom — with three sons who loved learning here — gradually understood and eventually became the lab's operator herself. This lab has grown alongside her children, becoming a lifelong family mission.
+            </p>
+            <p class="owner-bio zh-text" style="display:none">
+              Studio City Lab是总部开发的最早的Lab之一。其中有一位客户是三个儿子的妈妈，从孩子喜爱，到妈妈了解并最终成为这家Lab的经营者。这家Lab伴随了孩子们的成长，成为了这个家庭的终身事业。
             </p>
             <div class="owner-stats-mini">
-              <span><strong>60+</strong> Students</span>
-              <span><strong>5</strong> Awards</span>
-              <span><strong>2</strong> Years</span>
+              <span><strong>10+</strong> <span class="en-text">Years</span><span class="zh-text" style="display:none">年</span></span>
+              <span><strong>3</strong> <span class="en-text">Kids</span><span class="zh-text" style="display:none">娃妈</span></span>
+              <span><strong>🏆</strong> <span class="en-text">Community STEM Hub</span><span class="zh-text" style="display:none">社区科教中心</span></span>
             </div>
-            <a href="#" class="owner-link">Read Full Story →</a>
+            <a href="#" class="owner-link en-text">Read Full Story →</a>
+            <a href="#" class="owner-link zh-text" style="display:none">阅读完整故事 →</a>
           </div>
         </div>
       </div>
@@ -191,72 +251,61 @@
   <section class="section founder-section" id="founders">
     <div class="container">
       <div class="section-header-center">
-        <span class="sec-tag">💫 Founding Story</span>
-        <h2 class="sec-title">Where the Magic<br>Began</h2>
-        <p class="sec-sub" style="margin-top:12px;color:var(--muted);font-size:0.95rem;">A story of two mothers who dared to empower kids through technology</p>
+        <span class="sec-tag en-text">💫 Founding Story</span>
+        <span class="sec-tag zh-text" style="display:none">💫 创始故事</span>
+        <h2 class="sec-title">
+          <span class="en-text"><span style="color:var(--blue);font-weight:700">Love</span> &amp; <span style="color:var(--blue);font-weight:700">Dreams</span><br class="mobile-br"> of 2 MAGIC MOMS</span>
+          <span class="zh-text" style="display:none">两个魔力妈妈的<br><span style="color:var(--blue);font-weight:700">爱</span>与<span style="color:var(--blue);font-weight:700">梦想</span></span>
+        </h2>
       </div>
 
       <div class="founder-hero-layout">
         <!-- Main Image -->
         <div class="founder-main-img">
-          <div class="img-placeholder" data-label="Founder Main Photo">
-            <div class="placeholder-icon">👩‍👧</div>
-            <span>Founders with Children</span>
-            <small>Recommended: 600x400px</small>
-          </div>
+          <img src="images/founder-big.jpg" alt="Founders with Children">
         </div>
         
         <!-- Side Images -->
         <div class="founder-side-imgs">
           <div class="founder-side-img">
-            <div class="img-placeholder" data-label="Founders Photo 2">
-              <div class="placeholder-icon">🏆</div>
-              <span>Early Days</span>
-              <small>Recommended: 280x200px</small>
-            </div>
+            <img src="images/founder-small-1.jpg" alt="Founders Early Days">
           </div>
           <div class="founder-side-img">
-            <div class="img-placeholder" data-label="Founders Photo 3">
-              <div class="placeholder-icon">🤝</div>
-              <span>Today</span>
-              <small>Recommended: 280x200px</small>
-            </div>
+            <img src="images/founder-small-2.jpg" alt="Founders Today">
           </div>
         </div>
       </div>
 
       <div class="founder-story-content">
-        <div class="founder-quote-large">
-          "We couldn't find what our daughters deserved. So we built it ourselves."
+        <div class="founder-quote-large en-text">
+          "Children deserve educators who understand technology, <span style="color:var(--blue);font-weight:700">love</span> kids, and dare to innovate!"
         </div>
-        <p class="founder-desc">
-          In 2009, two mothers in Shanghai sat across from each other and agreed: the education available for their daughters simply wasn't good enough. So they rented a small room, designed their own curriculum around robotics and AI, and started teaching. Those daughters grew up building robots, writing code, and competing on international stages. One is now studying Computer Science at Stanford. The other at MIT. And that small room became 25+ labs across three continents.
+        <div class="founder-quote-large zh-text" style="display:none">
+          "必须有懂科技、<span style="color:var(--blue);font-weight:700">爱</span>孩子、敢于创新的人来做教育！"
+        </div>
+        <p class="founder-desc en-text">
+          Founded in 2009, AngellEcho was a rare software tech company led by a female CEO and COO. During the mobile internet era, their globally-focused app development earned numerous accolades. After relocating their business and family to Silicon Valley, these two mothers set their sights on children's STEM and tech education. Their research revealed a troubling gap — most educators lacked technical expertise, while tech professionals rarely chose education. So in 2017, they founded MAGIKID ROBOTICS LAB.
         </p>
-        <p class="founder-desc">
-          Today, Magikid has helped over 20,000 families discover what's possible when kids are empowered to build, not just consume. From NASA awards to VEX World Championships, our students prove every day that the future belongs to the builders.
+        <p class="founder-desc zh-text" style="display:none">
+          成立于2009年的AngellEcho公司，是少有的女性CEO和COO领导的软件科技公司。移动互联网时代，她们因全球化App开发获奖无数。将事业总部和家庭都搬到硅谷后，两位妈妈决定进一步投身儿童STEM和科技教育。经过调研发现，市场上找不到理想的科技教育机构——大部分教育从业者缺乏科技专业背景，而科技从业者又不愿选择教育行业。于是2017年，她们创立了MAGIKID ROBOTICS LAB。
         </p>
-
-        <div class="founder-links">
-          <a href="https://www.magikidlab.com" target="_blank" class="founder-link-card">
-            <span class="fl-icon"><img src="images/logo-magikid-foundation.png" alt="Magikid Lab" onerror="this.parentElement.innerHTML='🏠'"></span>
-            <span class="fl-name">Magikid Lab</span>
-            <span class="fl-url">magikidlab.com</span>
-          </a>
-          <a href="https://www.magikid.ai" target="_blank" class="founder-link-card">
-            <span class="fl-icon"><img src="images/logo-aiogl.png" alt="Magikid AI" onerror="this.parentElement.innerHTML='🤖'"></span>
-            <span class="fl-name">Magikid AI</span>
-            <span class="fl-url">magikid.ai</span>
-          </a>
-          <a href="https://www.storybird.com" target="_blank" class="founder-link-card">
-            <span class="fl-icon"><img src="images/logo-storybird.png" alt="Storybird" onerror="this.parentElement.innerHTML='📚'"></span>
-            <span class="fl-name">Storybird</span>
-            <span class="fl-url">storybird.com</span>
-          </a>
-          <a href="https://www.angellecho.com" target="_blank" class="founder-link-card">
-            <span class="fl-icon"><img src="images/logo-angellecho.png" alt="Angellecho" onerror="this.parentElement.innerHTML='✨'"></span>
-            <span class="fl-name">Angellecho</span>
-            <span class="fl-url">angellecho.com</span>
-          </a>
+        <p class="founder-desc en-text">
+          They believed learning should be fun, dedicated to sparking children's self-motivation and innovation. They developed the MSK educational framework — integrating character development, skill-building, and practical knowledge application rather than rote memorization. Results have proven this approach is both forward-thinking and sustainable.
+        </p>
+        <p class="founder-desc zh-text" style="display:none">
+          她们坚持让孩子在乐趣中学习，不断激励孩子们的自驱力和创新精神。她们创立了MSK教育理念——将性格和心理发展为核心，将兴趣技能结合，融会贯通地运用知识而非死记硬背。实践证明，这个理念具有发展眼光，是可持续的。
+        </p>
+        <p class="founder-desc en-text">
+          By 2026, their own children had entered college, yet these mothers pressed forward with renewed purpose. As empty-nest entrepreneurs, they launched the next chapter of global expansion — upgrading to MAGIKID AI ROBOTICS LAB, increasing R&D investment, and hosting worldwide AI robotics workshops and competitions to support students in launching their own AI robotics ventures.
+        </p>
+        <p class="founder-desc zh-text" style="display:none">
+          2026年，她们的孩子已升入大学，但她们没有停下脚步。以空巢创业妈妈的姿态，她们开启了新一轮的全球投入。将Lab升级为MAGIKID AI ROBOTICS LAB，加大研发投入，举办全球AI机器人工作坊和比赛，支持学生们在AI机器人领域创业。
+        </p>
+        <div class="founder-quote-large en-text">
+          "We started for our children — now we pursue our own <span style="color:var(--blue);font-weight:700">dreams</span>!"
+        </div>
+        <div class="founder-quote-large zh-text" style="display:none">
+          "开始我们为了孩子，现在我们为了成就自己的<span style="color:var(--blue);font-weight:700">梦想</span>！"
         </div>
       </div>
     </div>
@@ -268,66 +317,64 @@
   <section class="section community-section" id="community">
     <div class="container">
       <div class="section-header-center">
-        <span class="sec-tag">🏆 Community Champions</span>
-        <h2 class="sec-title">Stories That Inspire</h2>
+        <span class="sec-tag en-text">🏆 Beyond the Competition</span>
+        <span class="sec-tag zh-text" style="display:none">🏆 超越比赛</span>
+        <h2 class="sec-title">
+          <span class="en-text">Stories That Inspire</span>
+          <span class="zh-text" style="display:none">激励人心的故事</span>
+        </h2>
       </div>
 
-      <!-- Story 1: AI Olympic Champion -->
+      <!-- Story 1: Jerry - AI & Robotics Competition -->
       <div class="community-story-card">
         <div class="cs-image">
-          <div class="img-placeholder" data-label="AI Olympic Champion">
-            <div class="placeholder-icon">🥇</div>
-            <span>AI Competition Photo</span>
+          <img src="images/story1.png" alt="Jerry - AI & Robotics Competition" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="img-placeholder" data-label="Jerry Competition" style="display:none">
+            <div class="placeholder-icon">🏆</div>
+            <span>Jerry - AI Competition</span>
             <small>Recommended: 500x350px</small>
           </div>
         </div>
         <div class="cs-content">
           <div class="cs-tag ai-tag">🏅 AI Competition</div>
-          <h3 class="cs-title">From Beginner to AI Olympic Gold Medalist</h3>
-          <p class="cs-excerpt">
-            12-year-old Emma started at Magikid with zero coding experience. Two years later, she built an AI-powered waste sorting system that won Gold at the International AI Olympics. "I never thought I could build something real until Magikid showed me how," says Emma. Her project is now being pilot-tested by three municipal governments.
+          <h3 class="cs-title en-text">Jerry: From VEX Arena to AI Olympics World Stage</h3>
+          <h3 class="cs-title zh-text" style="display:none">Jerry：从VEX机器人赛场到AI奥林匹克世界舞台</h3>
+          <p class="cs-excerpt en-text">
+            What began as a journey on the VEX robotics arena grew into something extraordinary. Jerry — a Magikid student — climbed all the way to the AI Olympics World Stage, proving that passion, perseverance, and the right guidance can take any kid farther than they ever imagined.
           </p>
-          <a href="https://blog.magikidlab.com" target="_blank" class="cs-link">Read Emma's Full Story →</a>
+          <p class="cs-excerpt zh-text" style="display:none">
+            从VEX机器人竞技场出发，Jerry一路成长为AI奥林匹克世界舞台上的耀眼选手。Magikid的孩子用热爱、坚持和专业的引导，走出了超乎想象的路。
+          </p>
+          <a href="https://magikidlab.com/about" target="_blank" class="cs-link en-text">See Jerry's Full Story →</a>
+          <a href="https://magikidlab.com/about" target="_blank" class="cs-link zh-text" style="display:none">观看Jerry完整故事 →</a>
         </div>
       </div>
 
       <!-- Story 2: Entrepreneurship -->
       <div class="community-story-card reverse">
         <div class="cs-image">
-          <div class="img-placeholder" data-label="Young Entrepreneur">
-            <div class="placeholder-icon">💼</div>
-            <span>Entrepreneur Photo</span>
+          <img src="images/story2.png" alt="Magikid Student Competition" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="img-placeholder" data-label="Story 2" style="display:none">
+            <div class="placeholder-icon">🏆</div>
+            <span>Story 2 Photo</span>
             <small>Recommended: 500x350px</small>
           </div>
         </div>
         <div class="cs-content">
           <div class="cs-tag biz-tag">🚀 Entrepreneurship</div>
-          <h3 class="cs-title">15-Year-Old Startup Founder</h3>
-          <p class="cs-excerpt">
-            What started as a Magikid robotics project became a real business. Marcus and his team developed a low-cost robotic arm for small businesses, securing $50K in pre-orders before graduating middle school. His company now employs three part-time engineers and has been featured in TechCrunch and Forbes.
+          <h3 class="cs-title en-text">Helen: From NASA's Top Award to Founding an AI Robotics Startup</h3>
+          <h3 class="cs-title zh-text" style="display:none">Helen：从NASA全区最高奖，到创立科技公司</h3>
+          <p class="cs-excerpt en-text">
+            At just 15 years old, Helen won the NASA Space Apps Challenge Global Award and was invited to NASA's headquarters to meet with scientists. She became a NASA intern, contributing to exoplanet research. In her freshman year of college, she founded her AI robotics company — providing intelligent repair solutions for robots on Earth and in space — and secured her first orders.
           </p>
-          <a href="https://blog.magikidlab.com" target="_blank" class="cs-link">Read Marcus's Journey →</a>
+          <p class="cs-excerpt zh-text" style="display:none">
+            Helen在15岁就获得了NASA Space Apps Challenge的全球最高奖，并受邀到NASA总部与科学家们会谈，成为NASA实习生参与系外行星研究。大一期间，她创立了自己的AI机器人公司，为地球上和太空中的机器人提供智能维修解决方案，并获得首批订单。
+          </p>
+          <a href="https://magikidlab.com/about" target="_blank" class="cs-link en-text">Read Helen's Story →</a>
+          <a href="https://magikidlab.com/about" target="_blank" class="cs-link zh-text" style="display:none">阅读Helen的故事 →</a>
         </div>
       </div>
 
-      <!-- Story 3: NASA Award -->
-      <div class="community-story-card">
-        <div class="cs-image">
-          <div class="img-placeholder" data-label="NASA Award">
-            <div class="placeholder-icon">🚀</div>
-            <span>NASA Award Ceremony</span>
-            <small>Recommended: 500x350px</small>
-          </div>
-        </div>
-        <div class="cs-content">
-          <div class="cs-tag nasa-tag">🌌 NASA Award</div>
-          <h3 class="cs-title">Winning NASA's Global Challenge</h3>
-          <p class="cs-excerpt">
-            Our students have won 50+ NASA awards, including Best in Show at NASA's International Space Apps Challenge. Team "Mars Builders" — five kids aged 10-14 — designed a modular habitat for Mars exploration. Their solution was personally reviewed by NASA scientists and is now part of NASA's open-source research library.
-          </p>
-          <a href="https://blog.magikidlab.com" target="_blank" class="cs-link">See NASA Award Winners →</a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -337,11 +384,14 @@
   <section class="section process-section" id="process">
     <div class="container">
       <div class="section-header-center">
-        <span class="sec-tag">🚀 Your Journey</span>
-        <h2 class="sec-title">From Interest to Grand Opening</h2>
-        <p class="sec-sub" style="margin:0 auto">
-          6 Simple Steps to Own Your Magikid Lab
-        </p>
+        <span class="sec-tag en-text">🚀 Your Journey</span>
+        <span class="sec-tag zh-text" style="display:none">🚀 你的创业之路</span>
+        <h2 class="sec-title">
+          <span class="en-text">From Interest to Opening</span>
+          <span class="zh-text" style="display:none">从咨询到开业</span>
+        </h2>
+        <p class="sec-sub en-text" style="margin:0 auto">6 Simple Steps to Own Your Magikid Lab</p>
+        <p class="sec-sub zh-text" style="margin:0 auto;display:none">六步拥有你的Magikid实验室</p>
       </div>
 
       <!-- 步骤列表（纯图标+连接线） -->
@@ -355,8 +405,10 @@
           </div>
           <div class="step-content">
             <span class="step-number">Step 01</span>
-            <h3>Apply Online</h3>
-            <p>Fill out our quick form with your background and target location. Takes just 2 minutes.</p>
+            <h3 class="en-text">Apply Online</h3>
+            <h3 class="zh-text" style="display:none">在线申请</h3>
+            <p class="en-text">Fill out our quick form with your background and target location. Takes just 2 minutes.</p>
+            <p class="zh-text" style="display:none">填写简短表单，说明您的背景和目标城市。仅需2分钟。</p>
           </div>
         </div>
 
@@ -369,8 +421,10 @@
           </div>
           <div class="step-content">
             <span class="step-number">Step 02</span>
-            <h3>Discovery Meeting</h3>
-            <p>30-60 minute meeting with our franchise team. Discuss your goals, territory, and partnership fit.</p>
+            <h3 class="en-text">Discovery Meeting</h3>
+            <h3 class="zh-text" style="display:none">深入沟通</h3>
+            <p class="en-text">30-60 minute meeting with our franchise team. Discuss your goals, territory, and partnership fit.</p>
+            <p class="zh-text" style="display:none">与我们的加盟团队进行30-60分钟深入交流，讨论您的目标、区域和合作模式。</p>
           </div>
         </div>
 
@@ -383,8 +437,10 @@
           </div>
           <div class="step-content">
             <span class="step-number">Step 03</span>
-            <h3>Due Diligence</h3>
-            <p>Review FDD, financial requirements, and franchise agreement. We provide full transparency.</p>
+            <h3 class="en-text">Due Diligence</h3>
+            <h3 class="zh-text" style="display:none">尽职调查</h3>
+            <p class="en-text">Review FDD, financial requirements, and franchise agreement. We provide full transparency.</p>
+            <p class="zh-text" style="display:none">审阅特许经营披露文件（FDD）、财务要求及加盟协议。完全透明公开。</p>
           </div>
         </div>
 
@@ -397,8 +453,10 @@
           </div>
           <div class="step-content">
             <span class="step-number">Step 04</span>
-            <h3>Training</h3>
-            <p>2-week intensive training covering curriculum, operations, marketing, and tech systems.</p>
+            <h3 class="en-text">Training</h3>
+            <h3 class="zh-text" style="display:none">系统培训</h3>
+            <p class="en-text">2-week intensive training covering curriculum, operations, marketing, and tech systems.</p>
+            <p class="zh-text" style="display:none">为期2周的强化培训，涵盖课程体系、运营管理、市场推广和技术系统。</p>
           </div>
         </div>
 
@@ -411,8 +469,10 @@
           </div>
           <div class="step-content">
             <span class="step-number">Step 05</span>
-            <h3>Site Selection</h3>
-            <p>We help you find the perfect location, design your lab, and set up equipment.</p>
+            <h3 class="en-text">Site Selection</h3>
+            <h3 class="zh-text" style="display:none">选址开店</h3>
+            <p class="en-text">We help you find the perfect location, design your lab, and set up equipment.</p>
+            <p class="zh-text" style="display:none">我们帮助您找到理想店址、完成实验室设计并安装设备。</p>
           </div>
         </div>
 
@@ -425,14 +485,17 @@
           </div>
           <div class="step-content">
             <span class="step-number">Step 06</span>
-            <h3>Grand Opening</h3>
-            <p>Marketing support, launch events, and ongoing coaching to ensure your success.</p>
+            <h3 class="en-text">Grand Opening</h3>
+            <h3 class="zh-text" style="display:none">盛大开业</h3>
+            <p class="en-text">Marketing support, launch events, and ongoing coaching to ensure your success.</p>
+            <p class="zh-text" style="display:none">营销支持、开业活动及持续 coaching，确保您顺利起步。</p>
           </div>
         </div>
       </div>
 
       <div class="process-timeline-bar">
-        <span>⏱️ Average Time to Grand Opening:</span>
+        <span class="en-text">⏱️ Average Time to Grand Opening:</span>
+        <span class="zh-text" style="display:none">⏱️ 从申请到开业平均时长：</span>
         <strong class="grad-text">3-4 Months</strong>
       </div>
     </div>
@@ -444,58 +507,79 @@
   <section class="contact-section" id="contact-2">
     <div class="contact-inner">
       <div class="contact-left">
-        <span class="sec-tag">🚀 Ready to Start?</span>
-        <h2 class="sec-title">Take the First Step</h2>
-        <p class="sec-sub" style="margin-top:16px">
+        <span class="sec-tag en-text">🚀 Ready to Start?</span>
+        <span class="sec-tag zh-text" style="display:none">🚀 准备开始了吗？</span>
+        <h2 class="sec-title">
+          <span class="en-text">Take the First Step</span>
+          <span class="zh-text" style="display:none">迈出第一步</span>
+        </h2>
+        <p class="sec-sub en-text" style="margin-top:16px">
           Your community is waiting for a Magikid lab. Let's make it happen together.
+        </p>
+        <p class="sec-sub zh-text" style="margin-top:16px;display:none">
+          你的社区正在等待一个Magikid实验室。让我们一起把它变为现实。
         </p>
         <div class="stats-row">
           <div class="stat-quick">
             <span class="sq-num">25+</span>
-            <span class="sq-label">Labs</span>
+            <span class="sq-label en-text">Labs</span>
+            <span class="sq-label zh-text" style="display:none">实验室</span>
           </div>
           <div class="stat-quick">
             <span class="sq-num">20K+</span>
-            <span class="sq-label">Families</span>
+            <span class="sq-label en-text">Families</span>
+            <span class="sq-label zh-text" style="display:none">家庭</span>
           </div>
           <div class="stat-quick">
             <span class="sq-num">50+</span>
-            <span class="sq-label">NASA Awards</span>
+            <span class="sq-label en-text">NASA Awards</span>
+            <span class="sq-label zh-text" style="display:none">NASA大奖</span>
           </div>
           <div class="stat-quick">
             <span class="sq-num">16</span>
-            <span class="sq-label">Years</span>
+            <span class="sq-label en-text">Years</span>
+            <span class="sq-label zh-text" style="display:none">年历程</span>
           </div>
         </div>
       </div>
 
       <div class="contact-right">
         <div class="form-card">
-          <p class="form-intro">Apply now — 48 hour response guaranteed.</p>
+          <p class="form-intro en-text">Apply now — 48 hour response guaranteed.</p>
+          <p class="form-intro zh-text" style="display:none">立即申请 — 48小时内必回复。</p>
           <form id="inquiry-form-2">
             <div class="form-row">
               <div class="form-group">
-                <label>Full Name *</label>
+                <label class="en-text">Full Name *</label>
+                <label class="zh-text" style="display:none">姓名 *</label>
                 <input type="text" name="name" placeholder="Jane Smith" required/>
               </div>
               <div class="form-group">
-                <label>Email *</label>
+                <label class="en-text">Email *</label>
+                <label class="zh-text" style="display:none">邮箱 *</label>
                 <input type="email" name="email" placeholder="jane@email.com" required/>
               </div>
             </div>
             <div class="form-group">
-              <label>Target City / State *</label>
+              <label class="en-text">Target City / State *</label>
+              <label class="zh-text" style="display:none">目标城市/州 *</label>
               <input type="text" name="city" placeholder="e.g. Irvine, CA" required/>
             </div>
             <div class="form-group">
-              <label>Phone <span style="color:var(--dim);font-weight:400">(optional)</span></label>
+              <label class="en-text">Phone <span style="color:var(--dim);font-weight:400">(optional)</span></label>
+              <label class="zh-text" style="display:none">电话 <span style="color:var(--dim);font-weight:400">(选填)</span></label>
               <input type="tel" name="phone" placeholder="(555) 000-0000"/>
             </div>
-            <button type="submit" class="btn-submit">Start My Franchise Journey →</button>
-            <p class="form-note">No spam. No sales pressure. Just a real conversation about your future.</p>
+            <button type="submit" class="btn-submit en-text">Start My Franchise Journey →</button>
+            <button type="submit" class="btn-submit zh-text" style="display:none">开始我的加盟之旅 →</button>
+            <p class="form-note en-text">No spam. No sales pressure. Just a real conversation about your future.</p>
+            <p class="form-note zh-text" style="display:none">无垃圾邮件。无推销压力。只有关于您未来的真诚对话。</p>
           </form>
-          <div class="form-success" id="form-success-2">
+          <div class="form-success en-text" id="form-success-2">
             Thank you! We've received your application and will be in touch within 48 hours.
+          </div>
+          <div class="form-success zh-text" style="display:none" id="form-success-2-zh">
+            谢谢！您的申请已收到，我们将在48小时内与您联系。
           </div>
         </div>
       </div>
@@ -504,7 +588,7 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="footer-logo">Magikid AI Robotics Lab</div>
+    <img src="images/logo-black.png" alt="MAGIKID AI Robotics Lab" class="footer-logo-img">
     <p>© 2026 Magikid · FDD Registered Franchise · United States, Australia, China<br>
     Inspiring the next generation of innovators since 2009.</p>
   </footer>

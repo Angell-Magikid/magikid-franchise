@@ -505,6 +505,14 @@ function applyTranslations(lang) {
 
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.documentElement.className = lang;
+
+  // Growth cards bilingual toggle
+  document.querySelectorAll('.en-text').forEach(el => {
+    el.style.display = lang === 'zh' ? 'none' : '';
+  });
+  document.querySelectorAll('.zh-text').forEach(el => {
+    el.style.display = lang === 'zh' ? '' : 'none';
+  });
 }
 
 function initI18n() {
